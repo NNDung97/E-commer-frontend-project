@@ -1,0 +1,224 @@
+@charset "UTF-8";
+/* =================== SET TÔNG MÀU CSS =================== */
+:root {
+  /* Màu chủ đạo */
+  --color-primary: #f4c2c2;
+  /* Hồng pastel */
+  --color-primary-light: #fddede;
+  /* Hồng nhạt hơn để làm nền gradient hoặc hover */
+  --color-primary-dark: #e84a63;
+  /* Hồng đậm kết thúc */
+  --color-background-light: #ffeef0;
+  /* Nền kem hồng nhạt */
+  /* Màu phụ */
+  --color-accent-blue: #a4c8f0;
+  /* Xanh nước biển nhạt */
+  --color-accent-navy: #1b2a49;
+  /* Xanh navy đậm */
+  --color-accent-yellow: #f5d67a;
+  /* Vàng nhạt điểm nhấn */
+  /* Màu nền */
+  --color-background-light: #fffaf8;
+  /* Nền trắng ngà */
+  --color-background-grey: #f1f1f1;
+  /* Xám nền nhẹ */
+  /* Màu chữ */
+  --color-text-dark: #1b2a49;
+  /* Chữ đậm */
+  --color-text-muted: #666666;
+  /* Chữ mờ */
+  /* Shadow và border */
+  --box-shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --border-radius-soft: 12px;
+}
+
+.container-auth {
+  background: #f7f7f7; /* nhẹ hơn trắng tinh để phân biệt overlay */
+  border-radius: 10px;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  position: relative;
+  overflow: hidden;
+  width: 768px;
+  max-width: 100%;
+  min-height: 480px;
+}
+
+.form-container-auth {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+.sign-in-container-auth {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+.sign-up-container-auth {
+  left: 0;
+  width: 50%;
+  opacity: 0;
+  z-index: 1;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+.container-auth.right-panel-active-auth .sign-in-container-auth {
+  transform: translateX(100%);
+  z-index: 1;
+}
+
+.container-auth.right-panel-active-auth .sign-up-container-auth {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  animation: show 0.6s;
+}
+
+@keyframes show {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+form {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  padding: 0 50px;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+input {
+  background-color: #eeeeee;
+  border: 1px solid #dddddd;
+  padding: 12px 15px;
+  margin: 8px 0;
+  width: 100%;
+  color: #333;
+}
+
+button {
+  border-radius: 20px;
+  border: 1px solid #ff4b2b;
+  background-color: #ff4b2b;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 12px 45px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 80ms ease-in;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:focus {
+  outline: none;
+}
+
+button.ghost-auth {
+  background-color: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+}
+
+.social-container-auth {
+  margin: 20px 0;
+}
+
+.social-container-auth a {
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  width: 40px;
+  margin: 0 5px;
+}
+
+.overlay-container-auth {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out;
+  z-index: 100;
+}
+
+.container-auth.right-panel-active-auth .overlay-container-auth {
+  transform: translateX(-100%);
+}
+
+.overlay-auth {
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+  color: #ffffff;
+  position: relative;
+  left: -100%;
+  height: 100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.container-auth.right-panel-active-auth .overlay-auth {
+  transform: translateX(50%);
+}
+
+.overlay-panel-auth {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 40px;
+  top: 0;
+  height: 100%;
+  width: 50%;
+  transform: translateX(0);
+  transition: transform 0.6s ease-in-out;
+}
+
+.overlay-left-auth {
+  transform: translateX(-20%);
+}
+
+.container-auth.right-panel-active-auth .overlay-left-auth {
+  transform: translateX(0);
+}
+
+.overlay-right-auth {
+  right: 0;
+  transform: translateX(0);
+}
+
+.container-auth.right-panel-active-auth .overlay-right-auth {
+  transform: translateX(20%);
+}
+
+p {
+  font-size: 14px;
+  font-weight: 100;
+  line-height: 20px;
+  letter-spacing: 0.5px;
+  margin: 20px 0 30px;
+  color: inherit;
+}
+
+/*# sourceMappingURL=auth.css.map */

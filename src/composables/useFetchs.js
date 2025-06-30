@@ -1,0 +1,1 @@
+//Logic tái sử dụng cho các hàm fetch API
