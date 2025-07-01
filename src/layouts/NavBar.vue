@@ -1,17 +1,22 @@
+<script setup lang="ts">
+import router from '../router';
+
+</script>
+
 <template>
     <nav id="mainNavbar" class="navbar navbar-expand-lg main-navbar">
         <div class="container d-flex align-items-center">
             <!-- Logo -->
-            <a class="navbar-brand" href="#">
+            <router-link to="/" class="navbar-brand">
             <img src="/logoCheese.png" alt="Logo" style="height: 60px;" />
             <span class="ms-2">CheeseFamily Shop</span>
-            </a>
+            </router-link>
 
             <!-- Nhóm các menu vào 1 thẻ -->
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item nav-hover underline ms-4">
-                <a class="nav-link active" aria-current="page" href="#">TRANG CHỦ</a>
+                <router-link to="/" class="nav-link active" aria-current="page" >TRANG CHỦ</router-link>
                 </li>
                 <li class="nav-item nav-hover underline dropdown ms-4">
                 <a

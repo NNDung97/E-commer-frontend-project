@@ -190,7 +190,7 @@ h4 {
   justify-content: space-between;
   flex-wrap: wrap;
   border-bottom: 2px solid var(--color-accent-blue);
-  z-index: 1000;
+  z-index: 9;
 }
 
 /* Nhóm Menu */
@@ -309,8 +309,8 @@ h4 {
   outline: none;
   background: transparent;
   color: #fff;
-  padding-left: 10px;
   font-size: 14px;
+  padding: 8px 15px;
 }
 
 .search-box input::placeholder {

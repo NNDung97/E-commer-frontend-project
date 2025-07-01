@@ -9,10 +9,16 @@
             <a href="#" class="text-black text-decoration-none underline">Quảng cáo</a>
             </div>
             <div>
-            <a href="#" class="text-black text-decoration-none underline">Đăng ký</a>
-            |
-            <a href="#" class="text-black text-decoration-none underline">Đăng nhập</a>
+                <a class="text-black text-decoration-none underline" @click="showLogin = true">Đăng nhập</a>
+                <LoginModal v-if="showLogin" @close="showLogin = false" />
             </div>
         </div>
     </div>
 </template>
+
+<script setup>
+import { ref } from 'vue'
+import LoginModal from '../components/login.vue'
+
+const showLogin = ref(false)
+</script>

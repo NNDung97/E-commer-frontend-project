@@ -1,0 +1,262 @@
+<template>
+  <div class="modal-backdrop" @click.self="close">
+    <div class="modal-container">
+      <button class="close-btn" @click="close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-tabs-line">
+        <button :class="{active: currentTab === 'login'}" @click="currentTab = 'login'">Đăng nhập</button>
+        <button :class="{active: currentTab === 'register'}" @click="currentTab = 'register'">Đăng ký</button>
+      </div>
+      <transition :name=transitionName mode="out-in">
+        <div v-if="currentTab === 'login'">
+          <div class="modal-content">
+            <input v-model="email" type="email" placeholder="Email" />
+            <input v-model="password" type="password" placeholder="Mật khẩu" />
+            <button class="auth-btn" @click="login">Đăng nhập</button>
+          </div>
+          <div class="divider"><span>Hoặc</span></div>
+          <div class="Oauth-method">
+            <button class="oauth-login-btn" @click="loginWithGoogle"><img src="https://developers.google.com/identity/images/g-logo.png" alt="Google" />Đăng nhập với Google</button>
+            <button class="oauth-login-btn"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" />Đăng nhập với Facebook</button>
+          </div>
+        </div>
+        
+        <div v-else class="modal-content">
+          <input v-model="name" type="text" placeholder="Họ tên" />
+          <input v-model="email" type="email" placeholder="Email" />
+          <input v-model="password" type="password" placeholder="Mật khẩu" />
+          <input v-model="confirmPassword" type="password" placeholder="Xác nhận mật khẩu" />
+          <button class="auth-btn" @click="register">Đăng ký</button>
+        </div>
+      </transition>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, defineEmits,watch } from 'vue'
+
+const currentTab = ref('login')
+
+const transitionName = ref('slide-left') // mặc định
+
+watch(currentTab, (newTab, oldTab) => {
+  if (newTab === 'login' && oldTab === 'register') {
+    transitionName.value = 'slide-right'
+  } else if (newTab === 'register' && oldTab === 'login') {
+    transitionName.value = 'slide-left'
+  }
+})
+
+const emit = defineEmits(['close'])
+
+const name = ref('')
+const email = ref('')
+const password = ref('')
+const confirmPassword = ref('')
+
+const login = () => {
+  console.log('Login:', email.value, password.value)
+  emit('close')
+}
+
+const register = () => {
+  console.log('register:', email.value, password.value)
+  emit('close')
+}
+
+const loginWithGoogle = () => {
+  // Điều hướng đến API backend xử lý OAuth2
+  window.location.href = 'https://your-backend.com/api/auth/google';
+}
+const close = () => emit('close')
+</script>
+
+<style scoped>
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.auth-tabs-line {
+  display: flex;
+  border-bottom: 1px solid #e5e7eb; /* Light gray line */
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+
+.divider::before {
+  margin-right: 0.75em;
+}
+.divider::after {
+  margin-left: 0.75em;
+}
+
+.Oauth-method{
+  display: flex;
+  flex-direction: column;
+}
+
+.oauth-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  margin: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: white;
+  color: #444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  text-transform: none;
+}
+
+.oauth-login-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.oauth-login-btn:hover {
+  background-color: #f5f5f5;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.oauth-login-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.5);
+}
+.auth-tabs-line button {
+  flex: 1;
+  text-align: center;
+  padding: 1rem;
+  font-weight: 500;
+  font-size: 1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #111;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.auth-tabs-line button:hover {
+  color: #2563eb; /* Blue on hover */
+}
+
+.auth-tabs-line button.active {
+  color: #2563eb; /* Blue */
+  font-weight: 600;
+}
+
+.auth-tabs-line button.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 2px;
+  background-color: #2563eb;
+  transition: width 0.3s ease;
+}
+.modal-container{
+  position: relative;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  height: 700px;
+}
+.modal-content {
+  position: relative;
+  background: white;
+  width: 500px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  min-width: 300px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+.modal-content input {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin: 0.5rem 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+.auth-btn {
+  margin: 3.6rem auto 0;
+  padding: auto 10px;
+  width: 100%;
+  border: none;
+  background-color: #f87171;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.close-btn {
+  position: absolute;
+  font-size: 1.5rem;
+  top: 10px;
+  right: 0px;
+  background: transparent;
+  color: #333;
+  cursor: pointer;
+  border: none;
+}
+.close-btn:hover {
+  color: red;
+}
+
+/* Slide từ phải sang trái (login → register) */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.slide-left-enter-from {
+  opacity: 0;
+  transform: translateX(30px);
+}
+.slide-left-leave-to {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+
+/* Slide từ trái sang phải (register → login) */
+.slide-right-enter-from {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+.slide-right-leave-to {
+  opacity: 0;
+  transform: translateX(30px);
+}
+</style>
