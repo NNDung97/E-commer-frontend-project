@@ -9,9 +9,16 @@
       <transition :name=transitionName mode="out-in">
         <div v-if="currentTab === 'login'">
           <div class="modal-content">
-            <input v-model="email" type="email" placeholder="Email" />
-            <input v-model="password" type="password" placeholder="Mật khẩu" />
+            <input v-model="email" type="email" placeholder="Tên người dùng hoặc Email" />
+            <div class="input-password-wrapper">
+              <input v-model="password"  :type="loginshowPassword ? 'text' : 'password'" placeholder="Mật khẩu" />
+              <button type="button" class="toggle-btn" @click="loginshowPassword = !loginshowPassword">
+                <i :class="loginshowPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+              </button>
+            </div>
+            <div><router-link to="/forgot-password" class="text-blue-500 hover:underline">Quên mật khẩu?</router-link></div>
             <button class="auth-btn" @click="login">Đăng nhập</button>
+            <p v-if="loginError" class="error-message">{{ loginError }}</p>
           </div>
           <div class="divider"><span>Hoặc</span></div>
           <div class="Oauth-method">
@@ -23,8 +30,18 @@
         <div v-else class="modal-content">
           <input v-model="name" type="text" placeholder="Họ tên" />
           <input v-model="email" type="email" placeholder="Email" />
-          <input v-model="password" type="password" placeholder="Mật khẩu" />
-          <input v-model="confirmPassword" type="password" placeholder="Xác nhận mật khẩu" />
+          <div class="input-password-wrapper">
+            <input v-model="password" :type="registershowPassword ? 'text' : 'password'" placeholder="Mật khẩu" />
+            <button type="button" class="toggle-btn" @click="registershowPassword = !registershowPassword">
+                <i :class="registershowPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+            </button>
+          </div>
+          <div class="input-password-wrapper">
+            <input v-model="confirmPassword" :type="confirmregshowPassword ? 'text' : 'password'" placeholder="Xác nhận mật khẩu" />
+            <button type="button" class="toggle-btn" @click="confirmregshowPassword = !confirmregshowPassword">
+                <i :class="confirmregshowPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+            </button>
+          </div>
           <button class="auth-btn" @click="register">Đăng ký</button>
         </div>
       </transition>
@@ -34,7 +51,9 @@
 
 <script setup>
 import { ref, defineEmits,watch } from 'vue'
+import { useAuthStore } from '../store/auth'
 
+const authStore = useAuthStore()
 const currentTab = ref('login')
 
 const transitionName = ref('slide-left') // mặc định
@@ -53,10 +72,27 @@ const name = ref('')
 const email = ref('')
 const password = ref('')
 const confirmPassword = ref('')
+const loginshowPassword = ref(false)
+const registershowPassword = ref(false)
+const confirmregshowPassword = ref(false)
+const loginError = ref('')
 
-const login = () => {
+const login = async () => {
+  loginError.value = ''
   console.log('Login:', email.value, password.value)
-  emit('close')
+  try {
+    await authStore.login({ email: email.value, password: password.value })
+    emit('close')
+  } catch (error) {
+    console.error('Login failed:', error)
+     if (!error.response) {
+      loginError.value = 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng hoặc thử lại sau.'
+    } else if (error.response.status === 401) {
+      loginError.value = 'Email hoặc mật khẩu không chính xác.'
+    } else {
+      loginError.value = 'Đã xảy ra lỗi. Vui lòng thử lại sau.'
+    }
+  }
 }
 
 const register = () => {
@@ -209,7 +245,7 @@ const close = () => emit('close')
   border: 1px solid #ccc;
 }
 .auth-btn {
-  margin: 3.6rem auto 0;
+  margin: 1.6rem auto 0;
   padding: auto 10px;
   width: 100%;
   border: none;
@@ -259,4 +295,38 @@ const close = () => emit('close')
   opacity: 0;
   transform: translateX(30px);
 }
+/* mắt trong ô password */
+.input-password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-password-wrapper input {
+  width: 100%;
+  padding-right: 40px; /* chừa chỗ cho icon */
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  font-size: 1rem;
+  padding: 0 10px;
+}
+.error-message {
+  color: #dc2626;
+  margin-top: 1.6rem;
+  padding: 20px 10px 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
 </style>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import router from '../router';
-
+// import router from '../router';
+import { ref } from 'vue';
+const showMenu = ref(false);
 </script>
 
 <template>
@@ -76,13 +77,91 @@ import router from '../router';
             <i class="fas fa-search"></i>
             </div>
             <!-- Cart -->
-            <div class="cart">
-            <i class="fa-solid fa-cart-shopping"></i>
-            </div>
+            <router-link to="/cart" class="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </router-link>
             <!-- User -->
-            <div class="user">
-            <i class="fa-solid fa-user-tie"></i>
+            <div class="relative relauser" 
+                @mouseenter="showMenu = true"
+                @mouseleave="showMenu = false"
+                >
+                <router-link to="/profile" class="user">
+                <!-- ICON: chỉ xoay icon -->
+                <i
+                    class="fa-solid fa-user-tie text-xl transition-transform duration-300"
+                    :class="{ 'rotate-12': showMenu }"
+                ></i>
+                </router-link>
+                <!-- DROPDOWN: KHÔNG bị xoay -->
+                <div v-if="showMenu" class="dropdown">
+                    <ul class="space-y-2 text-sm text-gray-800">
+                    <li class="hover:text-blue-600 cursor-pointer">
+                        <router-link to="/profile" class="flex items-center gap-2">
+                            <i class="fa-solid fa-user"></i>&nbsp;Tài Khoản Của Tôi
+                        </router-link>
+                    </li>
+                    <li class="hover:text-blue-600 cursor-pointer">
+                        <router-link to="/" class="flex items-center gap-2">
+                            <i class="fa-solid fa-box"></i>&nbsp;Đơn Mua
+                        </router-link>
+                    </li>
+                    <li class="hover:text-blue-600 cursor-pointer">
+                        <router-link to="/" class="flex items-center gap-2">
+                            <i class="fa-solid fa-right-from-bracket"></i>&nbsp;Đăng Xuất
+                        </router-link>
+                    </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
 </template>
+
+<style scoped>
+/* Optional: add transition for smooth dropdown */
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition: opacity 0.2s;
+}
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+}
+
+.relauser {
+  position: relative;
+}
+
+.relauser .dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  /* margin-top: 8px; */
+  width: 200px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  border-radius: 10px;
+  padding: 10px 16px;
+  /* z-index: 1000; */
+  transform: none !important;
+}
+
+.relauser .dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.relauser .dropdown li {
+  padding: 6px 0;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.relauser .dropdown li:hover {
+  color: #007bff;
+}
+</style>

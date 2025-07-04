@@ -9,7 +9,7 @@
             <a href="#" class="text-black text-decoration-none underline">Quảng cáo</a>
             </div>
             <div>
-                <a class="text-black text-decoration-none underline" @click="showLogin = true">Đăng nhập</a>
+                <a class="login text-black text-decoration-none underline" @click="showLogin = true">Đăng nhập</a>
                 <LoginModal v-if="showLogin" @close="showLogin = false" />
             </div>
         </div>
@@ -22,3 +22,17 @@ import LoginModal from '../components/login.vue'
 
 const showLogin = ref(false)
 </script>
+
+<style scoped>
+#topNavbar {
+    background-color: #f8f9fa;
+    padding: 10px 0;
+}
+.login {
+    cursor: pointer;
+    text-decoration: none;
+}
+.login:hover {
+    text-decoration: underline;
+}
+</style>
