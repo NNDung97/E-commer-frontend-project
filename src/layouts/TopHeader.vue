@@ -21,6 +21,7 @@ import { ref } from 'vue'
 import LoginModal from '../components/login.vue'
 
 const showLogin = ref(false)
+
 </script>
 
 <style scoped>

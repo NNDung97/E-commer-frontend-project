@@ -8,10 +8,10 @@
                 <div class="col" v-for="category in categories" :key="category.id">
                     <div class="col">
                         <div class="category-item">
-                            <a
-                            href=""
-                            class="d-flex flex-column align-items-center justify-content-between h-100"
-                            ><img :src="category.image" class="img-fluid" :alt="category.name" /></a>
+                            <router-link to="/products/category/{{ category.id }}" 
+                            class="d-flex flex-column align-items-center justify-content-between h-100">
+                                <img :src="category.image" class="img-fluid" :alt="category.name" />
+                            </router-link>
                             {{ category.name }}
                         </div>
                     </div>
@@ -44,3 +44,10 @@ const categories = ref([
     }
 ]);
 </script>
+
+<style scoped>
+.category-background {
+    /* height: 40vh; */
+    padding: 30px 0;
+}
+</style>

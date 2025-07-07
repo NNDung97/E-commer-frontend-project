@@ -332,6 +332,7 @@ h4 {
 /* ============ CART & USER ICON ============ */
 .cart,
 .user {
+  position: relative;
   margin-left: 20px;
   font-size: 22px;
   cursor: pointer;

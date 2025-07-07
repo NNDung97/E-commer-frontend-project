@@ -2,6 +2,7 @@
 // import router from '../router';
 import { ref } from 'vue';
 const showMenu = ref(false);
+const cartCount = ref(3)
 </script>
 
 <template>
@@ -79,6 +80,7 @@ const showMenu = ref(false);
             <!-- Cart -->
             <router-link to="/cart" class="cart">
                 <i class="fa-solid fa-cart-shopping"></i>
+                <span class="badge" v-if="cartCount > 0">{{ cartCount }}</span>
             </router-link>
             <!-- User -->
             <div class="relative relauser" 
@@ -163,5 +165,17 @@ const showMenu = ref(false);
 
 .relauser .dropdown li:hover {
   color: #007bff;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: -5px;
+  background-color: white;
+  color: rgb(0, 0, 0);
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-size: 15px;
 }
 </style>
