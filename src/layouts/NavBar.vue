@@ -87,12 +87,18 @@ const cartCount = ref(3)
                 @mouseenter="showMenu = true"
                 @mouseleave="showMenu = false"
                 >
-                <router-link to="/profile" class="user">
+                <router-link to="/profile" class="">
                 <!-- ICON: chỉ xoay icon -->
-                <i
-                    class="fa-solid fa-user-tie text-xl transition-transform duration-300"
-                    :class="{ 'rotate-12': showMenu }"
-                ></i>
+                <!-- <i
+                    class="user fa-solid fa-user-tie text-xl transition-transform duration-300"
+                    :class="{ showMenu }"
+                ></i> -->
+                <img
+                    class="avatar"
+                    src="https://ui-avatars.com/api/?name=Nguyen+A&background=ff8c8c&color=fff"
+                    alt="avatar" :class="{ showMenu }"
+                />
+                <span class="user-name">Nguyen A</span>
                 </router-link>
                 <!-- DROPDOWN: KHÔNG bị xoay -->
                 <div v-if="showMenu" class="dropdown">
@@ -177,5 +183,9 @@ const cartCount = ref(3)
   padding: 2px 6px;
   border-radius: 50%;
   font-size: 15px;
+}
+.user-name {
+  margin-left: 8px;
+  color: #333;
 }
 </style>
