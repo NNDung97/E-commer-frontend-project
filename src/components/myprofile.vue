@@ -58,7 +58,7 @@
 
       <!-- FORM PHẢI: AVATAR -->
       <div class="form-right">
-        <img :src="avatar" alt="avatar" class="avatar" />
+        <img :src="avatarUrl" alt="avatar" class="avatar" />
         <input type="file" ref="fileInput" @change="uploadImage" class="file-input" />
         <button class="upload-btn" @click="$refs.fileInput.click()">Chọn Ảnh</button>
         <p class="file-note">Dung lượng tối đa 1MB<br />Định dạng: .JPEG, .PNG</p>
@@ -67,37 +67,50 @@
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      form: {
-        name: 'A',
-        gender: 'Nam',
-        day: '',
-        month: '',
-        year: '',
-      },
-      years: Array.from({ length: 60 }, (_, i) => 2025 - i),
-      avatar: 'https://ui-avatars.com/api/?name=d&background=6a76d2&color=fff',
-    };
-  },
-  methods: {
-    uploadImage(e) {
-      const file = e.target.files[0];
-      if (file && file.size < 1024 * 1024) {
-        this.avatar = URL.createObjectURL(file);
-      } else {
-        alert('Vui lòng chọn ảnh nhỏ hơn 1MB và đúng định dạng!');
-      }
-    },
-    save() {
-      alert('Đã lưu hồ sơ thành công!');
-      // Xử lý gửi form nếu cần
-    },
-  },
-};
+<script setup>
+import { ref, computed, reactive } from 'vue';
+
+// form reactive
+const form = reactive({
+  name: 'A',
+  gender: 'Nam',
+  day: '',
+  month: '',
+  year: '',
+});
+
+// danh sách năm
+const years = Array.from({ length: 60 }, (_, i) => 2025 - i);
+
+// avatar file nếu người dùng upload ảnh
+const uploadedAvatar = ref(null);
+
+// avatar URL (tự động cập nhật theo tên nếu chưa upload)
+const avatarUrl = computed(() => {
+  if (uploadedAvatar.value) {
+    return uploadedAvatar.value;
+  }
+  const name = encodeURIComponent(form.name || 'A');
+  return `https://ui-avatars.com/api/?name=${name}&background=6a76d2&color=fff`;
+});
+
+// handle chọn ảnh
+function uploadImage(e) {
+  const file = e.target.files[0];
+  if (file && file.size < 1024 * 1024) {
+    uploadedAvatar.value = URL.createObjectURL(file);
+  } else {
+    alert('Vui lòng chọn ảnh nhỏ hơn 1MB và đúng định dạng!');
+  }
+}
+
+// xử lý nút lưu
+function save() {
+  alert('Đã lưu hồ sơ thành công!');
+  // xử lý lưu thực tế ở đây
+}
 </script>
+
 
 <style scoped>
 .profile-container {

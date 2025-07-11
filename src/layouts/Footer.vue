@@ -1,14 +1,18 @@
+<script setup lang="ts">
+import ChinhSach from '../pages/chinh-sach.vue';
+
+</script>
+
 <template>
     <footer class="footer py-4">
         <div class="container">
             <div class="row text-center align-items-center">
             <div class="col-12 mb-3">
                 <div class="row main-info align-items-center">
-                <a href="#" class="item-info col-xl-3 col-sm-6">CHÍNH SÁCH BẢO MẬT</a>
-                <a href="#" class="item-info col-xl-3 col-sm-6">HƯỚNG DẪN THANH TOÁN</a>
-                <a href="#" class="item-info col-xl-3 col-sm-6">CHÍNH SÁCH VẬN CHUYỂN</a>
-                <a href="#" class="item-info col-xl-3 col-sm-6">CHÍNH SÁCH TRẢ HÀNG VÀ
-                    HOÀN TIỀN</a>
+                <router-link :to="{name: 'ChinhSach', query: {loai: 'bao-mat'}}" class="item-info col-xl-3 col-sm-6">CHÍNH SÁCH BẢO MẬT</router-link>
+                <router-link :to="{name: 'ChinhSach', query: {loai: 'huong-dan-thanh-toan'}}" class="item-info col-xl-3 col-sm-6">HƯỚNG DẪN THANH TOÁN</router-link>
+                <router-link :to="{name: 'ChinhSach', query: {loai: 'van-chuyen'}}" class="item-info col-xl-3 col-sm-6">CHÍNH SÁCH VẬN CHUYỂN</router-link>
+                <router-link :to="{name: 'ChinhSach', query: {loai: 'tra-hang-hoan-tien'}}" class="item-info col-xl-3 col-sm-6">CHÍNH SÁCH TRẢ HÀNG VÀ HOÀN TIỀN</router-link>
                 </div>
             </div>
             </div>

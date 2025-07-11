@@ -3,12 +3,16 @@ import homeRouters from './home.router'
 import forgotPasswordRouters from './forgotpassword.router'
 import cartRouters from './cart.router'
 import profileRouters from './profile.router'
+import adminRouters from './admin.router'
+import chinhSachRouter from '../router/chinhsach.router'
 
 const routes = [
   ...homeRouters,
   ...forgotPasswordRouters,
   ...cartRouters,
-  ...profileRouters
+  ...profileRouters,
+  ...adminRouters,
+  ...chinhSachRouter
 ]
 
 const router = createRouter({

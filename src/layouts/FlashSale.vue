@@ -39,7 +39,7 @@
                         <h5 class="card-title">{{ item.name }}</h5>
                         <p class="card-text">{{ item.description }}</p>
                         <p class="card-text"><strong>Price: {{ item.price }} VND</strong></p>
-                        <button class="btn btn-primary" @click="addToCart(item)">Add to Cart</button>
+                        <!-- <button class="btn btn-primary" @click="addToCart(item)">Add to Cart</button> -->
                         </div>
                     </div>
                     </swiper-slide>
