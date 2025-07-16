@@ -12,7 +12,7 @@
 
     <!-- Controls + Dots -->
     <div class="slider-controls-with-dots">
-      <button @click="prevSlide" class="arrow">←</button>
+      <button @click="prevSlide" class="arrow"><i class="fas fa-chevron-left"></i></button>
 
       <div class="slider-dots">
         <span
@@ -23,7 +23,7 @@
         ></span>
       </div>
 
-      <button @click="nextSlide" class="arrow">→</button>
+      <button @click="nextSlide" class="arrow"><i class="fas fa-chevron-right"></i></button>
     </div>
   </div>
 </template>
@@ -100,7 +100,8 @@ onUnmounted(() => {
   position: relative;
   max-width: 60%;
   width: 100%;
-  margin: 15px auto;
+  height: 50vh;
+  margin: 25px auto;
   overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
@@ -109,17 +110,21 @@ onUnmounted(() => {
 .slider-container {
   display: flex;
   width: 100%;
+  height: 100%;
 }
 
 .slide {
   min-width: 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   user-select: none;
 }
 .slide img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: fill;
 }
 
 /* Controls + dots chung */
@@ -131,8 +136,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: rgba(0, 0, 0, 0.4);
-  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 10px;
   border-radius: 10px;
 }
 
@@ -156,7 +161,7 @@ onUnmounted(() => {
   background: #ccc;
   border-radius: 50%;
   cursor: pointer;
-  transition: background 0.3s;
+  /* transition: background 0.3s; */
 }
 .slider-dots span.active {
   background: #fff;

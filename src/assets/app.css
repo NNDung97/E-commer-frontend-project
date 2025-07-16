@@ -190,7 +190,7 @@ h4 {
   justify-content: space-between;
   flex-wrap: wrap;
   border-bottom: 2px solid var(--color-accent-blue);
-  z-index: 1000;
+  z-index: 9;
 }
 
 /* Nhóm Menu */
@@ -287,51 +287,10 @@ h4 {
   line-height: 1.6;
 }
 
-.search-box {
-  display: flex;
-  align-items: center;
-  background: linear-gradient(90deg, #ff9bb3, #ffb6c1); /* gradient pastel hồng */
-  padding: 0 15px;
-  border-radius: 50px;
-  width: 300px;
-  margin-left: 20px;
-  box-shadow: 0 4px 12px rgba(255, 173, 186, 0.3); /* hồng nhẹ nhàng */
-  transition: box-shadow 0.3s, transform 0.2s;
-}
-
-.search-box:hover {
-  box-shadow: 0 8px 20px rgba(255, 173, 186, 0.45);
-}
-
-.search-box input {
-  flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #fff;
-  padding-left: 10px;
-  font-size: 14px;
-}
-
-.search-box input::placeholder {
-  color: #ffe1e8;
-  font-style: italic;
-}
-
-.search-box i {
-  color: #fffacd; /* vàng nhạt */
-  cursor: pointer;
-  padding: 5px;
-  transition: color 0.2s;
-}
-
-.search-box i:hover {
-  color: #fff6a8; /* vàng sáng hơn */
-}
-
 /* ============ CART & USER ICON ============ */
 .cart,
 .user {
+  position: relative;
   margin-left: 20px;
   font-size: 22px;
   cursor: pointer;

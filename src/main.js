@@ -4,6 +4,14 @@ import 'bootstrap'
 import './assets/app.css'
 import './assets/auth.css'
 import App from './App.vue'
+import router from './router'
+import { createPinia } from 'pinia'
+import { useAuthStore } from './store/auth';
 
-
-createApp(App).mount('#app')
+const app = createApp(App)
+app.use(router)
+const pinia = createPinia()
+app.use(pinia)
+const authStore = useAuthStore()
+authStore.loadUser()
+app.mount('#app')

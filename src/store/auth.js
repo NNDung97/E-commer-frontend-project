@@ -1,0 +1,86 @@
+// src/store/auth.js
+import { defineStore } from 'pinia'
+import apiClient from '../lib/axios'
+
+export const useAuthStore = defineStore('auth', {
+  state: () => ({
+    // Khởi tạo từ localStorage nếu có
+    user: JSON.parse(localStorage.getItem('user') || 'null'),
+    token: localStorage.getItem('token') || '',
+  }),
+  getters: {
+    // Tự động tính logged-in dựa vào token
+    isLoggedIn: (state) => !!state.token,
+    // Lấy tên hiển thị
+    displayName: (state) =>
+      state.user?.displayname || state.user?.username || '',
+  },
+  actions: {
+    // Gọi API login, sau đó lưu cả token và user vào store + localStorage
+    async login(credentials) {
+      const res = await apiClient.post(
+        '/api/auth/login',
+        credentials,
+        { withCredentials: true }
+      )
+
+      if (res.data?.accessToken) {
+        this.token = res.data.accessToken
+        this.user = res.data.user
+
+        localStorage.setItem('token', this.token)
+        localStorage.setItem('user', JSON.stringify(this.user))
+      }
+    },
+
+    // Gọi API refresh token, chỉ cập nhật token
+    async refreshToken() {
+      try {
+        const res = await apiClient.post(
+          '/api/auth/refresh',
+          {},
+          { withCredentials: true }
+        )
+
+        if (res.data?.access_token) {
+          this.token = res.data.access_token
+          localStorage.setItem('token', this.token)
+        }
+      } catch (err) {
+        // Nếu refresh fail thì logout luôn
+        await this.logout()
+        throw err
+      }
+    },
+
+    // Khi app reload, gọi API lấy profile, cập nhật user và localStorage
+    async loadUser() {
+      if (!this.token) return
+
+      try {
+        const res = await apiClient.get(
+          '/api/auth/profile',
+          { withCredentials: true }
+        )
+        this.user = res.data
+        localStorage.setItem('user', JSON.stringify(this.user))
+      } catch {
+        // Nếu lỗi (token hết hạn, etc) thì logout sạch sẽ
+        await this.logout()
+      }
+    },
+
+    // Logout: xóa cả store và localStorage
+    async logout() {
+      try {
+        await apiClient.post('/auth/logout', {}, { withCredentials: true })
+      } catch (e) {
+        // ignore
+      }
+      this.token = ''
+      this.user = null
+      localStorage.removeItem('token')
+      localStorage.removeItem('user')
+    },
+  },
+})
