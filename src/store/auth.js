@@ -73,7 +73,7 @@ export const useAuthStore = defineStore('auth', {
     // Logout: xóa cả store và localStorage
     async logout() {
       try {
-        await apiClient.post('/auth/logout', {}, { withCredentials: true })
+        await apiClient.post('/api/auth/logout', {}, { withCredentials: true })
       } catch (e) {
         // ignore
       }
