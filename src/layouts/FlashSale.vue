@@ -166,7 +166,7 @@ function addToCart(item) {
   position: absolute;
   top: 45%;
   transform: translateY(-50%);
-  z-index: 10;
+  z-index: 1;
   background-color: white;
   border: 1px solid #ccc;
   width: 32px;
