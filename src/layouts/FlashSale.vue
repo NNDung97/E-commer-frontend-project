@@ -1,10 +1,11 @@
 <template>
     <div class="category-background">
-        <div class="container p-2">
+        <div class="container p-2 flash-sale-container">
           <div class="flash-sale-header">
             <div class="flash-sale-title">
               <div class="section-title mb-4">
-                  <i class="fa-solid fa-list"></i>&nbsp;Flash Sale 
+                  <!-- <i class="fa-solid fa-list"></i>&nbsp; -->
+                  Flash Sale 
               </div>
               <div class="countdown-box">
                 <span v-for="(char, index) in countdownArray" :key="index" class="digit-box">
@@ -65,7 +66,7 @@ const countdown = ref('01:59:10')
 const countdownArray = ref([])
 
 onMounted(() => {
-  countdownArray.value = countdown.value.split('') // ["1", "5", ":", "3", "0", ":", "1", "5"]
+  countdownArray.value = countdown.value.split(':') // ["1", "5", ":", "3", "0", ":", "1", "5"]
 })
 
 const flashSaleItems = ref([
@@ -152,6 +153,10 @@ function addToCart(item) {
 .category-background {
     padding: 30px 0;
 }
+.flash-sale-container {
+  background: #FF747D;
+  border-radius: 20px;
+}
 .product-card {
     margin: 20px 0px;
     border: 1px solid #ddd;
@@ -161,7 +166,7 @@ function addToCart(item) {
   position: absolute;
   top: 45%;
   transform: translateY(-50%);
-  z-index: 10;
+  z-index: 1;
   background-color: white;
   border: 1px solid #ccc;
   width: 32px;
@@ -204,22 +209,32 @@ function addToCart(item) {
   margin-bottom: 20px;
 }
 .flash-sale-title {
+  padding-left: 50%;
+  transform: translate(-25%);
   display: flex;
   gap: 20px;
   align-items: baseline;
 }
+.view-all-flash-sale{
+  background: #d4d4d463;
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+
 .view-all-flash-sale p {
   display: flex;
   align-items: center;
   font-size: 18px;
   text-decoration: none;
-  color: #ff0000;
+  color: #ffffff;
   cursor: pointer;
 }
 
-.view-all-flash-sale p:hover {
-  text-decoration: underline;
+.view-all-flash-sale:hover {
+  transform: scale(1.05);
 }
+
+
 
 .countdown-box {
   display: flex;

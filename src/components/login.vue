@@ -28,7 +28,7 @@
         </div>
         
         <div v-else class="modal-content">
-          <input v-model="name" type="text" placeholder="Tên tài khoản" />
+          <input v-model="name" type="text" placeholder="Họ tên" />
           <input v-model="email" type="email" placeholder="Email" />
           <div class="input-password-wrapper">
             <input v-model="password" :type="registershowPassword ? 'text' : 'password'" placeholder="Mật khẩu" />
@@ -52,7 +52,6 @@
 <script setup>
 import { ref, defineEmits,watch } from 'vue'
 import { useAuthStore } from '../store/auth'
-import api from '@/utils/api' 
 
 const authStore = useAuthStore()
 const currentTab = ref('login')
@@ -117,12 +116,104 @@ const register = async () => {
   }
 }
 
-const loginWithGoogle = () => {
-  // Điều hướng đến API backend xử lý OAuth2
-  window.location.href = 'https://your-backend.com/api/auth/google';
+// const handleLogin = (response) => {
+//   console.log('Google Login response:', response)
+//   try {
+//     // const credential = response.credential
+//     // console.log('Google Token:', credential)
+
+//     // Gửi token về backend xác thực
+//     // const res = await axios.post('http://localhost:3000/api/auth/google', {
+//     //   token: credential,
+//     // })
+
+//     // const { accessToken, user } = res.data
+//     // console.log('Đăng nhập thành công:', user)
+
+//     // localStorage.setItem('token', accessToken)
+//   } catch (err) {
+//     console.error('Lỗi đăng nhập:', err)
+//   }
+// }
+
+const callback = (response) => {
+  console.log('Google Login response:', response)
+  if (response.credential) {
+    handleLogin(response)
+  } else {
+    handleError(new Error('Không có thông tin đăng nhập từ Google'))
+  }
 }
+
+const handleLogin = (response) => {
+   try {
+    console.log('✅ GOOGLE LOGIN RESPONSE:', response)
+  } catch (err) {
+    console.error('Lỗi xử lý response:', err)
+  }
+}
+
+const handleError = (err) => {
+  console.error('Google login thất bại', err)
+}
+
 const close = () => emit('close')
 </script>
+
+<template>
+  <div class="modal-backdrop" @click.self="close">
+    <div class="modal-container">
+      <button class="close-btn" @click="close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-tabs-line">
+        <button :class="{active: currentTab === 'login'}" @click="currentTab = 'login'">Đăng nhập</button>
+        <button :class="{active: currentTab === 'register'}" @click="currentTab = 'register'">Đăng ký</button>
+      </div>
+      <transition :name=transitionName mode="out-in">
+        <div v-if="currentTab === 'login'">
+          <div class="modal-content">
+            <input v-model="email" type="email" placeholder="Tên người dùng hoặc Email" />
+            <div class="input-password-wrapper">
+              <input v-model="password"  :type="loginshowPassword ? 'text' : 'password'" placeholder="Mật khẩu" />
+              <button type="button" class="toggle-btn" @click="loginshowPassword = !loginshowPassword">
+                <i :class="loginshowPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+              </button>
+            </div>
+            <div><router-link to="/forgot-password" class="text-blue-500 hover:underline">Quên mật khẩu?</router-link></div>
+            <button class="auth-btn" @click="login">Đăng nhập</button>
+            <p v-if="loginError" class="error-message">{{ loginError }}</p>
+          </div>
+        </div>
+        
+        <div v-else class="modal-content">
+          <input v-model="name" type="text" placeholder="Họ tên" />
+          <input v-model="email" type="email" placeholder="Email" />
+          <div class="input-password-wrapper">
+            <input v-model="password" :type="registershowPassword ? 'text' : 'password'" placeholder="Mật khẩu" />
+            <button type="button" class="toggle-btn" @click="registershowPassword = !registershowPassword">
+                <i :class="registershowPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+            </button>
+          </div>
+          <div class="input-password-wrapper">
+            <input v-model="confirmPassword" :type="confirmregshowPassword ? 'text' : 'password'" placeholder="Xác nhận mật khẩu" />
+            <button type="button" class="toggle-btn" @click="confirmregshowPassword = !confirmregshowPassword">
+                <i :class="confirmregshowPassword ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash'"></i>
+            </button>
+          </div>
+          <button class="auth-btn" @click="register">Đăng ký</button>
+        </div>
+      </transition>
+      <div v-if="currentTab === 'login'" class="Oauth-method">
+        <div class="divider"><span>Hoặc</span></div>
+        <div class="Oauth-method">
+          <div class="oauth-login">
+              <GoogleLogin :callback="callback"/>
+              <button class="oauth-login-btn"><img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png" alt="Facebook" />Đăng nhập với Facebook</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
 
 <style scoped>
 .modal-backdrop {
@@ -346,4 +437,29 @@ const close = () => emit('close')
   font-size: 0.9rem;
 }
 
+.Oauth-method{
+  animation: scale-in 2s ease;
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.oauth-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.g-btn-wrapper {
+  width: 100%;
+}
 </style>

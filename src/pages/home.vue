@@ -2,6 +2,7 @@
 import TopHeader from '../layouts/TopHeader.vue';
 import NavBar from '../layouts/NavBar.vue';
 import ImageSlider from '../layouts/ImageSlider.vue';
+import Slider from '../layouts/Slider.vue';
 import Footer from '../layouts/Footer.vue';
 import Product_Catalog from '../layouts/Product_Catalog.vue';
 import FlashSale from '../layouts/FlashSale.vue';
@@ -11,11 +12,18 @@ useStickyNavbar()
 </script>
 
 <template>
-    <TopHeader />
-    <NavBar />
-    <ImageSlider />
-    <Product_Catalog />
-    <FlashSale />
-    <BestSeller />
-    <Footer />
+    <header>
+        <TopHeader />
+        <NavBar />
+    </header>
+    <body>
+        <Slider />
+        <Product_Catalog />
+        <FlashSale />
+        <BestSeller />
+    </body>
+    <!-- <ImageSlider /> -->
+    <footer>
+        <Footer />
+    </footer>
 </template>

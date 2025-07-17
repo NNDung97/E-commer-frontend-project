@@ -1,0 +1,145 @@
+<template>
+  <div class="slider-container position-relative">
+    <div class="swiper-button-prev-custom">
+      <i class="fa-solid fa-chevron-left"></i>
+    </div>
+    <div class="swiper-button-next-custom">
+      <i class="fa-solid fa-chevron-right"></i>
+    </div>
+
+    <swiper
+      :modules="modules"
+      :slides-per-view="2"
+      :centered-slides="true"
+      :loop="true"
+      :spaceBetween="20"
+      :autoplay="{ delay: 3000, disableOnInteraction: false }"
+      :navigation="{
+        nextEl: '.swiper-button-next-custom',
+        prevEl: '.swiper-button-prev-custom'
+      }"
+      @slideChange="onSlideChange"
+      class="my-swiper"
+    >
+      <swiper-slide
+        v-for="(img, index) in images"
+        :key="index"
+        :class="{ active: index === activeIndex }"
+      >
+        <img :src="img" class="w-full rounded-xl" />
+      </swiper-slide>
+    </swiper>
+  </div>
+</template>
+
+<script setup>
+import { Swiper, SwiperSlide } from 'swiper/vue'
+import { Navigation, Autoplay } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/navigation'
+import { ref, computed, onMounted } from 'vue'
+
+const modules = [Navigation, Autoplay]
+
+const activeIndex = ref(0)
+
+const image = [
+  '/slide/slide1.jpg',
+  '/slide/slide2.jpg',
+  '/slide/slide3.jpg',
+  '/slide/slide4.jpg'
+]
+
+// Tạo ảnh clone đầu/cuối để hỗ trợ loop
+const images = computed(() => [
+  image[image.length - 1],
+  ...image,
+  image[0]
+])
+
+onMounted(() => {
+  setTimeout(() => {
+    const swipers = document.querySelectorAll('.swiper')
+    swipers.forEach((swiper) => {
+      swiper.swiper?.update?.()
+    })
+  }, 100)
+})
+
+function onSlideChange(swiper) {
+  activeIndex.value = swiper.realIndex
+}
+</script>
+
+<style scoped>
+.slider-container {
+  width: 100vw;
+  max-width: 2000px;
+  margin: 0 auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.my-swiper {
+   padding: 150px 0; 
+  /* width: 100%; */
+  overflow: visible;
+}
+
+.swiper-slide {
+  transition: all 1s ease;
+  opacity: 0.5;
+  transform: scale(0.9);
+  display: flex;
+  justify-content: center;
+}
+
+.swiper-slide img {
+  width: 70vw;
+  height: 50vh;
+  max-width: 900px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  object-fit: fill;
+  margin: 0 20px;
+}
+
+.swiper-slide-active,
+.swiper-slide-active img {
+  opacity: 1 !important;
+  transform: scale(1.2);
+  z-index: 1;
+}
+
+.swiper-button-prev-custom,
+.swiper-button-next-custom {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  background: transparent;
+  width: 32px;
+  height: 32px;
+  padding: 30px;
+  border-radius: 50%;
+  font-size: 24px;
+  color: #777777;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+}
+
+.swiper-button-prev-custom {
+  left: -10px;
+}
+
+.swiper-button-next-custom {
+  right: 10px;
+}
+
+.swiper-button-prev-custom:hover,
+.swiper-button-next-custom:hover {
+  color: black;
+  font-size: 30px;
+}
+</style>
