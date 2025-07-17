@@ -117,52 +117,44 @@
 </template>
 
 <script setup>
-import { ref, watch, defineEmits } from 'vue'
+import { ref, defineEmits,watch } from 'vue'
 import { useAuthStore } from '../store/auth'
-import api from '@/utils/api'
-import { GoogleLogin } from 'vue3-google-login'
 
-const emit = defineEmits(['close'])
 const authStore = useAuthStore()
-
-// Tabs & transition
 const currentTab = ref('login')
-const transitionName = ref('slide-left')
+
+const transitionName = ref('slide-left') // mặc định
 
 watch(currentTab, (newTab, oldTab) => {
   if (newTab === 'login' && oldTab === 'register') {
     transitionName.value = 'slide-right'
-  } else {
+  } else if (newTab === 'register' && oldTab === 'login') {
     transitionName.value = 'slide-left'
   }
 })
 
-// Form fields
+const emit = defineEmits(['close'])
+
 const name = ref('')
 const email = ref('')
 const password = ref('')
 const confirmPassword = ref('')
-
-// Toggle password visibility
-const loginShowPassword = ref(false)
-const registerShowPassword = ref(false)
-const confirmRegShowPassword = ref(false)
-
-// Error message
+const loginshowPassword = ref(false)
+const registershowPassword = ref(false)
+const confirmregshowPassword = ref(false)
 const loginError = ref('')
 
-// Login handler
-async function login() {
+const login = async () => {
   loginError.value = ''
   try {
-    await authStore.login({
-      usernameoremail: email.value,
-      userpassword: password.value,
+    const rs = await authStore.login({
+      usernameoremail: email.value,   
+      userpassword:   password.value,
     })
     emit('close')
   } catch (error) {
     console.error('Login failed:', error)
-    if (!error.response) {
+     if (!error.response) {
       loginError.value = 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng hoặc thử lại sau.'
     } else if (error.response.status === 401) {
       loginError.value = 'Email hoặc mật khẩu không chính xác.'
@@ -172,35 +164,67 @@ async function login() {
   }
 }
 
-// Register handler
-async function register() {
+const register = async () => {
   if (password.value !== confirmPassword.value) {
     return alert('Mật khẩu và xác nhận mật khẩu phải khớp.')
   }
   try {
     await api.post('/auth/register', {
-      username: name.value,
-      useremail: email.value,
+      username:     name.value,
+      useremail:    email.value,
       userpassword: password.value,
     })
+    // bạn có thể tự động login hoặc chuyển về tab login
     currentTab.value = 'login'
     alert('Đăng ký thành công. Hãy đăng nhập.')
-  } catch (error) {
-    console.error('Register failed:', error)
+  } catch (err) {
+    console.error(err)
     alert('Đăng ký thất bại. Vui lòng thử lại.')
   }
 }
 
-// Google login callback
-function callback(response) {
+// const handleLogin = (response) => {
+//   console.log('Google Login response:', response)
+//   try {
+//     // const credential = response.credential
+//     // console.log('Google Token:', credential)
+
+//     // Gửi token về backend xác thực
+//     // const res = await axios.post('http://localhost:3000/api/auth/google', {
+//     //   token: credential,
+//     // })
+
+//     // const { accessToken, user } = res.data
+//     // console.log('Đăng nhập thành công:', user)
+
+//     // localStorage.setItem('token', accessToken)
+//   } catch (err) {
+//     console.error('Lỗi đăng nhập:', err)
+//   }
+// }
+
+const callback = (response) => {
   console.log('Google Login response:', response)
-  // TODO: xử lý token hoặc lỗi
+  if (response.credential) {
+    handleLogin(response)
+  } else {
+    handleError(new Error('Không có thông tin đăng nhập từ Google'))
+  }
 }
 
-// Close modal
-function close() {
-  emit('close')
+const handleLogin = (response) => {
+   try {
+    console.log('✅ GOOGLE LOGIN RESPONSE:', response)
+  } catch (err) {
+    console.error('Lỗi xử lý response:', err)
+  }
 }
+
+const handleError = (err) => {
+  console.error('Google login thất bại', err)
+}
+
+const close = () => emit('close')
 </script>
 
 

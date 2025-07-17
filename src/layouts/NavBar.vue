@@ -1,31 +1,43 @@
-<script setup lang="ts">
-import { ref, computed } from 'vue';
-import SearchBoxWithDropdown from '../components/SearchBoxWithDropdown.vue';
-import { useAuthStore } from '../store/auth';
-
-const auth = useAuthStore();
-
-// Reactive state
-const cartCount = ref(3);
-const showLogin = ref(false);
-
-// Computed từ store
-const isAuthenticated = computed(() => auth.isLoggedIn);
-const user = computed(() => auth.user || { name: 'User' });
-
-// Nếu user không có avatar, generate fallback
-const defaultAvatarUrl = computed(() =>
-  `https://ui-avatars.com/api/?name=${encodeURIComponent(user.value.name)}&background=ff8c8c&color=fff`
-);
-</script>
-
 <template>
-  <nav class="navbar navbar-expand-lg sticky-top bg-pink">
+  <!-- Top Header -->
+  <div id="topNavbar" class="topbar text-center">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>
+        <a href="#" class="text-black text-decoration-none underline">Tin tức</a>
+        <span class="mx-2">|</span>
+        <a href="#" class="text-black text-decoration-none underline">Liên hệ</a>
+        <span class="mx-2">|</span>
+        <a href="#" class="text-black text-decoration-none underline">Quảng cáo</a>
+      </div>
+      <div>
+        <a
+          v-if="!isAuthenticated"
+          class="login text-black text-decoration-none underline"
+          @click="showLogin = true"
+        >
+          Đăng nhập
+        </a>
+        <span v-else class="greeting">
+          Xin chào, {{ displayName }}
+        </span>
+        <LoginModal
+          v-model:visible="showLogin"
+          @login-success="onLoginSuccess"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar chính -->
+  <nav
+    id="mainNavbar"
+    class="navbar navbar-expand-lg"
+    style="top: 40px;"
+  >
     <div class="container">
       <!-- Logo -->
-      <router-link to="/" class="navbar-brand d-flex align-items-center">
-        <img src="/logoCheese.png" height="60" alt="CheeseFamily" />
-        <span class="ms-2">CheeseFamily</span>
+      <router-link to="/" class="navbar-brand d-flex align-items-center ms-4">
+        <img src="/images/logo.png" alt="CheeHouse" class="logo-img" />
       </router-link>
 
       <!-- collapse button trên mobile -->
@@ -50,7 +62,7 @@ const defaultAvatarUrl = computed(() =>
         <!-- Cart & User/Login -->
         <ul class="navbar-nav ms-auto align-items-center">
           <!-- Cart -->
-          <li class="nav-item me-3">
+          <li class="nav-item me-3 cart">
             <router-link to="/cart" class="nav-link position-relative">
               <i class="fa-solid fa-cart-shopping fa-lg"></i>
               <span
@@ -60,8 +72,8 @@ const defaultAvatarUrl = computed(() =>
             </router-link>
           </li>
 
-          <!-- Nếu đã đăng nhập: dropdown avatar -->
-          <li class="nav-item dropdown">
+          <!-- Dropdown avatar khi đã đăng nhập -->
+          <li class="nav-item dropdown relauser">
             <a
               class="nav-link dropdown-toggle d-flex align-items-center"
               href="#"
@@ -75,7 +87,7 @@ const defaultAvatarUrl = computed(() =>
                 height="30"
                 alt="avatar"
               />
-              <span class="ms-2">{{ user.name }}</span>
+              <span class="user-name">{{ displayName }}</span>
             </a>
             <ul class="dropdown-menu dropdown-menu-end">
               <li>
@@ -98,15 +110,128 @@ const defaultAvatarUrl = computed(() =>
           </li>
         </ul>
       </div>
-    </div>
 
-    <!-- Login Modal Component -->
-    <LoginModal v-model:visible="showLogin" />
+      <!-- Login Modal Component -->
+      <LoginModal v-model:visible="showLogin" @login-success="onLoginSuccess" />
+    </div>
   </nav>
+
+  <!-- Navbar phụ -->
+  <nav id="secondaryNavbar">
+    <div class="container-fluid">
+      <ul class="nav justify-content-center align-items-center">
+        <li class="nav-item me-4">
+          <button class="btn btn-link text-white p-0">
+            <i class="fas fa-bars fa-lg"></i>
+          </button>
+        </li>
+        <li class="nav-item me-4">
+          <a class="nav-link text-white" href="#">DANH MỤC SẢN PHẨM</a>
+        </li>
+        <li class="nav-item me-4">
+          <a class="nav-link text-white" href="#">SẢN PHẨM MỚI</a>
+        </li>
+        <li class="nav-item dropdown me-4">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="lamThaoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            LAM THẢO BEAUTY
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="lamThaoDropdown">
+            <li><a class="dropdown-item" href="#">Mỹ phẩm 1</a></li>
+            <li><a class="dropdown-item" href="#">Mỹ phẩm 2</a></li>
+          </ul>
+        </li>
+        <li class="nav-item me-4">
+          <a class="nav-link text-white" href="#">💖 DEAL HOT DƯỚI 100K 💖</a>
+        </li>
+        <li class="nav-item dropdown me-4">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="newsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            TIN TỨC
+          </a>
+          <ul class="dropdown-menu" aria-labelledby="newsDropdown">
+            <li><a class="dropdown-item" href="#">Tin tức A</a></li>
+            <li><a class="dropdown-item" href="#">Tin tức B</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#">TRA CỨU ĐƠN HÀNG</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Nội dung chính -->
+  <div class="main-content">
+    <router-view />
+  </div>
 </template>
 
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import SearchBoxWithDropdown from '../components/SearchBoxWithDropdown.vue'
+import LoginModal from '../components/login.vue'
+import { useAuthStore } from '../store/auth'
+
+const auth = useAuthStore()
+const cartCount = ref(3)
+const showLogin = ref(false)
+const isAuthenticated = computed(() => auth.isLoggedIn)
+const user = computed(() => auth.user || { name: 'User' })
+
+// Tên hiển thị ưu tiên displayname hoặc name hoặc username
+const displayName = computed(() =>
+  auth.user?.displayname || user.value.name || auth.user?.username || 'User'
+)
+
+// Avatar fallback nếu không có
+const defaultAvatarUrl = computed(() =>
+  `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName.value)}&background=ff8c8c&color=fff`
+)
+
+function onLoginSuccess(userData: any) {
+  auth.setUser(userData)
+  showLogin.value = false
+}
+</script>
+
 <style scoped>
-/* Optional: add transition for smooth dropdown */
+/* Top header fixed */
+#topNavbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1040;
+  background-color: #f8f9fa;
+  padding: 8px 0;
+}
+
+/* Navbar chính fixed */
+#mainNavbar {
+  position: fixed;
+  top: 40px;
+  width: 100%;
+  z-index: 1030;
+  background-color: #FEEDEE;
+}
+
+/* Navbar phụ sticky dưới navbar chính */
+#secondaryNavbar {
+  margin-top: 186px; 
+  background-color: #F999B7;
+}
+
+/* Đệm margin cho nội dung chính */
+.main-content {
+  margin-top: 152px;
+}
+
+/* Phóng to logo */
+.logo-img {
+  width: 120px;
+  height: auto;
+  display: block;
+}
+
+/* Hiệu ứng dropdown */
 .dropdown-enter-active,
 .dropdown-leave-active {
   transition: opacity 0.2s;
@@ -116,99 +241,37 @@ const defaultAvatarUrl = computed(() =>
   opacity: 0;
 }
 
-.relauser {
-  position: relative;
-}
-
+/* Dropdown user */
+.relauser { position: relative; }
 .relauser .dropdown {
   position: absolute;
   top: 100%;
   left: 0;
-  /* margin-top: 8px; */
   width: 200px;
   background: #fff;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   border-radius: 10px;
   padding: 10px 16px;
-  /* z-index: 1000; */
-  transform: none !important;
 }
+.relauser .dropdown li:hover { color: #007bff; }
 
-.relauser .dropdown ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.relauser .dropdown li {
-  padding: 6px 0;
-  font-size: 14px;
-  color: #333;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 0.2s;
-}
-
-.relauser .dropdown li:hover {
-  color: #007bff;
-}
-
+/* Badge */
 .badge {
   position: absolute;
   top: 2px;
   right: -5px;
-  background-color: white;
-  color: rgb(0, 0, 0);
   font-weight: bold;
-  padding: 2px 6px;
-  border-radius: 50%;
-  font-size: 15px;
 }
-.user-name {
-  margin-left: 8px;
-  color: #333;
-}
-#mainNavbar {
-  position: sticky;
-  top: 0;
-  z-index: 9999; /* Đảm bảo nằm trên các phần tử khác */
-  background-color: #ffe6ec; /* Giữ màu nền */
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Bóng nhẹ khi dính */
-}
-.navbar-nav > li.d-flex.gap-4 {
-  /* nhóm container chứa 3 phần hỗ trợ, giỏ hàng, user */
-  gap: 30px; /* khoảng cách đều */
-  margin-left: auto; /* đẩy sang phải */
-}
-
-.support {
-  font-size: 14px;
-  color: #333;
-}
-
-.support i {
-  color: #ff6783; /* icon màu hồng tươi */
-}
-
-.cart {
-  font-size: 18px;
-  color: #333;
-  position: relative;
-}
-
 .cart .badge {
-  position: absolute;
-  top: -6px;
-  right: -10px;
   background-color: #ff4747;
   color: white;
-  border-radius: 50%;
-  padding: 2px 6px;
-  font-size: 12px;
 }
 
-.user-name {
-  color: #333;
+/* Link menu */
+.nav-link {
   font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.9rem;
 }
+.nav-link:hover { opacity: 0.8; }
 </style>

@@ -1,5 +1,5 @@
 <script setup>
-import TopHeader from '../layouts/TopHeader.vue';
+// import TopHeader from '../layouts/TopHeader.vue';
 import NavBar from '../layouts/NavBar.vue';
 import ImageSlider from '../layouts/ImageSlider.vue';
 import Slider from '../layouts/Slider.vue';
@@ -13,7 +13,7 @@ useStickyNavbar()
 
 <template>
     <header>
-        <TopHeader />
+        <!-- <TopHeader /> -->
         <NavBar />
     </header>
     <body>

@@ -1,6 +1,6 @@
 <template>
     <div class="layout">
-        <TopHeader />
+        <!-- <TopHeader /> -->
         <NavBar />
         <div class="content container mt-5">
             <div class="row">
@@ -51,7 +51,7 @@
 
 <script setup>
 import { ref, computed  } from 'vue'
-import TopHeader from '../layouts/TopHeader.vue';
+// import TopHeader from '../layouts/TopHeader.vue';
 import NavBar from '../layouts/NavBar.vue';
 import Footer from '../layouts/Footer.vue';
 import Orders from '../components/orders.vue';

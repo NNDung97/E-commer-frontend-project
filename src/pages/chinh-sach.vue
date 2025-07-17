@@ -1,6 +1,6 @@
 <template>
     <div class="wrapper">
-    <TopHeader />
+    <!-- <TopHeader /> -->
     <NavBar />
     <div class="chinh-sach-page">
         <transition name="fade" mode="out-in">
@@ -35,7 +35,7 @@
 <script setup>
 import { useRoute } from 'vue-router';
 import { ref, watch } from 'vue';
-import TopHeader from '../layouts/TopHeader.vue';
+// import TopHeader from '../layouts/TopHeader.vue';
 import Footer from '../layouts/Footer.vue';
 import PrivacyPolicy from '../components/PrivacyPolicy.vue';
 import NavBar from '../layouts/NavBar.vue';
