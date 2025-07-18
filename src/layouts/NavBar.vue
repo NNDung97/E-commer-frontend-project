@@ -10,20 +10,20 @@
         <a href="#" class="text-black text-decoration-none underline">Quảng cáo</a>
       </div>
       <div>
-        <a
+        <!-- <a
           v-if="!isAuthenticated"
           class="login text-black text-decoration-none underline"
           @click="showLogin = true"
         >
           Đăng nhập
-        </a>
-        <span v-else class="greeting">
+        </a> -->
+        <span v-if="isAuthenticated" class="greeting">
           Xin chào, {{ displayName }}
         </span>
-        <LoginModal
+        <!-- <LoginModal
           v-model:visible="showLogin"
           @login-success="onLoginSuccess"
-        />
+        /> -->
       </div>
     </div>
   </div>
@@ -66,14 +66,19 @@
             <router-link to="/cart" class="nav-link position-relative">
               <i class="fa-solid fa-cart-shopping fa-lg"></i>
               <span
-                class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle"
+                class="badge"
                 v-if="cartCount > 0"
               >{{ cartCount }}</span>
             </router-link>
           </li>
 
           <!-- Dropdown avatar khi đã đăng nhập -->
-          <li class="nav-item dropdown relauser">
+          <li v-if="!isAuthenticated" class="nav-item me-3 user" @click="showLogin = true">
+            <div class="nav-link position-relative">
+              <i class="fa-solid fa-user fa-lg"></i>
+            </div>
+          </li>
+          <li v-else class="nav-item dropdown relauser">
             <a
               class="nav-link dropdown-toggle d-flex align-items-center"
               href="#"
@@ -110,9 +115,6 @@
           </li>
         </ul>
       </div>
-
-      <!-- Login Modal Component -->
-      <LoginModal v-model:visible="showLogin" @login-success="onLoginSuccess" />
     </div>
   </nav>
 
@@ -160,12 +162,14 @@
   </nav>
 
   <!-- Nội dung chính -->
-  <div class="main-content">
+  <!-- <div class="main-content">
     <router-view />
-  </div>
+  </div> -->
+  <!-- Login Modal Component -->
+  <LoginModal v-if="showLogin" @close="showLogin = false" />
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, computed } from 'vue'
 import SearchBoxWithDropdown from '../components/SearchBoxWithDropdown.vue'
 import LoginModal from '../components/login.vue'
@@ -186,11 +190,6 @@ const displayName = computed(() =>
 const defaultAvatarUrl = computed(() =>
   `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName.value)}&background=ff8c8c&color=fff`
 )
-
-function onLoginSuccess(userData: any) {
-  auth.setUser(userData)
-  showLogin.value = false
-}
 </script>
 
 <style scoped>
@@ -261,6 +260,7 @@ function onLoginSuccess(userData: any) {
   top: 2px;
   right: -5px;
   font-weight: bold;
+  border-radius: 50%;
 }
 .cart .badge {
   background-color: #ff4747;

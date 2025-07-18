@@ -75,7 +75,7 @@
           <input v-model="email" type="email" placeholder="Email" />
           <div class="input-password-wrapper">
             <input
-              v-model="password"
+              v-model="registerpassword"
               :type="registerShowPassword ? 'text' : 'password'"
               placeholder="Mật khẩu"
             />
@@ -146,10 +146,11 @@ const emit = defineEmits(['close'])
 const name = ref('')
 const email = ref('')
 const password = ref('')
+const registerpassword = ref('')
 const confirmPassword = ref('')
-const loginshowPassword = ref(false)
-const registershowPassword = ref(false)
-const confirmregshowPassword = ref(false)
+const loginShowPassword = ref(false)
+const registerShowPassword = ref(false)
+const confirmRegShowPassword = ref(false)
 const loginError = ref('')
 
 const login = async () => {
@@ -173,14 +174,14 @@ const login = async () => {
 }
 
 const register = async () => {
-  if (password.value !== confirmPassword.value) {
+  if (registerpassword.value !== confirmPassword.value) {
     return alert('Mật khẩu và xác nhận mật khẩu phải khớp.')
   }
   try {
     await api.post('/auth/register', {
       username:     name.value,
       useremail:    email.value,
-      userpassword: password.value,
+      userpassword: registerpassword.value,
     })
     // bạn có thể tự động login hoặc chuyển về tab login
     currentTab.value = 'login'
@@ -211,6 +212,10 @@ const handleLogin = (response) => {
 const handleError = (err) => {
   console.error('Google login thất bại', err)
 }
+
+const props = defineProps({
+  visible: Boolean
+})
 
 const close = () => emit('close')
 </script>

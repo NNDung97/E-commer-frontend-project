@@ -254,7 +254,7 @@ h4 {
 .user {
   position: relative;
   margin-left: 20px;
-  font-size: 22px;
+  font-size: 20px;
   cursor: pointer;
   color: var(--color-text-dark);
   transition: transform 0.2s ease-in-out, color 0.3s;
