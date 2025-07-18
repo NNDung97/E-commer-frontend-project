@@ -73,7 +73,7 @@ function onSlideChange(swiper) {
 
 <style scoped>
 .slider-container {
-  width: 100vw;
+  width: 80vw;
   max-width: 2000px;
   margin: 0 auto;
   overflow: hidden;
@@ -81,7 +81,7 @@ function onSlideChange(swiper) {
 }
 
 .my-swiper {
-   padding: 150px 0; 
+   padding: 100px 0; 
   /* width: 100%; */
   overflow: visible;
 }
@@ -95,8 +95,8 @@ function onSlideChange(swiper) {
 }
 
 .swiper-slide img {
-  width: 70vw;
-  height: 50vh;
+  width: 50vw;
+  height: 35vh;
   max-width: 900px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);

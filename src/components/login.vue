@@ -117,7 +117,7 @@
 </template>
 
 <script setup>
-import { ref, defineEmits,watch } from 'vue'
+import { ref, defineEmits,watch, onMounted, onBeforeUnmount } from 'vue'
 import { useAuthStore } from '../store/auth'
 
 const authStore = useAuthStore()
@@ -131,6 +131,14 @@ watch(currentTab, (newTab, oldTab) => {
   } else if (newTab === 'register' && oldTab === 'login') {
     transitionName.value = 'slide-left'
   }
+})
+
+onMounted(() => {
+  document.body.style.overflow = 'hidden'
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
 })
 
 const emit = defineEmits(['close'])
@@ -183,26 +191,6 @@ const register = async () => {
   }
 }
 
-// const handleLogin = (response) => {
-//   console.log('Google Login response:', response)
-//   try {
-//     // const credential = response.credential
-//     // console.log('Google Token:', credential)
-
-//     // Gửi token về backend xác thực
-//     // const res = await axios.post('http://localhost:3000/api/auth/google', {
-//     //   token: credential,
-//     // })
-
-//     // const { accessToken, user } = res.data
-//     // console.log('Đăng nhập thành công:', user)
-
-//     // localStorage.setItem('token', accessToken)
-//   } catch (err) {
-//     console.error('Lỗi đăng nhập:', err)
-//   }
-// }
-
 const callback = (response) => {
   console.log('Google Login response:', response)
   if (response.credential) {
@@ -236,7 +224,7 @@ const close = () => emit('close')
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  z-index: 9999;
 }
 .auth-tabs-line {
   display: flex;
