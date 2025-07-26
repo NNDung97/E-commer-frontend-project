@@ -1,0 +1,90 @@
+<template>
+  <div class="sidebar bg-light shadow" :class="{ show: isMobileShow }">
+    <div class="sidebar-header d-flex align-items-center mb-3">
+      <i class="fas fa-home fs-4 me-2 text-primary"></i>
+      <span class="fs-5 fw-semibold">Chee Admin</span>
+    </div>
+
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item" v-for="item in menuItems" :key="item.name">
+        <a
+          href="#"
+          class="nav-link"
+          :class="{ active: selectedMenu === item.name }"
+          @click.prevent="selectMenu(item.name)"
+        >
+          <i :class="`bi ${item.icon} me-2`"></i>
+          {{ item.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</template>
+
+<script setup>
+import { ref, defineProps, watch } from 'vue'
+
+defineProps({
+  isMobileShow: Boolean // để toggle từ ngoài (mobile)
+})
+
+const selectedMenu = ref('Home')
+
+const selectMenu = (name) => {
+  selectedMenu.value = name
+}
+
+const menuItems = [
+  { name: 'Home', label: 'Trang chủ', icon: 'bi-house' },
+  { name: 'Dashboard', label: 'Thống kê', icon: 'bi-speedometer2' },
+  { name: 'Slide', label: 'Slide', icon: 'bi-sliders' },
+  { name: 'Orders', label: 'Đơn hàng', icon: 'bi-cart' },
+  { name: 'Products', label: 'Sản phẩm', icon: 'bi-box-seam' },
+  { name: 'Customers', label: 'Khách hàng', icon: 'bi-people' },
+  { name: 'Category', label: 'Danh mục sản phẩm', icon: ''},
+]
+</script>
+
+<style scoped>
+.sidebar {
+  width: 260px;
+  min-height: 100%;
+  padding: 20px;
+  position: relative;
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Mobile: ẩn mặc định */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #fff;
+    z-index: 1050;
+    transform: translateX(-100%);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+}
+
+.nav-link {
+  color: #333;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #e7f1ff;
+  color: #0d6efd;
+}
+
+.nav-link.active {
+  background-color: #0d6efd;
+  color: white !important;
+}
+</style>

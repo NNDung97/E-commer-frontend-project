@@ -4,8 +4,9 @@ import forgotPasswordRouters from './forgotpassword.router'
 import cartRouters from './cart.router'
 import profileRouters from './profile.router'
 import adminRouters from './admin.router'
-import chinhSachRouter from '../router/chinhsach.router'
-import productItem from '../router/product-item.router'
+import chinhSachRouter from './chinhsach.router'
+import productItem from './product-item.router'
+import verifyOTP from './verifyOTP.router'
 
 const routes = [
   ...homeRouters,
@@ -14,12 +15,26 @@ const routes = [
   ...profileRouters,
   ...adminRouters,
   ...chinhSachRouter,
-  ...productItem
+  ...productItem,
+  ...verifyOTP
 ]
 
 const router = createRouter({
   history: createWebHistory(),
   routes
 })
+
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token')
+  console.log("check token",token)
+
+  if (to.meta.requiresAuth && !token) {
+    // Nếu chưa đăng nhập → chuyển sang login
+    next({ path: '/', query: { redirect: to.fullPath } })
+  } else {
+    next() // ✅ Cho phép truy cập
+  }
+})
+
 
 export default router

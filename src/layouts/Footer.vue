@@ -44,19 +44,23 @@ import ChinhSach from '../pages/chinh-sach.vue';
                     <img
                     src="/public/delivery/cheesefamilydelivery.png"
                     alt="Cheese Family Delivery"
+                    title="Giao hàng nhà Chee"
                     />
                 </div>
 
                 <div class="contact-item col-xl-2 col-lg-4 col-sm-6">
-                    <img src="" alt="EMS" />
+                    <img src="https://www.ems.post/sites/default/files/styles/operator_logo/public/operator-logos/operator_logo_ems_133.jpg?itok=d09FKJ7z" alt="EMS" 
+                    title="EMS Express"/>
                 </div>
 
                 <div class="contact-item col-xl-2 col-lg-4 col-sm-6">
-                    <img src="" alt="FUTA" />
+                    <img src="https://storage.googleapis.com/futa-express-web-cms-prod/LOGO_FUTA_GROUP_2023_02_1af51d9108/LOGO_FUTA_GROUP_2023_02_1af51d9108.png" alt="FUTA" 
+                    title="Futa Express"/>
                 </div>
 
                 <div class="contact-item col-xl-2 col-lg-4 col-sm-6">
-                    <img src="" alt="GHN" />
+                    <img src="https://cdn.haitrieu.com/wp-content/uploads/2022/05/Logo-GHN-Slogan-En-350x117.png" alt="GHN" 
+                    title="GHN Express"/>
                 </div>
                 </div>
             </div>
@@ -97,3 +101,17 @@ import ChinhSach from '../pages/chinh-sach.vue';
         </div>
     </footer>
 </template>
+
+<style scoped>
+.contact-item{
+    transition: transform 0.5s ease;
+}
+.contact-item:hover{
+    scale: 1.2;
+}
+
+.contact-item img{
+    object-fit: fill;
+    width: auto;
+}
+</style>

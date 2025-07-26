@@ -8,7 +8,7 @@
       <div class="form-left">
         <div class="form-group">
           <label>Tên đăng nhập</label>
-          <p class="static-text">Nguyen A</p>
+          <p class="static-text">{{ user.username }}</p>
         </div>
 
         <div class="form-group">
@@ -19,14 +19,14 @@
         <div class="form-group">
           <label>Email</label>
           <p class="static-text">
-            ng*********@gmail.com <a href="#">Thay Đổi</a>
+           {{ maskEmail(user.useremail) }} <a href="#">Thay Đổi</a>
           </p>
         </div>
 
         <div class="form-group">
           <label>Số điện thoại</label>
           <p class="static-text">
-            ********25 <a href="#">Thay Đổi</a>
+            {{ maskPhone(user.userphonenumber) }} <a href="#">Thay Đổi</a>
           </p>
         </div>
 
@@ -69,11 +69,35 @@
 
 <script setup>
 import { ref, computed, reactive } from 'vue';
+import { useAuthStore } from '../store/auth'
+import { storeToRefs } from 'pinia'
+
+const auth = useAuthStore()
+const { user } = storeToRefs(auth)
+console.log(user)
+
+const maskEmail = (email) => {
+  const [local, domain] = email.split('@')
+  if (local.length <= 2) return '*'.repeat(local.length) + '@' + domain
+
+  const visible = local.slice(0, 2)
+  const masked = '*'.repeat(local.length - 2)
+
+  return visible + masked + '@' + domain
+}
+
+const maskPhone = (phone) => {
+  if (!phone || typeof phone !== 'string') return ''
+  const visibleDigits = 2
+  const masked = '*'.repeat(phone.length - visibleDigits)
+  const visible = phone.slice(-visibleDigits)
+  return masked + visible
+}
 
 // form reactive
 const form = reactive({
-  name: 'A',
-  gender: 'Nam',
+  name: user.value.displayname,
+  gender: user.value.usergender,
   day: '',
   month: '',
   year: '',

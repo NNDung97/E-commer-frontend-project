@@ -60,7 +60,7 @@
         </div>
 
         <!-- Cart & User/Login -->
-        <ul class="navbar-nav ms-auto align-items-center">
+        <ul class="navbar-nav ms-auto align-items-center" style="display: flex;flex-direction: row;">
           <!-- Cart -->
           <li class="nav-item me-3 cart">
             <router-link to="/cart" class="nav-link position-relative">
@@ -176,7 +176,7 @@ import LoginModal from '../components/login.vue'
 import { useAuthStore } from '../store/auth'
 
 const auth = useAuthStore()
-const cartCount = ref(3)
+const cartCount = ref(0)
 const showLogin = ref(false)
 const isAuthenticated = computed(() => auth.isLoggedIn)
 const user = computed(() => auth.user || { name: 'User' })

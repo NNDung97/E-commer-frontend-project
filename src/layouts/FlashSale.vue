@@ -3,7 +3,7 @@
         <div class="container p-2 flash-sale-container">
           <div class="flash-sale-header">
             <div class="flash-sale-title">
-              <div class="section-title mb-4">
+              <div class="section-title">
                   <!-- <i class="fa-solid fa-list"></i>&nbsp; -->
                   Flash Sale 
               </div>
@@ -14,7 +14,7 @@
               </div>
             </div>
             <div class="view-all-flash-sale">
-              <p>Xem tất cả &nbsp; <i class="fa-solid fa-arrow-right"></i></p>
+              <p>Xem tất cả &nbsp;</p><i class="fa-solid fa-arrow-right"></i>
             </div>
           </div>
             <div class="flash-sale-wrapper position-relative">
@@ -219,6 +219,9 @@ function addToCart(item) {
   background: #d4d4d463;
   padding: 5px 10px;
   border-radius: 20px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
 }
 
 .view-all-flash-sale p {
@@ -226,7 +229,6 @@ function addToCart(item) {
   align-items: center;
   font-size: 18px;
   text-decoration: none;
-  color: #ffffff;
   cursor: pointer;
 }
 
@@ -259,5 +261,30 @@ function addToCart(item) {
   border-color: #ddd !important;
   cursor: not-allowed;
   opacity: 0.6;
+}
+@media (max-width: 768px) {
+  .view-all-flash-sale p {
+    display: none;
+  }
+
+  .flash-sale-title{
+    padding-left: 0;
+    transform: none;
+  }
+  .swiper-button-prev-custom,
+.swiper-button-next-custom {
+  background: #cccccc1f;
+}
+.swiper-button-prev-custom:hover,
+.swiper-button-next-custom:hover {
+  background-color: #f2f2f233;
+}
+.swiper-button-prev-custom {
+  left: -10px;
+}
+
+.swiper-button-next-custom {
+  right: -10px;
+}
 }
 </style>

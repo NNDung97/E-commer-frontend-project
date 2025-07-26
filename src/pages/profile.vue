@@ -13,7 +13,7 @@
                                 alt="avatar"
                             />
                             <div class="user-info">
-                                <div class="username">Nguyen A</div>
+                                <div class="username">{{ user.displayname }}</div>
                                 <div class="edit-profile">
                                 <i class="icon">✏️</i>
                                 <span>Sửa Hồ Sơ</span>
@@ -50,13 +50,19 @@
 </template>
 
 <script setup>
-import { ref, computed  } from 'vue'
+import { ref, computed, onMounted  } from 'vue'
 // import TopHeader from '../layouts/TopHeader.vue';
 import NavBar from '../layouts/NavBar.vue';
 import Footer from '../layouts/Footer.vue';
 import Orders from '../components/orders.vue';
 import Myprofile from '../components/myprofile.vue';
 import MyVoucher from '../components/myvoucher.vue';
+
+import { useAuthStore } from '../store/auth'
+import { storeToRefs } from 'pinia'
+
+const auth = useAuthStore()
+const { user } = storeToRefs(auth)
 
 const currentTab = ref('profile');
 const currentComponent = computed(() => {
@@ -70,16 +76,6 @@ const currentComponent = computed(() => {
 </script>
 
 <style scoped>
-.layout {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
-
-.content {
-  flex: 1;
-}
-
 .profile-sidebar ul {
   list-style: none; /* Bỏ dấu chấm */
   padding: 0;

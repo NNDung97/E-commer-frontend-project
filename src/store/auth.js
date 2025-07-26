@@ -33,6 +33,19 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
+    //login with google
+    async loginwithgoogle(credentials) {
+      const res = await apiClient.post('/api/auth/google-login', { idToken: credentials }, {withCredentials:true})
+      if (res.data?.accessToken) {
+        this.token = res.data.accessToken
+        this.user = res.data.user
+        console.log('checkcheck',this.token)
+
+        // localStorage.setItem('token', this.token)
+        // localStorage.setItem('user', JSON.stringify(this.user))
+      }
+    },
+
     // Gọi API refresh token, chỉ cập nhật token
     async refreshToken() {
       try {
@@ -55,17 +68,16 @@ export const useAuthStore = defineStore('auth', {
 
     // Khi app reload, gọi API lấy profile, cập nhật user và localStorage
     async loadUser() {
+      const token = localStorage.getItem('access_token')
       if (!this.token) return
 
       try {
-        const res = await apiClient.get(
-          '/api/auth/profile',
-          { withCredentials: true }
-        )
+        const res = await apiClient.get('/api/auth/profile')
         this.user = res.data
         localStorage.setItem('user', JSON.stringify(this.user))
-      } catch {
+      } catch (err){
         // Nếu lỗi (token hết hạn, etc) thì logout sạch sẽ
+        console.warn('Token hết hạn hoặc lỗi xác thực:', err.response?.data)
         await this.logout()
       }
     },
@@ -82,5 +94,7 @@ export const useAuthStore = defineStore('auth', {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
     },
+
+    //
   },
 })

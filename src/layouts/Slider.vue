@@ -52,9 +52,9 @@ const image = [
 
 // Tạo ảnh clone đầu/cuối để hỗ trợ loop
 const images = computed(() => [
-  image[image.length - 1],
+  image[image.length - 2],
   ...image,
-  image[0]
+  // image[0]
 ])
 
 onMounted(() => {
@@ -141,5 +141,18 @@ function onSlideChange(swiper) {
 .swiper-button-next-custom:hover {
   color: black;
   font-size: 30px;
+}
+
+@media (max-width: 768px) {
+  .slider-container{
+    width: 100vw;
+  }
+  .swiper-slide img {
+    height: 20vh;
+  }
+  .my-swiper {
+   padding: 50px 0; 
+  overflow: visible;
+}
 }
 </style>

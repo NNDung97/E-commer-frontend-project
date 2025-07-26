@@ -70,9 +70,12 @@
         </div>
 
         <!-- REGISTER -->
-        <div v-else class="modal-content">
+        <div v-else>
+          <div class="modal-content">
           <input v-model="name" type="text" placeholder="Họ tên" />
+          <p class="register-error">{{ nameerrmsg }}</p>
           <input v-model="email" type="email" placeholder="Email" />
+          <p class="register-error">{{ emailerrmsg }}</p>
           <div class="input-password-wrapper">
             <input
               v-model="registerpassword"
@@ -91,6 +94,7 @@
               ></i>
             </button>
           </div>
+          <p class="register-error">{{  }}</p>
           <div class="input-password-wrapper">
             <input
               v-model="confirmPassword"
@@ -109,7 +113,9 @@
               ></i>
             </button>
           </div>
+          <p class="register-error">{{ passworderrmsg }}</p>
           <button class="auth-btn" @click="register">Đăng ký</button>
+          </div>
         </div>
       </transition>
     </div>
@@ -119,9 +125,14 @@
 <script setup>
 import { ref, defineEmits,watch, onMounted, onBeforeUnmount } from 'vue'
 import { useAuthStore } from '../store/auth'
+import { useRouter } from 'vue-router'
 
 const authStore = useAuthStore()
 const currentTab = ref('login')
+const router = useRouter();
+const nameerrmsg = ref('')
+const emailerrmsg = ref('')
+const passworderrmsg = ref('')
 
 const transitionName = ref('slide-left') // mặc định
 
@@ -173,27 +184,54 @@ const login = async () => {
   }
 }
 
-const register = async () => {
+const validateRegister = () => {
+   let valid = true
+  passworderrmsg.value = ''
+  emailerrmsg.value = ''
+  nameerrmsg.value = ''
+  if (!nameerrmsg.value?.trim())
+  {
+    nameerrmsg.value = 'Tên người dùng không được để trống.'
+    valid = false
+  }
+  if(!isValidEmail(email.value))
+  {
+    emailerrmsg.value = 'Email không đúng định dạng.'
+    valid = false
+  }
+  if (!registerpassword.value?.trim() || !confirmPassword.value?.trim()) 
+  {
+  passworderrmsg.value = 'Mật khẩu hoặc xác nhận mật khẩu không được để trống!'
+  valid = false
+  }
+
   if (registerpassword.value !== confirmPassword.value) {
-    return alert('Mật khẩu và xác nhận mật khẩu phải khớp.')
+    passworderrmsg.value = 'Xác nhận mật khẩu phải khớp với mật khẩu!'
+    valid = false
+  }
+  return valid
+}
+
+const register = async () => {
+  if (!validateRegister()) {
+    return
   }
   try {
-    await api.post('/auth/register', {
-      username:     name.value,
-      useremail:    email.value,
-      userpassword: registerpassword.value,
-    })
-    // bạn có thể tự động login hoặc chuyển về tab login
-    currentTab.value = 'login'
-    alert('Đăng ký thành công. Hãy đăng nhập.')
+    console.log(name.value, email.value, registerpassword.value)
+    router.push({ path: '/verify', query: { email: email.value } })
   } catch (err) {
     console.error(err)
     alert('Đăng ký thất bại. Vui lòng thử lại.')
   }
 }
 
-const callback = (response) => {
-  console.log('Google Login response:', response)
+const isValidEmail = (email) => {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+  return regex.test(email)
+}
+
+const callback = async (response) => {
+  console.log('[Callback] Google Login Response:', response);
   if (response.credential) {
     handleLogin(response)
   } else {
@@ -201,9 +239,16 @@ const callback = (response) => {
   }
 }
 
-const handleLogin = (response) => {
+const handleLogin = async (response) => {
    try {
+    if (authStore.token) {
+      console.log('Đã đăng nhập rồi, bỏ qua.')
+      return
+    }
     console.log('✅ GOOGLE LOGIN RESPONSE:', response)
+    await authStore.loginwithgoogle(response.credential)
+    emit('close')
+    return
   } catch (err) {
     console.error('Lỗi xử lý response:', err)
   }
@@ -211,6 +256,8 @@ const handleLogin = (response) => {
 
 const handleError = (err) => {
   console.error('Google login thất bại', err)
+  emit('close')
+  throw err
 }
 
 const props = defineProps({
@@ -359,7 +406,7 @@ const close = () => emit('close')
   border: 1px solid #ccc;
 }
 .auth-btn {
-  margin: 1.6rem auto 0;
+  margin: 3.2rem auto 0;
   padding: auto 10px;
   width: 100%;
   border: none;
@@ -435,6 +482,13 @@ const close = () => emit('close')
   font-size: 1rem;
   padding: 0 10px;
 }
+
+.register-error{
+  height: 20px;
+  font-size: 14px;
+  color: #dc2626;
+}
+
 .error-message {
   color: #dc2626;
   margin-top: 1.6rem;

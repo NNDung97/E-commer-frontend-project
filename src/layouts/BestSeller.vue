@@ -212,4 +212,26 @@ function addToCart(item) {
   cursor: not-allowed;
   opacity: 0.6;
 }
+
+@media (max-width: 768px) {
+  .best-saler-header{
+    display: flex;
+    align-items: baseline;
+  }
+  .swiper-button-prev-custom-best-saler,
+  .swiper-button-next-custom-best-saler {
+    background: #cccccc1f;
+  }
+  .swiper-button-prev-custom-best-saler:hover,
+  .swiper-button-next-custom-best-saler:hover {
+    background-color: #f2f2f233;
+  }
+  .swiper-button-prev-custom-best-saler {
+    left: -10px;
+  }
+
+  .swiper-button-next-custom-best-saler {
+    right: -10px;
+  }
+}
 </style>
