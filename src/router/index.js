@@ -6,7 +6,8 @@ import profileRouters from './profile.router'
 import adminRouters from './admin.router'
 import chinhSachRouter from './chinhsach.router'
 import productItem from './product-item.router'
-import verifyOTP from './verifyOTP.router'
+import verifyOTP from './verifyToken.router'
+import verifyTokenSuccess from './verifyTokenSuccess.router'
 
 const routes = [
   ...homeRouters,
@@ -16,7 +17,8 @@ const routes = [
   ...adminRouters,
   ...chinhSachRouter,
   ...productItem,
-  ...verifyOTP
+  ...verifyOTP,
+  ...verifyTokenSuccess,
 ]
 
 const router = createRouter({

@@ -1,4 +1,4 @@
-import verify from '../pages/verifyOTP.vue';
+import verify from '../pages/verifyToken.vue';
 
 const routes = [
   {

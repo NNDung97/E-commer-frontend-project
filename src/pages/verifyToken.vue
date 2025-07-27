@@ -11,20 +11,11 @@
     </header>
     <div class="content">
       <div class="otp-wrapper">
-          <!-- <div class="progress-bar">
-            <div class="step active">1</div>
-            <div class="arrow"></div>
-            <div class="step">2</div>
-            <div class="arrow"></div>
-            <div class="step">✔</div>
-          </div>
-          <p class="step-label">Xác minh số điện thoại → Tạo mật khẩu → Hoàn thành</p> -->
-
           <div class="otp-card">
             <h2>Nhập mã xác nhận</h2>
             <p class="subtitle">Mã xác thực sẽ được gửi qua email đến<br /><strong>{{ email }}</strong></p>
 
-            <div class="otp-inputs">
+            <!-- <div class="otp-inputs">
               <input
                   v-for="(digit, index) in otp"
                   :key="index"
@@ -33,7 +24,11 @@
                   @input="focusNext(index, $event)"
                   @paste="handlePaste"
               />
-              <!-- <input class="w_Qhj0" type="tel" autocomplete="one-time-code" maxlength="6" value=""> -->
+            </div> -->
+            <div>
+              <h2>Email xác minh đã được gửi!</h2>
+              <p>Chúng tôi đã gửi một email đến: <b>{{ email }}</b></p>
+              <p>Vui lòng kiểm tra hộp thư đến và làm theo hướng dẫn để kích hoạt tài khoản.</p>
             </div>
 
             <div class="resend">
@@ -44,6 +39,7 @@
           </div>
       </div>
     </div>
+    
     <footer>
       <Footer />
     </footer>

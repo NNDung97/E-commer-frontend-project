@@ -2,7 +2,6 @@
 import { defineStore } from 'pinia'
 import apiClient from '../lib/axios'
 import { register } from 'swiper/element'
-import VerifyOTP from '../pages/verifyOTP.vue'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -123,13 +122,10 @@ export const useAuthStore = defineStore('auth', {
         }
       }
     },
-    //verify OTP
-    async verifyOTP(otp){
-      try {
-        const response = await apiClient.get('')
-      } catch (error) {
-        
-      }
+    //verify Token
+    loginWithToken(token) {
+      this.token = token;
+      localStorage.setItem('token', token);
     }
   },
 })
