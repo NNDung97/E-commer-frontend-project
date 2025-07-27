@@ -18,7 +18,8 @@
         <Sidebar @toggle-sidebar="toggleSidebar" class="sidebar" :isMobileShow="showSidebar" />
 
         <div class="content flex-grow-1 p-4">
-            <div>hello world</div>
+            <DashBoard v-if="current == ''"/>
+            <slideManager v-else-if="current == 'slide'"/>
         </div>
     </div>
 
@@ -27,10 +28,20 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
+import { useRoute } from 'vue-router';
 import NavBar from '../layouts/NavBar.vue'
 import Sidebar from '../layouts/AdminSideBar.vue'
 import Footer from '../layouts/Footer.vue'
+import DashBoard from '../layouts/admindashboard.vue'
+import slideManager from '../layouts/slideManager.vue';
+
+const route = useRoute();
+const current = ref(route.query.admindashboard || '');
+watch(() => route.query.admindashboard, (newVal) => {
+    current.value = newVal || '';
+    console.log(current.value)
+});
 
 const showSidebar = ref(false)
 const toggleSidebar = () => showSidebar.value = !showSidebar.value

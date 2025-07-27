@@ -189,7 +189,7 @@ const validateRegister = () => {
   passworderrmsg.value = ''
   emailerrmsg.value = ''
   nameerrmsg.value = ''
-  if (!nameerrmsg.value?.trim())
+  if (!name.value?.trim())
   {
     nameerrmsg.value = 'Tên người dùng không được để trống.'
     valid = false
@@ -218,10 +218,15 @@ const register = async () => {
   }
   try {
     console.log(name.value, email.value, registerpassword.value)
+     const user = {
+      name: name.value,
+      email: email.value,
+      password: registerpassword.value
+    };
+    await authStore.register(user)
     router.push({ path: '/verify', query: { email: email.value } })
   } catch (err) {
-    console.error(err)
-    alert('Đăng ký thất bại. Vui lòng thử lại.')
+    alert(err)
   }
 }
 

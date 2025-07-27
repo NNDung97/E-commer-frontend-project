@@ -7,15 +7,14 @@
 
     <ul class="nav nav-pills flex-column mb-auto">
       <li class="nav-item" v-for="item in menuItems" :key="item.name">
-        <a
-          href="#"
+        <router-link :to = "{name: 'admin', query: {admindashboard: item.query }}"
           class="nav-link"
           :class="{ active: selectedMenu === item.name }"
           @click.prevent="selectMenu(item.name)"
         >
-          <i :class="`bi ${item.icon} me-2`"></i>
+          <i :class="`fa-solid ${item.icon}`"></i>
           {{ item.label }}
-        </a>
+        </router-link>
       </li>
     </ul>
   </div>
@@ -35,13 +34,14 @@ const selectMenu = (name) => {
 }
 
 const menuItems = [
-  { name: 'Home', label: 'Trang chủ', icon: 'bi-house' },
-  { name: 'Dashboard', label: 'Thống kê', icon: 'bi-speedometer2' },
-  { name: 'Slide', label: 'Slide', icon: 'bi-sliders' },
-  { name: 'Orders', label: 'Đơn hàng', icon: 'bi-cart' },
-  { name: 'Products', label: 'Sản phẩm', icon: 'bi-box-seam' },
-  { name: 'Customers', label: 'Khách hàng', icon: 'bi-people' },
-  { name: 'Category', label: 'Danh mục sản phẩm', icon: ''},
+  { name: 'Home', label: 'Trang chủ', icon: '', query: '' },
+  { name: 'Dashboard', label: 'Thống kê', icon: 'fa-chart-line', query: '' },
+  { name: 'Slide', label: 'Slide', icon: 'fa-image', query: 'slide' },
+  { name: 'Orders', label: 'Đơn hàng', icon: 'fa-receipt', query: 'order' },
+  { name: 'Products', label: 'Sản phẩm', icon: 'fa-boxes-packing', query: 'products' },
+  { name: 'Customers', label: 'Khách hàng', icon: 'fa-users-line', query: 'customers' },
+  { name: 'Category', label: 'Danh mục sản phẩm', icon: 'fa-folder', query: 'category'},
+  { name: 'Notification', label: 'Quản lý thông báo', icon: 'fa-bell', query: 'notification'},
 ]
 </script>
 

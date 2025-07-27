@@ -1,6 +1,8 @@
 // src/store/auth.js
 import { defineStore } from 'pinia'
 import apiClient from '../lib/axios'
+import { register } from 'swiper/element'
+import VerifyOTP from '../pages/verifyOTP.vue'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({
@@ -95,6 +97,39 @@ export const useAuthStore = defineStore('auth', {
       localStorage.removeItem('user')
     },
 
-    //
+    //Register: đăng ký mới
+    async register(user) {
+      try {
+        const payload = {
+          username: user.name,
+          useremail: user.email,
+          userpassword: user.password
+        };
+
+        const response = await apiClient.post('/api/auth/register', payload);
+
+        // Xử lý khi đăng ký thành công
+        console.log("Đăng ký thành công", response.data);
+        // Ví dụ: chuyển trang, hiển thị thông báo, lưu token...
+      } catch (error) {
+        // Xử lý lỗi
+        if (error.response) {
+          // Lỗi từ server, ví dụ: email đã tồn tại
+          return Promise.reject(error.response.data.message);
+        } else {
+          // Lỗi khác, ví dụ: không kết nối được
+          console.error("Lỗi mạng:", error.message);
+          alert("Không thể kết nối tới máy chủ.");
+        }
+      }
+    },
+    //verify OTP
+    async verifyOTP(otp){
+      try {
+        const response = await apiClient.get('')
+      } catch (error) {
+        
+      }
+    }
   },
 })
