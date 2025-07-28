@@ -12,8 +12,8 @@
     <div class="content">
       <div class="otp-wrapper">
           <div class="otp-card">
-            <h2>Nhập mã xác nhận</h2>
-            <p class="subtitle">Mã xác thực sẽ được gửi qua email đến<br /><strong>{{ email }}</strong></p>
+            <!-- <h2>Nhập mã xác nhận</h2>
+            <p class="subtitle">Mã xác thực sẽ được gửi qua email đến<br /><strong>{{ email }}</strong></p> -->
 
             <!-- <div class="otp-inputs">
               <input
@@ -35,7 +35,7 @@
               <p>Bạn vẫn chưa nhận được? <a href="#" @click.prevent="resend">Gửi lại</a></p>
             </div>
 
-            <button class="next-button" @click="submitOtp">KẾ TIẾP</button>
+            <button class="next-button" @click="backHome">Về trang chủ</button>
           </div>
       </div>
     </div>
@@ -48,49 +48,54 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import Footer from '../layouts/Footer.vue'
 
-const otp = ref(["", "", "", "", "", ""])
+// const otp = ref(["", "", "", "", "", ""])
 const route = useRoute()
+const router = useRouter()
 const email = route.query.email
 
-function handlePaste(event) {
-  const paste = (event.clipboardData || window.Clipboard).getData('text');
-  if (!/^\d+$/.test(paste)) return; // chỉ chấp nhận số
+// function handlePaste(event) {
+//   const paste = (event.clipboardData || window.Clipboard).getData('text');
+//   if (!/^\d+$/.test(paste)) return; // chỉ chấp nhận số
 
-  const chars = paste.slice(0, 6).split('');
-  chars.forEach((char, idx) => {
-    otp.value[idx] = char;
-  });
+//   const chars = paste.slice(0, 6).split('');
+//   chars.forEach((char, idx) => {
+//     otp.value[idx] = char;
+//   });
 
-  // focus vào ô sau cùng (nếu có)
-  setTimeout(() => {
-    const inputs = document.querySelectorAll('.otp-inputs input');
-    if (chars.length < inputs.length) {
-      inputs[chars.length]?.focus();
-    } else {
-      inputs[inputs.length - 1]?.focus();
-    }
-  }, 0);
+//   // focus vào ô sau cùng (nếu có)
+//   setTimeout(() => {
+//     const inputs = document.querySelectorAll('.otp-inputs input');
+//     if (chars.length < inputs.length) {
+//       inputs[chars.length]?.focus();
+//     } else {
+//       inputs[inputs.length - 1]?.focus();
+//     }
+//   }, 0);
 
-  event.preventDefault();
-}
+//   event.preventDefault();
+// }
 
-function focusNext(index, event) {
-  const input = event.target
-  if (input.value.length === 1 && index < otp.value.length - 1) {
-    input.nextElementSibling?.focus()
-  }
-}
+// function focusNext(index, event) {
+//   const input = event.target
+//   if (input.value.length === 1 && index < otp.value.length - 1) {
+//     input.nextElementSibling?.focus()
+//   }
+// }
 
-function submitOtp() {
-  const code = otp.value.join('')
-  alert(`OTP đã nhập: ${code}`)
-}
+// function submitOtp() {
+//   const code = otp.value.join('')
+//   alert(`OTP đã nhập: ${code}`)
+// }
 
 function resend() {
   alert('Đã gửi lại mã OTP')
+}
+
+function backHome () {
+  router.push({ path: '/' })
 }
 </script>
 
@@ -152,11 +157,11 @@ function resend() {
 }
 
 .otp-card {
-  width: 360px;
-  padding: 24px;
-  border: 1px solid #eee;
+  width: 500px;
+  padding: 50px;
+  /* border: 1px solid #eee; */
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.05);
   text-align: center;
 }
 
@@ -207,7 +212,7 @@ function resend() {
 }
 
 .next-button {
-  width: 100%;
+  width: 50%;
   padding: 12px;
   background-color: #f45b49;
   border: none;

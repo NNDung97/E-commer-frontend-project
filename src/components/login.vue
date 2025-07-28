@@ -184,7 +184,13 @@ const login = async () => {
   }
 }
 
+const isValidEmail = (email) => {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+  return regex.test(email)
+}
+
 const validateRegister = () => {
+  console.log(registerpassword.value?.trim().length)
    let valid = true
   passworderrmsg.value = ''
   emailerrmsg.value = ''
@@ -197,6 +203,10 @@ const validateRegister = () => {
   if(!isValidEmail(email.value))
   {
     emailerrmsg.value = 'Email không đúng định dạng.'
+    valid = false
+  }
+  if (registerpassword.value?.trim().length < 6 || registerpassword.value?.trim().includes(' ')) {
+    passworderrmsg.value = 'Mật khẩu phải dài hơn 6 ký tự và không chứa khoảng trắng.'
     valid = false
   }
   if (!registerpassword.value?.trim() || !confirmPassword.value?.trim()) 
@@ -228,11 +238,6 @@ const register = async () => {
   } catch (err) {
     alert(err)
   }
-}
-
-const isValidEmail = (email) => {
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-  return regex.test(email)
 }
 
 const callback = async (response) => {
