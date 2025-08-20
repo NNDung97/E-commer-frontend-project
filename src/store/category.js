@@ -12,7 +12,6 @@ export const useCategory = defineStore('category', {
            this.loading = true
             try {
                 const res = await apiClient.get('/api/categories')
-                console.log("check res",res)
                 this.categories = res.data
                 return res.data  
             } catch (error) {

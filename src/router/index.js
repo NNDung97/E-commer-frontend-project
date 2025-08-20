@@ -8,6 +8,9 @@ import chinhSachRouter from './chinhsach.router'
 import productItem from './product-item.router'
 import verifyOTP from './verifyToken.router'
 import verifyTokenSuccess from './verifyTokenSuccess.router'
+import adminlogin from './adminlogin.router'
+import collections from './categoryitem.router'
+import forbidden from './403.router'
 
 const routes = [
   ...homeRouters,
@@ -19,6 +22,9 @@ const routes = [
   ...productItem,
   ...verifyOTP,
   ...verifyTokenSuccess,
+  ...adminlogin,
+  ...collections,
+  ...forbidden
 ]
 
 const router = createRouter({
@@ -28,11 +34,14 @@ const router = createRouter({
 
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
-  console.log("check token",token)
+  const user = JSON.parse(localStorage.getItem('user'))
 
   if (to.meta.requiresAuth && !token) {
     // Nếu chưa đăng nhập → chuyển sang login
     next({ path: '/', query: { redirect: to.fullPath } })
+    } 
+  else if (to.meta.role && user?.userrole !== to.meta.role) {
+    next({ name: '403' })
   } else {
     next() // ✅ Cho phép truy cập
   }

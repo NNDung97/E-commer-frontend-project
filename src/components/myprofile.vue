@@ -13,21 +13,29 @@
 
         <div class="form-group">
           <label for="name">Tên</label>
-          <input id="name" v-model="form.name" type="text" />
+          <input class="input-text" id="name" v-model="form.name" type="text" />
         </div>
 
         <div class="form-group">
           <label>Email</label>
-          <p class="static-text">
-           {{ maskEmail(user.useremail) }} <a href="#">Thay Đổi</a>
+          <p v-if="!isEmailEditing" class="static-text">
+           {{ maskEmail(user.useremail) }} <a href="#"  @click.prevent="isEmailEditing = true">Thay Đổi</a>
           </p>
+          <div v-else class="static-text change-input col-md-6">
+            <input class="change-profile-input" type="text" placeholder="Nhập email mới" v-model="EditEmail"/>
+            <a href="#"  @click.prevent="cancelEditEmail">huỷ</a>
+          </div>
         </div>
 
         <div class="form-group">
           <label>Số điện thoại</label>
-          <p class="static-text">
-            {{ maskPhone(user.userphonenumber) }} <a href="#">Thay Đổi</a>
+          <p v-if="!isPhoneEditing" class="static-text">
+            {{ maskPhone(user.phonenumber) }} <a href="#"  @click.prevent="isPhoneEditing = true">Thay Đổi</a>
           </p>
+          <div v-else class="static-text change-input col-md-6">
+            <input class="change-profile-input" type="text" placeholder="Nhập số điện thoại mới" v-model="EditPhone"/>
+            <a href="#"  @click.prevent="cancelEditPhone">huỷ</a>
+          </div>
         </div>
 
         <div class="form-group gender">
@@ -39,18 +47,32 @@
 
         <div class="form-group dob">
           <label>Ngày sinh</label>
-          <select v-model="form.day">
+          <select v-model="form.day" class="input-text">
             <option disabled>Ngày</option>
             <option v-for="d in 31" :key="d">{{ d }}</option>
           </select>
-          <select v-model="form.month">
+          <select v-model="form.month" class="input-text">
             <option disabled>Tháng</option>
             <option v-for="m in 12" :key="m">{{ m }}</option>
           </select>
-          <select v-model="form.year">
+          <select v-model="form.year" class="input-text">
             <option disabled>Năm</option>
             <option v-for="y in years" :key="y">{{ y }}</option>
           </select>
+        </div>
+
+        <div class="form-group">
+          <label>Địa chỉ</label>
+          <div v-if="!isAddressEditing" class="static-text change-input col-md-12">
+            <p >
+            {{ user.address }}
+            </p>
+            <a href="#"  @click.prevent="isAddressEditing = true">Thay Đổi</a>
+          </div>
+          <div v-else class="static-text change-input">
+            <input class="change-profile-input address-input" type="text" placeholder="Nhập địa chỉ mới" v-model="EditAddress"/>
+            <a href="#"  @click.prevent="cancelEditAddress">huỷ</a>
+          </div>
         </div>
 
         <button class="save-btn" @click="save">Lưu</button>
@@ -70,11 +92,18 @@
 <script setup>
 import { ref, computed, reactive } from 'vue';
 import { useAuthStore } from '../store/auth'
+import { useUserStore } from '../store/user'
 import { storeToRefs } from 'pinia'
 
 const auth = useAuthStore()
+const users = useUserStore()
 const { user } = storeToRefs(auth)
-console.log(user)
+const isEmailEditing = ref(false)
+const isPhoneEditing = ref(false)
+const isAddressEditing = ref(false)
+const EditEmail = ref('')
+const EditPhone = ref('')
+const EditAddress = ref('')
 
 const maskEmail = (email) => {
   const [local, domain] = email.split('@')
@@ -97,10 +126,10 @@ const maskPhone = (phone) => {
 // form reactive
 const form = reactive({
   name: user.value.displayname,
-  gender: user.value.usergender,
-  day: '',
-  month: '',
-  year: '',
+  gender: user.value.gender,
+  day: user.value.birthday ? new Date(user.value.birthday).getDate() : '',
+  month: user.value.birthday ? new Date(user.value.birthday).getMonth() + 1 : '',
+  year: user.value.birthday ? new Date(user.value.birthday).getFullYear() : '',
 });
 
 // danh sách năm
@@ -115,7 +144,7 @@ const avatarUrl = computed(() => {
     return uploadedAvatar.value;
   }
   const name = encodeURIComponent(form.name || 'A');
-  return `https://ui-avatars.com/api/?name=${name}&background=6a76d2&color=fff`;
+  return `https://ui-avatars.com/api/?name=${name}&background=ff8c8c&color=fff`;
 });
 
 // handle chọn ảnh
@@ -128,10 +157,33 @@ function uploadImage(e) {
   }
 }
 
+const cancelEditEmail = () => {
+  isEmailEditing.value = false;
+  EditEmail.value = '';
+}
+const cancelEditPhone = () => {
+  isPhoneEditing.value = false;
+  EditPhone.value = '';
+}
+const cancelEditAddress = () => {
+  isAddressEditing.value = false;
+  EditAddress.value = '';
+}
+
 // xử lý nút lưu
-function save() {
+async function save() {
+  console.log('check time',`${form.year}-${form.month}-${form.day}`)
+  const updatedUser = await users.updateUser(user.value.id, {
+    displayname: form.name,
+    useremail: EditEmail.value || user.value.useremail,
+    gender: form.gender,
+    phonenumber: EditPhone.value || user.value.userphonenumber,
+    birthday: `${form.year}-${form.month}-${form.day}`,
+    address: EditAddress.value || user.value.address,
+  });
+  await auth.loadUser();
   alert('Đã lưu hồ sơ thành công!');
-  // xử lý lưu thực tế ở đây
+  return updatedUser;
 }
 </script>
 
@@ -180,6 +232,7 @@ h2 {
 
 .form-group label{
   margin-right: 20px;
+  white-space: nowrap;
 }
 
 label {
@@ -189,18 +242,21 @@ label {
   font-size: 14px;
 }
 
-input[type="text"],
-select {
+.input-text {
   width: 65%;
   padding: 6px 8px;
   font-size: 14px;
-  border: 1px solid #ccc;
+  /* border: 1px solid #ccc; */
   border-radius: 4px;
 }
 
 .static-text {
   font-size: 14px;
   color: #444;
+  white-space: normal;     /* Cho phép xuống dòng */
+  overflow: visible;       /* Không ẩn phần dư */
+  text-overflow: unset;    /* Bỏ dấu ... */
+  word-break: break-word;  /* Tự xuống dòng khi chữ dài */
 }
 
 .static-text a {
@@ -271,5 +327,24 @@ select {
 .gender-radio span {
     margin-left: 5px;
     font-weight: normal;
+}
+.change-profile-input{
+  background: transparent;
+  outline: none;
+  border: 1px solid #66da4300;
+  border-bottom: 1px solid #1C82AD;
+  padding: 5px;
+}
+.address-input{
+  width: 300px;
+}
+.change-input{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.change-input a {
+  white-space: nowrap;
 }
 </style>

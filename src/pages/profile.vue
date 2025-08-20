@@ -9,11 +9,11 @@
                         <li :class="{ active: currentTab === 'profile' }" @click="currentTab = 'profile'" class="user-item">
                             <img
                                 class="avatar"
-                                src="https://ui-avatars.com/api/?name=Nguyen+A&background=ff8c8c&color=fff"
+                                :src="avatarUrl"
                                 alt="avatar"
                             />
                             <div class="user-info">
-                                <div class="username">{{ user.displayname }}</div>
+                                <div class="username">{{ displayName }}</div>
                                 <div class="edit-profile">
                                 <i class="icon">✏️</i>
                                 <span>Sửa Hồ Sơ</span>
@@ -64,7 +64,13 @@ import { storeToRefs } from 'pinia'
 const auth = useAuthStore()
 const { user } = storeToRefs(auth)
 
+const displayName = computed(() =>
+  auth.user?.displayname || user.value.name || auth.user?.username || 'User'
+)
+
 const currentTab = ref('profile');
+const uploadedAvatar = ref(null);
+
 const currentComponent = computed(() => {
   switch (currentTab.value) {
     case 'profile': return Myprofile;
@@ -72,6 +78,14 @@ const currentComponent = computed(() => {
     case 'khovoucher': return MyVoucher;
     default: return Myprofile;
   }
+});
+
+const avatarUrl = computed(() => {
+  if (uploadedAvatar.value) {
+    return uploadedAvatar.value;
+  }
+  const name = encodeURIComponent(user.value.displayname || 'A');
+  return `https://ui-avatars.com/api/?name=${name}&background=ff8c8c&color=fff`;
 });
 </script>
 

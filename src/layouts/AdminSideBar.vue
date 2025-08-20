@@ -22,20 +22,18 @@
 
 <script setup>
 import { ref, defineProps, watch } from 'vue'
+import { useRoute } from 'vue-router'
 
 defineProps({
   isMobileShow: Boolean // để toggle từ ngoài (mobile)
 })
 
+const route = useRoute()
 const selectedMenu = ref('Home')
 
-const selectMenu = (name) => {
-  selectedMenu.value = name
-}
-
 const menuItems = [
-  { name: 'Home', label: 'Trang chủ', icon: '', query: '' },
-  { name: 'Dashboard', label: 'Thống kê', icon: 'fa-chart-line', query: '' },
+  // { name: 'Home', label: 'Trang chủ', icon: '', query: '' },
+  { name: 'Dashboard', label: 'Thống kê', icon: 'fa-chart-line', query: 'dashboard' },
   { name: 'Slide', label: 'Slide', icon: 'fa-image', query: 'slide' },
   { name: 'Orders', label: 'Đơn hàng', icon: 'fa-receipt', query: 'order' },
   { name: 'Products', label: 'Sản phẩm', icon: 'fa-boxes-packing', query: 'products' },
@@ -43,6 +41,16 @@ const menuItems = [
   { name: 'Category', label: 'Danh mục sản phẩm', icon: 'fa-folder', query: 'category'},
   { name: 'Notification', label: 'Quản lý thông báo', icon: 'fa-bell', query: 'notification'},
 ]
+
+const selectMenu = (name) => {
+  selectedMenu.value = name
+}
+
+// Đồng bộ selectedMenu khi query thay đổi
+watch(() => route.query.admindashboard, (newQuery) => {
+  const matchedItem = menuItems.find(item => item.query === newQuery)
+  selectedMenu.value = matchedItem?.name || 'Dashboard'
+}, { immediate: true }) // immediate: chạy khi mounted
 </script>
 
 <style scoped>

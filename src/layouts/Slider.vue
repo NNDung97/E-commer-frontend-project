@@ -7,7 +7,7 @@
       <i class="fa-solid fa-chevron-right"></i>
     </div>
 
-    <swiper
+    <swiper v-if="slidelist.length > 0"
       :modules="modules"
       :slides-per-view="2"
       :centered-slides="true"
@@ -26,9 +26,9 @@
         :key="index"
         :class="{ active: index === activeIndex }"
       >
-        <img :src="img" class="w-full rounded-xl" />
+        <img :src="getFullImageUrl(img)" class="w-full rounded-xl" />
       </swiper-slide>
-    </swiper>
+    </swiper> 
   </div>
 </template>
 
@@ -38,24 +38,53 @@ import { Navigation, Autoplay } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import { ref, computed, onMounted } from 'vue'
+import { useSlide } from '../store/slide'
+import { getFullImageUrl } from '../utils/index'
 
 const modules = [Navigation, Autoplay]
 
 const activeIndex = ref(0)
 
-const image = [
-  '/slide/slide1.jpg',
-  '/slide/slide2.jpg',
-  '/slide/slide3.jpg',
-  '/slide/slide4.jpg'
-]
+const slides = useSlide()
+const slidelist = ref([])
+const slidecheck = []
+const image = ref([])
+// const image = [
+//   '/slide/slide1.jpg',
+//   '/slide/slide2.jpg',
+//   '/slide/slide3.jpg',
+//   '/slide/slide4.jpg'
+// ]
+
+onMounted(async () => {
+    const result = await slides.getAllSlide();
+    
+    if (Array.isArray(result)) {
+    // Gán mảng chỉ gồm link_url
+    // slidelist.value = result.map(slide => slide.link_url)
+    slidelist.value = result
+    slidelist.value.forEach(slide => {
+      image.value.push(slide.link_url)
+    })
+  } else {
+    slidelist.value = []
+  }
+});
 
 // Tạo ảnh clone đầu/cuối để hỗ trợ loop
-const images = computed(() => [
-  image[image.length - 2],
-  ...image,
-  // image[0]
-])
+// const images = computed(() => [
+//   image[image.length - 2],
+//   ...image
+//   // image[0]
+// ])
+
+const images = computed(() => {
+  if (image.value.length < 2) return [...image.value]
+  return [
+    image.value[image.value.length - 2],
+    ...image.value
+  ]
+})
 
 onMounted(() => {
   setTimeout(() => {

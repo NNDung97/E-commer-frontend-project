@@ -1,9 +1,12 @@
 <!-- SlideManager.vue -->
 <template>
-  <div class="card">
+  <div class="container py-4">
     <div class="card-header d-flex justify-content-between align-items-center">
-      <h5 class="mb-0">🖼️ Quản lý Slide</h5>
-      <button class="btn btn-primary" @click="openAddModal">➕ Thêm Slide</button>
+      <div class="mb-4">
+        <h3>🖼️ Quản lý Slide</h3>
+        <sub>* hãy upload ít nhất 3 hình để slide có chất lượng tốt nhất *</sub>
+      </div>
+      <button class="btn btn-primary" @click="openAddSlideModal"><i class="fa-solid fa-plus fa-lg"></i> Thêm Slide</button>
     </div>
 
     <div class="card-body table-responsive">
@@ -14,59 +17,93 @@
             <th>Tiêu đề</th>
             <th>Mô tả</th>
             <th>Link</th>
-            <th>Thứ tự</th>
             <th>Hành động</th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(slide, index) in slides" :key="index">
-            <td><img :src="slide.image" alt="slide" width="100" /></td>
+          <tr v-for="slide in slidelist" :key="slide.id">
+            <td><img :src="getFullImageUrl(slide.link_url)" alt="slide" width="100" /></td>
             <td>{{ slide.title }}</td>
             <td>{{ slide.description }}</td>
-            <td><a :href="slide.link" target="_blank">{{ slide.link }}</a></td>
-            <td>{{ slide.order }}</td>
+            <td><a :href="getFullImageUrl(slide.link_url)" target="_blank">{{ slide.link_url }}</a></td>
             <td>
-              <button class="btn btn-sm btn-warning me-1" @click="editSlide(slide)">✏️</button>
-              <button class="btn btn-sm btn-danger" @click="deleteSlide(index)">🗑️</button>
+              <button class="btn btn-sm btn-warning me-1" @click="openEditSlideModal(slide)"><i class="fa-solid fa-pen fa-lg"></i></button>
+              <button class="btn btn-sm btn-danger" @click="deleteSlide(slide.id)"><i class="fa-solid fa-trash fa-lg"></i></button>
             </td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
+  <AddSlideModal :isOpen="showAddSlideModal" @close="showAddSlideModal = false" @submit="handleSlideUploaded" />
+  <EditSlideModal :isOpen="showEditSlideModal"
+    :slideData="selectedSlide"
+    @close="showEditSlideModal = false"
+    @submit="updateSlide"
+  />
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import AddSlideModal from '../components/addSlideModal.vue'
+import EditSlideModal from '../components/editSlideModal.vue'
+import { useSlide } from '../store/slide'
+import { getFullImageUrl } from '../utils/index'
 
-const slides = ref([
-  {
-    image: 'https://via.placeholder.com/150',
-    title: 'Giảm giá mùa hè',
-    description: 'Sale 50% toàn bộ sản phẩm',
-    link: 'https://example.com/sale',
-    order: 1
-  },
-  {
-    image: 'https://via.placeholder.com/150',
-    title: 'Hàng mới về',
-    description: 'Thời trang thu đông 2025',
-    link: 'https://example.com/new',
-    order: 2
+const selectedSlide = ref(null)
+const showAddSlideModal = ref(false)
+const showEditSlideModal = ref(false)
+
+const slide = useSlide()
+const slidelist = ref([])
+
+async function handleSlideUploaded() {
+  const result = await slide.getAllSlide()
+  if (Array.isArray(result)) {
+    slidelist.value = result
   }
-])
-
-const openAddModal = () => {
-  alert('TODO: Mở modal thêm slide mới')
 }
 
-const editSlide = (slide) => {
-  alert('TODO: Sửa slide: ' + slide.title)
+onMounted(async () => {
+    const result = await slide.getAllSlide();
+    
+    if (Array.isArray(result)) {
+        slidelist.value = result;
+    } else {
+        slidelist.value = [];
+    }
+});
+
+const openAddSlideModal = () => {showAddSlideModal.value = true}
+const openEditSlideModal = (slide) => 
+{
+  console.log("Cập nhật:", slide)
+  selectedSlide.value = { ...slide }
+  showEditSlideModal.value = true
 }
 
-const deleteSlide = (index) => {
-  if (confirm('Bạn có chắc chắn muốn xóa slide này?')) {
-    slides.value.splice(index, 1)
+async function updateSlide(updatedSlide) {
+  console.log("Cập nhật:", updatedSlide)
+  try {
+    await slide.updateSlide(updatedSlide)
+    const result = await slide.getAllSlide() // Gọi lại danh sách
+    slidelist.value = Array.isArray(result) ? result : []
+  } catch (error) {
+    alert('❌ Lỗi khi update slide: ' + (err.message || 'Không rõ'))
+  }
+}
+
+const deleteSlide = async (id) => {
+  const confirmDelete = confirm('Bạn có chắc chắn muốn xoá slide này?')
+  if (!confirmDelete) return
+
+  try {
+    await slide.deleteSlide(id) // Gọi API xóa trong store
+    const result = await slide.getAllSlide() // Gọi lại danh sách
+    slidelist.value = Array.isArray(result) ? result : []
+    console.log('✅ Đã xoá và reload danh sách')
+  } catch (err) {
+    alert('❌ Lỗi khi xoá slide: ' + (err.message || 'Không rõ'))
   }
 }
 </script>

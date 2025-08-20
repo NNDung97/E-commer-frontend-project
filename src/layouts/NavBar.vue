@@ -107,7 +107,7 @@
               </li>
               <li><hr class="dropdown-divider" /></li>
               <li>
-                <button class="dropdown-item d-flex align-items-center" @click="auth.logout()">
+                <button class="dropdown-item d-flex align-items-center" @click="logout">
                   <i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất
                 </button>
               </li>
@@ -174,12 +174,16 @@ import { ref, computed } from 'vue'
 import SearchBoxWithDropdown from '../components/SearchBoxWithDropdown.vue'
 import LoginModal from '../components/login.vue'
 import { useAuthStore } from '../store/auth'
+import { useRouter } from 'vue-router'
 
 const auth = useAuthStore()
+const router = useRouter()
 const cartCount = ref(0)
 const showLogin = ref(false)
 const isAuthenticated = computed(() => auth.isLoggedIn)
 const user = computed(() => auth.user || { name: 'User' })
+
+const refreshtoken = localStorage.getItem('refreshtoken')
 
 // Tên hiển thị ưu tiên displayname hoặc name hoặc username
 const displayName = computed(() =>
@@ -190,6 +194,11 @@ const displayName = computed(() =>
 const defaultAvatarUrl = computed(() =>
   `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName.value)}&background=ff8c8c&color=fff`
 )
+
+const logout = () => {
+  auth.logout(refreshtoken)
+  router.push('/')
+}
 </script>
 
 <style scoped>
@@ -270,8 +279,11 @@ const defaultAvatarUrl = computed(() =>
 /* Link menu */
 .nav-link {
   font-weight: 500;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
   font-size: 0.9rem;
 }
 .nav-link:hover { opacity: 0.8; }
+.user-name{
+  margin: 2px 0 0 5px;
+}
 </style>

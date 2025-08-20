@@ -18,8 +18,9 @@
         <Sidebar @toggle-sidebar="toggleSidebar" class="sidebar" :isMobileShow="showSidebar" />
 
         <div class="content flex-grow-1 p-4">
-            <DashBoard v-if="current == ''"/>
-            <slideManager v-else-if="current == 'slide'"/>
+            <component :is="currentComponent" />
+            <!-- <DashBoard v-if="current === 'dashboard'"/>
+            <slideManager v-else-if="current === 'slide'"/> -->
         </div>
     </div>
 
@@ -28,20 +29,28 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { useRoute } from 'vue-router';
 import NavBar from '../layouts/NavBar.vue'
 import Sidebar from '../layouts/AdminSideBar.vue'
 import Footer from '../layouts/Footer.vue'
 import DashBoard from '../layouts/admindashboard.vue'
 import slideManager from '../layouts/slideManager.vue';
+import CategoryManager from '../layouts/CategoryManager.vue';
 
 const route = useRoute();
-const current = ref(route.query.admindashboard || '');
+const current = ref(route.query.admindashboard || 'dashboard');
 watch(() => route.query.admindashboard, (newVal) => {
     current.value = newVal || '';
     console.log(current.value)
 });
+
+const currentComponent = computed(() => {
+  return current.value === 'dashboard' ? DashBoard
+       : current.value === 'slide' ? slideManager
+       : current.value === 'category' ? CategoryManager
+       : null
+})
 
 const showSidebar = ref(false)
 const toggleSidebar = () => showSidebar.value = !showSidebar.value

@@ -27,9 +27,11 @@ export const useAuthStore = defineStore('auth', {
 
       if (res.data?.accessToken) {
         this.token = res.data.accessToken
+        this.refreshtoken = res.data.refreshToken
         this.user = res.data.user
 
         localStorage.setItem('token', this.token)
+        localStorage.setItem('refreshtoken', this.refreshtoken)
         localStorage.setItem('user', JSON.stringify(this.user))
       }
     },
@@ -40,7 +42,6 @@ export const useAuthStore = defineStore('auth', {
       if (res.data?.accessToken) {
         this.token = res.data.accessToken
         this.user = res.data.user
-        console.log('checkcheck',this.token)
 
         // localStorage.setItem('token', this.token)
         // localStorage.setItem('user', JSON.stringify(this.user))
@@ -48,29 +49,35 @@ export const useAuthStore = defineStore('auth', {
     },
 
     // Gọi API refresh token, chỉ cập nhật token
-    async refreshToken() {
+    async refreshToken(credentials) {
+      const refreshtoken = localStorage.getItem('refreshtoken')
       try {
         const res = await apiClient.post(
-          '/api/auth/refresh',
-          {},
+          '/api/auth/refresh-token',
+          credentials,
           { withCredentials: true }
         )
-
-        if (res.data?.access_token) {
-          this.token = res.data.access_token
-          localStorage.setItem('token', this.token)
+        
+        const newToken = res.data.accessToken || res.data.access_token;
+        console.log('refresh token',newToken)
+        if (newToken) {
+          this.token = newToken;
+          localStorage.setItem('token', newToken);
+        } else {
+          throw new Error('Không nhận được token mới');
         }
       } catch (err) {
-        // Nếu refresh fail thì logout luôn
-        await this.logout()
-        throw err
+        await this.logout(refreshtoken);
+        throw err;
       }
     },
 
     // Khi app reload, gọi API lấy profile, cập nhật user và localStorage
     async loadUser() {
-      const token = localStorage.getItem('access_token')
+      const token = localStorage.getItem('token')
+      const refreshtoken = localStorage.getItem('refreshtoken')
       if (!this.token) return
+      if (!token) return
 
       try {
         const res = await apiClient.get('/api/auth/profile')
@@ -79,19 +86,20 @@ export const useAuthStore = defineStore('auth', {
       } catch (err){
         // Nếu lỗi (token hết hạn, etc) thì logout sạch sẽ
         console.warn('Token hết hạn hoặc lỗi xác thực:', err.response?.data)
-        await this.logout()
+        await this.refreshToken(refreshtoken)
       }
     },
 
     // Logout: xóa cả store và localStorage
-    async logout() {
+    async logout(refreshtoken) {
       try {
-        await apiClient.post('/api/auth/logout', {}, { withCredentials: true })
+        await apiClient.post('/api/auth/logout', refreshtoken, { withCredentials: true })
       } catch (e) {
         // ignore
       }
       this.token = ''
       this.user = null
+      localStorage.removeItem('refreshtoken')
       localStorage.removeItem('token')
       localStorage.removeItem('user')
     },

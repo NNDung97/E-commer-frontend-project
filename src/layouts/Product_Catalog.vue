@@ -16,12 +16,11 @@
             </div>
             <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
                 <div class="col" v-for="category in categorylist" :key="category.id">
-                    {{ console.log("check id", categorylist) }}
                     <div class="col">
                         <div class="category-item">
-                             <router-link to=""
+                            <router-link :to="{ name: 'collections', params: { slug: category.slug } }"
                             class="d-flex flex-column align-items-center justify-content-between h-100">
-                                <img :src="category.image" class="img-fluid" :alt="category.name" />
+                                <img :src="getFullImageUrl(category.image_link)" class="img-fluid" :alt="category.name" />
                             </router-link>
                             {{ category.name }}
                         </div>
@@ -34,6 +33,7 @@
 <script setup>
 import { ref, onMounted } from 'vue';
 import { useCategory } from '../store/category';
+import { getFullImageUrl } from '../utils/index'
 
 const categories = useCategory()
 const categorylist = ref([])
@@ -46,7 +46,6 @@ onMounted(async () => {
     } else {
         categorylist.value = [];
     }
-    console.log("check final", categorylist.value);
 });
 
 </script>
