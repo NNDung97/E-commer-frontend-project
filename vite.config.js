@@ -10,4 +10,13 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
+  server: {
+    configureServer(devServer) {
+      devServer.middlewares.use((req, res, next) => {
+        res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups')
+        res.setHeader('Cross-Origin-Embedder-Policy', 'unsafe-none')
+        next()
+      })
+    }
+  }
 })

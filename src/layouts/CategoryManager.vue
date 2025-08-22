@@ -17,16 +17,20 @@
           <th>#</th>
           <th>Tên danh mục</th>
           <th>Mô tả</th>
+          <th>Ảnh</th>
           <th>Ngày tạo</th>
           <!-- <th>Trạng thái</th> -->
           <th class="text-center">Hành động</th>
         </tr>
       </thead>
       <tbody>
-        <tr v-for="(cat, index) in filteredCategories" :key="cat.id">
+        <tr v-for="(cat, index) in filteredCategories" :key="cat.id" @click="openModal(cat)" style="cursor: pointer;">
           <td>{{ index + 1 }}</td>
           <td>{{ cat.name }}</td>
           <td>{{ cat.description }}</td>
+          <td>
+            <img v-if="cat.image_link" :src="getFullImageUrl(cat.image_link)" alt="Category Image" class="img-fluid" width="100"/>
+          </td>
           <td>{{ formatDate(cat.createdAt) }}</td>
           <!-- <td>
             <span :class="['badge', cat.active ? 'bg-success' : 'bg-secondary']">
@@ -34,8 +38,8 @@
             </span>
           </td> -->
           <td class="text-center">
-            <button class="btn btn-sm btn-warning me-1" @click="openModal(cat)">Sửa</button>
-            <button class="btn btn-sm btn-danger" @click="deleteCategory(cat.id)">Xoá</button>
+            <button class="btn btn-sm btn-warning me-1" @click.stop="openModal(cat)">Sửa</button>
+            <button class="btn btn-sm btn-danger" @click.stop="deleteCategory(cat.id)">Xoá</button>
           </td>
         </tr>
       </tbody>
@@ -58,10 +62,16 @@
               <label>Mô tả</label>
               <textarea v-model="form.description" class="form-control" rows="2"></textarea>
             </div>
-            <div class="form-check">
+            <div class="mb-3">
+              <label v-if="form.imagePreview" class="form-label d-block">Ảnh hiện tại</label>
+              <img v-if="form.imagePreview" :src="form.imagePreview" alt="Preview" class="img-fluid mb-2 rounded border" />
+              <label class="form-label">Chọn ảnh</label>
+              <input type="file" class="form-control" @change="handleFileUpload" accept="image/*" required />
+            </div>
+            <!-- <div class="form-check">
               <input type="checkbox" v-model="form.active" class="form-check-input" id="activeCheck">
               <label class="form-check-label" for="activeCheck">Hoạt động</label>
-            </div>
+            </div> -->
           </div>
           <div class="modal-footer">
             <button class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
@@ -74,71 +84,95 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import { onMounted, ref, computed } from "vue";
 import { Modal } from "bootstrap";
 import { useCategory } from "../store/category";
 import { formatDate } from "../utils/dateconvert";
+import { getFullImageUrl } from '../utils/index'; // import xong dùng trực tiếp trong template
 
-export default {
-  setup() {
-    const cate = useCategory();
-    const categories = ref([]);
-    const search = ref("");
-    const form = ref({ id: null, name: "", description: "", active: true });
-    let modalInstance;
+const cate = useCategory();
+const categories = ref([]);
+const search = ref("");
+const form = ref({ id: null, name: "", description: "", imagePreview: "", active: true });
+let modalInstance;
 
-    onMounted(async () => {
-      await loadCategories();
-      modalInstance = new Modal(document.getElementById("categoryModal"));
-    });
+onMounted(async () => {
+  await loadCategories();
+  modalInstance = new Modal(document.getElementById("categoryModal"));
+});
 
-    const loadCategories = async () => {
-        const result = await cate.getAllCategories();
-        categories.value = result;
-        console.log('Loaded categories:', categories.value);
-        console.log('Formatted categories:', categories.value.map(cat => ({
-          ...cat,
-          createdAt: formatDate(cat.createdAt)
-        })));
-    };
+const loadCategories = async () => {
+  const result = await cate.getAllCategories();
+  categories.value = result;
+  console.log('Loaded categories:', categories.value);
+  console.log('Formatted categories:', categories.value.map(cat => ({
+    ...cat,
+    createdAt: formatDate(cat.createdAt)
+  })));
+};
 
-    const filteredCategories = computed(() =>
-      categories.value.filter(c =>
-        c.name.toLowerCase().includes(search.value.toLowerCase())
-      )
-    );
+const filteredCategories = computed(() =>
+  categories.value.filter(c => 
+    (c.name || "").toLowerCase().includes((search.value || "").toLowerCase())
+  )
+);
 
-    // const formatDate = (date) => new Date(date).toLocaleDateString("vi-VN");
+const openModal = (cat = null) => {
+  form.value = cat 
+    ? { ...cat, imagePreview: getFullImageUrl(cat.image_link) }
+    : { id: null, name: "", description: "", imagePreview: "", active: true };
+  modalInstance.show();
+};
 
-    const openModal = (cat = null) => {
-      form.value = cat ? { ...cat } : { id: null, name: "", description: "", active: true };
-      modalInstance.show();
-    };
+function handleFileUpload(event) {
+  const file = event.target.files[0]
+  form.value.image = file
+  if (file) {
+    form.value.imagePreview = URL.createObjectURL(file)
+  }
+}
 
-    const saveCategory = async () => {
-      if (form.value.id) {
-        // Cập nhật
-        const idx = categories.value.findIndex(c => c.id === form.value.id);
-        if (idx !== -1) categories.value[idx] = { ...form.value };
-      } else {
-        // Thêm mới
-        const newId = categories.value.length ? Math.max(...categories.value.map(c => c.id)) + 1 : 1;
-        categories.value.push({ ...form.value, id: newId, createdAt: new Date().toISOString() });
-      }
-      modalInstance.hide();
-    };
+const saveCategory = async () => {
+  try {
+    const data = new FormData();
+    data.append("name", form.value.name);
+    data.append("description", form.value.description);
+    if (form.value.image) {
+      data.append("image", form.value.image);
+    }
 
-    const deleteCategory = async (id) => {
-      if (confirm("Bạn có chắc muốn xoá danh mục này?")) {
-        categories.value = categories.value.filter(c => c.id !== id);
-      }
-    };
+    if (form.value.id) {
+      // 🟡 UPDATE
+      await cate.updateCategory(form.value.id, data);
 
-    return {
-      categories, search, form, filteredCategories, formatDate,
-      openModal, saveCategory, deleteCategory
-    };
+      // Cập nhật lại local array
+      const idx = categories.value.findIndex(c => c.id === form.value.id);
+      if (idx !== -1) categories.value[idx] = { ...categories.value[idx], ...form.value };
+    } else {
+      // 🟢 CREATE
+      if (!form.value.image) return alert('Vui lòng chọn ảnh');
+      const res = await cate.createCategory(data);
+
+      categories.value.push(res);
+    }
+
+    modalInstance.hide();
+  } catch (error) {
+    console.error("Lỗi khi lưu danh mục:", error);
+    alert("Có lỗi xảy ra khi lưu danh mục");
+  }
+};
+
+const deleteCategory = async (id) => {
+  if (confirm("Bạn có chắc muốn xoá danh mục này?")) {
+    try {
+      await cate.deleteCategory(id);
+      categories.value = categories.value.filter(c => c.id !== id);
+    } catch (error) {
+      console.error("Lỗi khi xoá danh mục:", error);
+      alert("Có lỗi xảy ra khi xoá danh mục");
+    }
   }
 };
 </script>

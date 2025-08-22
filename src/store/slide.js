@@ -30,7 +30,7 @@ export const useSlide = defineStore('slide', {
             for (const key in slide) {
                 formData.append(key, slide[key])
             }
-            const res = await apiClient.post('/api/slides/upload/slide', formData, {
+            const res = await apiClient.post('/api/slides/upload', formData, {
                 headers: {
                 'Content-Type': 'multipart/form-data'
                 }

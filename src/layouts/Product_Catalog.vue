@@ -1,10 +1,14 @@
 <template>
     <div class="category-background">
         <div class="container p-2">
-            <div class="section-title mb-4">
-                <i class="fa-solid fa-list"></i>&nbsp;DANH MỤC
+            <div class="d-flex justify-content-center align-items-center">
+                <div class="section-title mb-4">
+                    <!-- <i class="fa-solid fa-list"></i>&nbsp; -->
+                    DANH MỤC
+                </div>
             </div>
-            <div v-if="categorylist.length == 0" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+            
+            <div v-if="categorylist.length == 0" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 justify-content-center">
                 <div class="col" v-for="n in 5" :key="n">
                     <div class="col">
                         <div class="category-item">
@@ -14,7 +18,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3">
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-3 justify-content-center">
                 <div class="col" v-for="category in categorylist" :key="category.id">
                     <div class="col">
                         <div class="category-item">

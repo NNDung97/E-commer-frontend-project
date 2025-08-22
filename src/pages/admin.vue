@@ -42,7 +42,6 @@ const route = useRoute();
 const current = ref(route.query.admindashboard || 'dashboard');
 watch(() => route.query.admindashboard, (newVal) => {
     current.value = newVal || '';
-    console.log(current.value)
 });
 
 const currentComponent = computed(() => {

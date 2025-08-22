@@ -8,6 +8,7 @@ export const useAuthStore = defineStore('auth', {
     // Khởi tạo từ localStorage nếu có
     user: JSON.parse(localStorage.getItem('user') || 'null'),
     token: localStorage.getItem('token') || '',
+    refreshtoken: localStorage.getItem('refreshtoken') || '',
   }),
   getters: {
     // Tự động tính logged-in dựa vào token
@@ -41,10 +42,12 @@ export const useAuthStore = defineStore('auth', {
       const res = await apiClient.post('/api/auth/google-login', { idToken: credentials }, {withCredentials:true})
       if (res.data?.accessToken) {
         this.token = res.data.accessToken
+        this.refreshtoken = res.data.refreshToken
         this.user = res.data.user
 
-        // localStorage.setItem('token', this.token)
-        // localStorage.setItem('user', JSON.stringify(this.user))
+        localStorage.setItem('token', this.token)
+        localStorage.setItem('refreshtoken', this.refreshtoken)
+        localStorage.setItem('user', JSON.stringify(this.user))
       }
     },
 

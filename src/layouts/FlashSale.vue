@@ -210,10 +210,15 @@ function addToCart(item) {
 }
 .flash-sale-title {
   padding-left: 50%;
-  transform: translate(-25%);
+  transform: translate(-10%);
   display: flex;
-  gap: 20px;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+}
+.section-title{
+  color: #ffffff;
+  text-shadow: none;
 }
 .view-all-flash-sale{
   background: #d4d4d463;

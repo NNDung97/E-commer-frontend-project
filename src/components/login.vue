@@ -59,13 +59,13 @@
           <div class="divider"><span>Hoặc</span></div>
           <div class="oauth-login">
             <GoogleLogin :callback="callback" />
-            <button class="oauth-login-btn">
+            <!-- <button class="oauth-login-btn" @click="loginWithFacebook">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png"
                 alt="Facebook"
               />
               Đăng nhập với Facebook
-            </button>
+            </button> -->
           </div>
         </div>
 
@@ -135,6 +135,7 @@ const emailerrmsg = ref('')
 const passworderrmsg = ref('')
 
 const transitionName = ref('slide-left') // mặc định
+const user = ref(null);
 
 watch(currentTab, (newTab, oldTab) => {
   if (newTab === 'login' && oldTab === 'register') {
@@ -147,6 +148,48 @@ watch(currentTab, (newTab, oldTab) => {
 onMounted(() => {
   document.body.style.overflow = 'hidden'
 })
+
+// onMounted(() => {
+//   // Khởi tạo Facebook SDK
+//   window.fbAsyncInit = function () {
+//     FB.init({
+//       appId: "999675040396321", // 🔑 thay bằng App ID thật
+//       cookie: true,
+//       xfbml: true,
+//       version: "v20.0",
+//     });
+//   };
+
+//   // Nạp script SDK của Facebook
+//   (function (d, s, id) {
+//     let js,
+//       fjs = d.getElementsByTagName(s)[0];
+//     if (d.getElementById(id)) return;
+//     js = d.createElement(s);
+//     js.id = id;
+//     js.src = "https://connect.facebook.net/en_US/sdk.js";
+//     fjs.parentNode.insertBefore(js, fjs);
+//   })(document, "script", "facebook-jssdk");
+// });
+
+// function loginWithFacebook() {
+//   FB.login(
+//     (response) => {
+//       if (response.authResponse) {
+//         FB.api("/me", { fields: "id,name,email,picture" }, (profile) => {
+//           user.value = profile;
+//           console.log("User profile:", profile);
+
+//           // 👉 Nếu cần backend thì gửi accessToken về server:
+//           // axios.post("/api/auth/facebook", { token: response.authResponse.accessToken })
+//         });
+//       } else {
+//         console.log("Login bị huỷ hoặc không được cấp quyền.");
+//       }
+//     },
+//     { scope: "public_profile,email" }
+//   );
+// }
 
 onBeforeUnmount(() => {
   document.body.style.overflow = ''
@@ -261,6 +304,7 @@ const handleLogin = async (response) => {
     return
   } catch (err) {
     console.error('Lỗi xử lý response:', err)
+    alert('Đăng nhập thất bại. Vui lòng thử lại sau.')
   }
 }
 
@@ -324,23 +368,23 @@ const close = () => emit('close')
 }
 
 .oauth-login-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  padding: 10px 16px;
-  margin: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  border-radius: 8px;
-  border: 1px solid #ddd;
-  background-color: white;
-  color: #444;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  text-transform: none;
+ display: flex;
+ align-items: center;
+ justify-content: flex-start;
+ gap: 8em;
+ width: 100%;
+ padding: 8px 10px;
+ margin: 10px;
+ font-size: 0.85em;
+ font-weight: 500;
+ border-radius: 4px;
+ border: 1px solid #ddd;
+ background-color: white;
+ color: #444;
+ cursor: pointer;
+ transition: all 0.3s ease;
+ box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+ text-transform: none;
 }
 
 .oauth-login-btn img {
@@ -531,5 +575,19 @@ const close = () => emit('close')
 
 .g-btn-wrapper {
   width: 100%;
+}
+@media (max-width: 480px) {
+  .modal-content {
+    width: 100%;
+    padding: 1rem;
+  }
+  .modal-container{
+    width: 94%;
+    height: auto;
+    padding: 1rem;
+  }
+  .close-btn{
+    padding: 0 15px;
+  }
 }
 </style>

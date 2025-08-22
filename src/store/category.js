@@ -20,6 +20,54 @@ export const useCategory = defineStore('category', {
             } finally {
                 this.loading = false
             }
+        },
+        async createCategory(formData) {
+            this.loading = true
+            this.error = null
+            try {
+                const res = await apiClient.post('/api/categories', formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+                })
+                await this.getAllCategories()
+                return res.data
+            } catch (error) {
+                this.error = error.message || 'Lỗi không xác định'
+                return error.message
+            } finally {
+                this.loading = false
+            }
+        },
+
+            async updateCategory(id, formData) {
+            this.loading = true
+            this.error = null
+            try {
+                const res = await apiClient.put(`/api/categories/${id}`, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+                })
+                await this.getAllCategories()
+                return res.data
+            } catch (error) {
+                this.error = error.message || 'Lỗi không xác định'
+                return error.message
+            } finally {
+                this.loading = false
+            }
+        },
+        
+        async deleteCategory(id) {
+            this.loading = true
+            this.error = null
+            try {
+                const res = await apiClient.delete(`/api/categories/${id}`)
+                await this.getAllCategories()
+                return res.data
+            } catch (error) {
+                this.error = error.message || 'Lỗi không xác định'
+                return error.message
+            } finally {
+                this.loading = false
+            }
         }
     }
 })
