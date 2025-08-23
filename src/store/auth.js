@@ -44,6 +44,7 @@ export const useAuthStore = defineStore('auth', {
         this.token = res.data.accessToken
         this.refreshtoken = res.data.refreshToken
         this.user = res.data.user
+        console.log('user',this.user)
 
         localStorage.setItem('token', this.token)
         localStorage.setItem('refreshtoken', this.refreshtoken)
@@ -53,6 +54,8 @@ export const useAuthStore = defineStore('auth', {
 
     // Gọi API refresh token, chỉ cập nhật token
     async refreshToken(credentials) {
+      console.log("check refresh",credentials);
+      
       const refreshtoken = localStorage.getItem('refreshtoken')
       try {
         const res = await apiClient.post(
