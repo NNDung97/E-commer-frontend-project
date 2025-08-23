@@ -74,21 +74,22 @@ const apiClient = axios.create({
 // Gắn Authorization
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
-  const refreshtoken = localStorage.getItem("refreshtoken")
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
 
-// Biến để lưu Promise đang refresh token
+// --- Biến toàn cục để xử lý refresh token ---
 let isRefreshing = false;
 let refreshSubscribers = [];
 
+// Đăng ký request đợi token mới
 function subscribeTokenRefresh(cb) {
   refreshSubscribers.push(cb);
 }
 
+// Khi có token mới, gọi lại tất cả request đang chờ
 function onRefreshed(newToken) {
   refreshSubscribers.forEach((cb) => cb(newToken));
   refreshSubscribers = [];
@@ -100,26 +101,32 @@ apiClient.interceptors.response.use(
     const auth = useAuthStore();
     const originalRequest = error.config;
 
-    // Nếu token hết hạn và chưa retry
+    // Nếu lỗi 401 và request chưa retry
     if (error.response && error.response.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
       if (!isRefreshing) {
         isRefreshing = true;
         try {
-          await auth.refreshToken(refreshtoken);
-          const newToken = localStorage.getItem("token");
+          const storedRefreshToken = localStorage.getItem("refreshtoken");
 
-          onRefreshed(newToken); // Gọi lại các request đang đợi
+          // Gọi store để refresh token
+          await auth.refreshToken(storedRefreshToken);
+
+          const newToken = localStorage.getItem("token");
+          onRefreshed(newToken); // gọi lại request đang đợi
           isRefreshing = false;
         } catch (refreshError) {
           isRefreshing = false;
-          auth.logout();
+
+          // Nếu refresh fail thì logout
+          const storedRefreshToken = localStorage.getItem("refreshtoken");
+          auth.logout(storedRefreshToken);
           return Promise.reject(refreshError);
         }
       }
 
-      // Tạo Promise mới cho các request đợi token mới
+      // Đợi token mới rồi gọi lại request ban đầu
       return new Promise((resolve) => {
         subscribeTokenRefresh((newToken) => {
           originalRequest.headers.Authorization = `Bearer ${newToken}`;
@@ -131,4 +138,5 @@ apiClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
 export default apiClient;

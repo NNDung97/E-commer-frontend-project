@@ -52,6 +52,24 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
+     //login with facebook
+    async loginwithfacebook(credentials) {
+      console.log('Facebook login initiated',credentials);
+
+      const res = await apiClient.post('/api/auth/facebook-login', { FBaccessToken: credentials }, {withCredentials:true})
+      console.log("check res",res);
+      if (res.data?.accessToken) {
+        this.token = res.data.accessToken
+        this.refreshtoken = res.data.refreshToken
+        this.user = res.data.user
+        console.log('user',this.user)
+
+        localStorage.setItem('token', this.token)
+        localStorage.setItem('refreshtoken', this.refreshtoken)
+        localStorage.setItem('user', JSON.stringify(this.user))
+      }
+    },
+
     // Gọi API refresh token, chỉ cập nhật token
     async refreshToken(credentials) {
       console.log("check refresh",credentials);

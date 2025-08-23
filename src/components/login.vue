@@ -59,13 +59,13 @@
           <div class="divider"><span>Hoặc</span></div>
           <div class="oauth-login">
             <GoogleLogin :callback="callback" />
-            <!-- <button class="oauth-login-btn" @click="loginWithFacebook">
+            <button class="oauth-login-btn" @click="loginWithFacebook">
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png"
                 alt="Facebook"
               />
               Đăng nhập với Facebook
-            </button> -->
+            </button>
           </div>
         </div>
 
@@ -149,47 +149,50 @@ onMounted(() => {
   document.body.style.overflow = 'hidden'
 })
 
-// onMounted(() => {
-//   // Khởi tạo Facebook SDK
-//   window.fbAsyncInit = function () {
-//     FB.init({
-//       appId: "999675040396321", // 🔑 thay bằng App ID thật
-//       cookie: true,
-//       xfbml: true,
-//       version: "v20.0",
-//     });
-//   };
+onMounted(() => {
+  // Khởi tạo Facebook SDK
+  window.fbAsyncInit = function () {
+    FB.init({
+      appId: "999675040396321", // 🔑 thay bằng App ID thật
+      cookie: true,
+      xfbml: true,
+      version: "v20.0",
+    });
+  };
 
-//   // Nạp script SDK của Facebook
-//   (function (d, s, id) {
-//     let js,
-//       fjs = d.getElementsByTagName(s)[0];
-//     if (d.getElementById(id)) return;
-//     js = d.createElement(s);
-//     js.id = id;
-//     js.src = "https://connect.facebook.net/en_US/sdk.js";
-//     fjs.parentNode.insertBefore(js, fjs);
-//   })(document, "script", "facebook-jssdk");
-// });
+  // Nạp script SDK của Facebook
+  (function (d, s, id) {
+    let js,
+      fjs = d.getElementsByTagName(s)[0];
+    if (d.getElementById(id)) return;
+    js = d.createElement(s);
+    js.id = id;
+    js.src = "https://connect.facebook.net/en_US/sdk.js";
+    fjs.parentNode.insertBefore(js, fjs);
+  })(document, "script", "facebook-jssdk");
+});
 
-// function loginWithFacebook() {
-//   FB.login(
-//     (response) => {
-//       if (response.authResponse) {
-//         FB.api("/me", { fields: "id,name,email,picture" }, (profile) => {
-//           user.value = profile;
-//           console.log("User profile:", profile);
+function loginWithFacebook() {
+  FB.login(
+    (response) => {
+      if (response.authResponse) {
+        const fbAccessToken = response.authResponse.accessToken;
 
-//           // 👉 Nếu cần backend thì gửi accessToken về server:
-//           // axios.post("/api/auth/facebook", { token: response.authResponse.accessToken })
-//         });
-//       } else {
-//         console.log("Login bị huỷ hoặc không được cấp quyền.");
-//       }
-//     },
-//     { scope: "public_profile,email" }
-//   );
-// }
+        authStore.loginwithfacebook(fbAccessToken)
+          .then(() => {
+            emit('close');
+          })
+          .catch((err) => {
+            console.error('Lỗi đăng nhập với Facebook:', err);
+            alert('Đăng nhập thất bại. Vui lòng thử lại sau.');
+          });
+      } else {
+        console.log("Login bị huỷ hoặc không được cấp quyền.");
+      }
+    },
+    { scope: "public_profile,email" }
+  );
+}
 
 onBeforeUnmount(() => {
   document.body.style.overflow = ''
