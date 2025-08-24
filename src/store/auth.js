@@ -154,10 +154,37 @@ export const useAuthStore = defineStore('auth', {
         }
       }
     },
+
+    async forgotPassword(useremail) {
+      try {
+        const res = await apiClient.post('/api/auth/forgot-password', { useremail })
+        return res.data
+      } catch (error) {
+        console.error('Lỗi quên mật khẩu:', error)
+        throw error
+      }
+    },
+
     //verify Token
-    loginWithToken(token) {
-      this.token = token;
-      localStorage.setItem('token', token);
+    async verifyOTP(useremail, token) {
+      try {
+        const res = await apiClient.post('/api/auth/verify-OTP', { useremail, token })
+        return res
+      } catch (err) {
+        console.error('Lỗi xác minh token:', err)
+        return false
+      }
+    },
+
+    //reset password
+    async resetPassword(resetToken, newPassword) {
+      try {
+        const res = await apiClient.post('/api/auth/reset-password', { resetToken, newPassword })
+        return res.data
+      } catch (error) {
+        console.error('Lỗi đặt lại mật khẩu:', error)
+        throw error
+      }
     }
   },
 })
