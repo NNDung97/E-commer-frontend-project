@@ -219,7 +219,6 @@ const login = async () => {
     })
     emit('close')
   } catch (error) {
-    console.error('Login failed:', error)
      if (!error.response) {
       loginError.value = 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra mạng hoặc thử lại sau.'
     } else if (error.response.status === 401) {
@@ -236,8 +235,7 @@ const isValidEmail = (email) => {
 }
 
 const validateRegister = () => {
-  console.log(registerpassword.value?.trim().length)
-   let valid = true
+  let valid = true
   passworderrmsg.value = ''
   emailerrmsg.value = ''
   nameerrmsg.value = ''
@@ -287,7 +285,6 @@ const register = async () => {
 }
 
 const callback = async (response) => {
-  console.log('[Callback] Google Login Response:', response);
   if (response.credential) {
     handleLogin(response)
   } else {
@@ -301,7 +298,6 @@ const handleLogin = async (response) => {
       console.log('Đã đăng nhập rồi, bỏ qua.')
       return
     }
-    console.log('✅ GOOGLE LOGIN RESPONSE:', response)
     await authStore.loginwithgoogle(response.credential)
     emit('close')
     return

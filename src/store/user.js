@@ -8,7 +8,9 @@ export const useUserStore = defineStore('user', {
     actions: {
         async updateUser(id,userData) {
             try {
-                const response = await apiClient.put(`/api/users/${id}`, userData);
+                const response = await apiClient.put(`/api/users/${id}`, userData, {
+                        headers: { "Content-Type": "multipart/form-data" },
+                    });
                 return response.data;
             } catch (error) {
                 console.error('Error updating user:', error);

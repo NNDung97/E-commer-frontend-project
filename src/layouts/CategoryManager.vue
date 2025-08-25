@@ -158,6 +158,7 @@ const saveCategory = async () => {
     }
 
     modalInstance.hide();
+    await loadCategories();
   } catch (error) {
     console.error("Lỗi khi lưu danh mục:", error);
     alert("Có lỗi xảy ra khi lưu danh mục");

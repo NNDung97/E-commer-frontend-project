@@ -94,6 +94,7 @@ import { ref, computed, reactive } from 'vue';
 import { useAuthStore } from '../store/auth'
 import { useUserStore } from '../store/user'
 import { storeToRefs } from 'pinia'
+import { getFullImageUrl } from '../utils/index'
 
 const auth = useAuthStore()
 const users = useUserStore()
@@ -138,10 +139,17 @@ const years = Array.from({ length: 60 }, (_, i) => 2025 - i);
 // avatar file nếu người dùng upload ảnh
 const uploadedAvatar = ref(null);
 
+const selectedFile = ref(null);
+
+console.log(user.value);
+
 // avatar URL (tự động cập nhật theo tên nếu chưa upload)
 const avatarUrl = computed(() => {
   if (uploadedAvatar.value) {
     return uploadedAvatar.value;
+  }
+  if (user.value.avatar_url) {
+    return getFullImageUrl(user.value.avatar_url);
   }
   const name = encodeURIComponent(form.name || 'A');
   return `https://ui-avatars.com/api/?name=${name}&background=ff8c8c&color=fff`;
@@ -150,8 +158,10 @@ const avatarUrl = computed(() => {
 // handle chọn ảnh
 function uploadImage(e) {
   const file = e.target.files[0];
-  if (file && file.size < 1024 * 1024) {
+  const validTypes = ["image/jpeg", "image/png", "image/webp"];
+  if (file && file.size < 1024 * 1024 && validTypes.includes(file.type)) {
     uploadedAvatar.value = URL.createObjectURL(file);
+    selectedFile.value = file;
   } else {
     alert('Vui lòng chọn ảnh nhỏ hơn 1MB và đúng định dạng!');
   }
@@ -172,19 +182,48 @@ const cancelEditAddress = () => {
 
 // xử lý nút lưu
 async function save() {
-  console.log('check time',`${form.year}-${form.month}-${form.day}`)
-  const updatedUser = await users.updateUser(user.value.id, {
-    displayname: form.name,
-    useremail: EditEmail.value || user.value.useremail,
-    gender: form.gender,
-    phonenumber: EditPhone.value || user.value.userphonenumber,
-    birthday: `${form.year}-${form.month}-${form.day}`,
-    address: EditAddress.value || user.value.address,
-  });
-  await auth.loadUser();
-  alert('Đã lưu hồ sơ thành công!');
-  return updatedUser;
+  try {
+    const formData = new FormData();
+    formData.append("displayname", form.name);
+    formData.append("useremail", EditEmail.value || user.value.useremail);
+    formData.append("gender", form.gender);
+    formData.append("phonenumber", EditPhone.value || user.value.phonenumber);
+    formData.append("birthday", `${form.year}-${form.month}-${form.day}`);
+    formData.append("address", EditAddress.value || user.value.address);
+
+    // chỉ thêm avatar nếu có file mới
+    if (selectedFile.value) {
+      console.log("Đã chọn file:", selectedFile.value);
+      formData.append("avatar", selectedFile.value);
+    }
+
+    const updatedUser = await users.updateUser(user.value.id, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+
+    await auth.loadUser();
+    alert("Đã lưu hồ sơ thành công!");
+    return updatedUser;
+  } catch (err) {
+    console.error("Lỗi lưu:", err);
+    alert("Có lỗi xảy ra khi lưu!");
+  }
 }
+
+// async function save() {
+//   console.log('check avatar', uploadedAvatar.value);
+//   const updatedUser = await users.updateUser(user.value.id, {
+//     displayname: form.name,
+//     useremail: EditEmail.value || user.value.useremail,
+//     gender: form.gender,
+//     phonenumber: EditPhone.value || user.value.userphonenumber,
+//     birthday: `${form.year}-${form.month}-${form.day}`,
+//     address: EditAddress.value || user.value.address,
+//   });
+//   await auth.loadUser();
+//   alert('Đã lưu hồ sơ thành công!');
+//   return updatedUser;
+// }
 </script>
 
 

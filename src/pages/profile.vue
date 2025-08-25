@@ -57,6 +57,7 @@ import Footer from '../layouts/Footer.vue';
 import Orders from '../components/orders.vue';
 import Myprofile from '../components/myprofile.vue';
 import MyVoucher from '../components/myvoucher.vue';
+import { getFullImageUrl } from '../utils/index'
 
 import { useAuthStore } from '../store/auth'
 import { storeToRefs } from 'pinia'
@@ -81,8 +82,8 @@ const currentComponent = computed(() => {
 });
 
 const avatarUrl = computed(() => {
-  if (uploadedAvatar.value) {
-    return uploadedAvatar.value;
+  if (user.value.avatar_url) {
+    return getFullImageUrl(user.value.avatar_url);
   }
   const name = encodeURIComponent(user.value.displayname || 'A');
   return `https://ui-avatars.com/api/?name=${name}&background=ff8c8c&color=fff`;

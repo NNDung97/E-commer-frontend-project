@@ -108,7 +108,6 @@ export const useAuthStore = defineStore('auth', {
         this.user = res.data
         localStorage.setItem('user', JSON.stringify(this.user))
       } catch (err){
-        // Nếu lỗi (token hết hạn, etc) thì logout sạch sẽ
         console.warn('Token hết hạn hoặc lỗi xác thực:', err.response?.data)
         await this.refreshToken(refreshtoken)
       }

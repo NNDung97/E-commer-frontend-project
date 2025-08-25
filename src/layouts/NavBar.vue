@@ -175,6 +175,7 @@ import SearchBoxWithDropdown from '../components/SearchBoxWithDropdown.vue'
 import LoginModal from '../components/login.vue'
 import { useAuthStore } from '../store/auth'
 import { useRouter } from 'vue-router'
+import { getFullImageUrl } from '../utils/index'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -185,15 +186,20 @@ const user = computed(() => auth.user || { name: 'User' })
 
 const refreshtoken = localStorage.getItem('refreshtoken')
 
+console.log(auth.user);
+
 // Tên hiển thị ưu tiên displayname hoặc name hoặc username
-const displayName = computed(() =>
-  auth.user?.displayname || user.value.name || auth.user?.username || 'User'
-)
+const displayName = computed(() => {
+  return auth.user?.displayname || user.value.name || auth.user?.username || 'User'
+})
 
 // Avatar fallback nếu không có
-const defaultAvatarUrl = computed(() =>
-  `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName.value)}&background=ff8c8c&color=fff`
-)
+const defaultAvatarUrl = computed(() => {
+  if (auth.user?.avatar_url) {
+    return getFullImageUrl(auth.user.avatar_url);
+  }
+  return `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName.value)}&background=ff8c8c&color=fff`;
+})
 
 const logout = () => {
   auth.logout(refreshtoken)
