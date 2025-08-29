@@ -100,6 +100,11 @@
                   <i class="fa-solid fa-user me-2"></i> Tài khoản của tôi
                 </router-link>
               </li>
+              <li v-if="user.userrole === 'admin'">
+                <router-link class="dropdown-item" to="/admin">
+                  <i class="fa-solid fa-user-shield me-2"></i> Quản trị
+                </router-link>
+              </li>
               <li>
                 <router-link class="dropdown-item" to="/orders">
                   <i class="fa-solid fa-box me-2"></i> Đơn mua
@@ -134,10 +139,10 @@
           <a class="nav-link text-white" href="#">SẢN PHẨM MỚI</a>
         </li>
         <li class="nav-item dropdown me-4">
-          <a class="nav-link dropdown-toggle text-white" href="#" id="lamThaoDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            LAM THẢO BEAUTY
+          <a class="nav-link dropdown-toggle text-white" href="#" id="cheeDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            CHEE BEAUTY
           </a>
-          <ul class="dropdown-menu" aria-labelledby="lamThaoDropdown">
+          <ul class="dropdown-menu" aria-labelledby="CheeDropdown">
             <li><a class="dropdown-item" href="#">Mỹ phẩm 1</a></li>
             <li><a class="dropdown-item" href="#">Mỹ phẩm 2</a></li>
           </ul>
@@ -186,7 +191,6 @@ const user = computed(() => auth.user || { name: 'User' })
 
 const refreshtoken = localStorage.getItem('refreshtoken')
 
-console.log(auth.user);
 
 // Tên hiển thị ưu tiên displayname hoặc name hoặc username
 const displayName = computed(() => {

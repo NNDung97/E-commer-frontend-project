@@ -2,9 +2,7 @@
     <div class="category-background">
         <div class="container p-2">
           <div class="best-saler-header">
-            <div class="section-title mb-4">
-                <i class="fa-solid fa-list"></i>&nbsp;Best Saler
-            </div>
+            <div class="section-title mb-4">Best Saller</div>
             <div class="view-all-best-saler">
               <p>Xem tất cả &nbsp; <i class="fa-solid fa-arrow-right"></i></p>
             </div>

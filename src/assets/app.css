@@ -277,10 +277,11 @@ h4 {
 .section-title {
   display: inline-block;
   /* background: linear-gradient(90deg, #ff4f70, #ff6b81); */
-  text-shadow: 0 0 12px rgba(255, 79, 112, 0.6);
+  /* text-shadow: 0 0 12px rgba(255, 79, 112, 0.6); */
   padding: 8px 20px;
   border-radius: 12px;
-  color: #e84a63;
+  /* color: #e84a63; */
+  color: #2d1a73;
   font-size: 1.6rem;
   font-weight: 700;
   text-transform: uppercase;

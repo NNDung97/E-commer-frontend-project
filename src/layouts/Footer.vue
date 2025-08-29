@@ -104,6 +104,14 @@ import ChinhSach from '../pages/chinh-sach.vue';
 
 <style scoped>
 .contact-item{
+     width: 100px;       /* hoặc % tuỳ layout */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;   /* tránh ảnh tràn ra ngoài */
+    border-radius: 12px;
+    background: #fff;   /* nền trắng */
     transition: transform 0.5s ease;
 }
 .contact-item:hover{
@@ -111,7 +119,10 @@ import ChinhSach from '../pages/chinh-sach.vue';
 }
 
 .contact-item img{
-    object-fit: fill;
-    width: auto;
+    width: 100%;
+    height: 100%;
+    scale: 2;
+    box-shadow: none;
+    object-fit: contain;
 }
 </style>

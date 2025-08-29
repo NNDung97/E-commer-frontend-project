@@ -6,6 +6,24 @@ export const useUserStore = defineStore('user', {
         user: null,
     }),
     actions: {
+        async getAllUsers() {
+            try {
+                const response = await apiClient.get('/api/users');
+                this.user = response.data;
+                return response.data;
+            } catch (error) {
+                console.error('Error fetching users:', error);
+            }
+        },
+        async getUsers(params = {}) {
+            try {
+                const res = await apiClient.get("/api/users/getuser", { params });
+                return res.data;
+            } catch (err) {
+                console.error("Lỗi API getUsers:", err);
+                throw err;
+            }
+        },
         async updateUser(id,userData) {
             try {
                 const response = await apiClient.put(`/api/users/${id}`, userData, {

@@ -37,6 +37,7 @@ import Footer from '../layouts/Footer.vue'
 import DashBoard from '../layouts/admindashboard.vue'
 import slideManager from '../layouts/slideManager.vue';
 import CategoryManager from '../layouts/CategoryManager.vue';
+import CustomerManager from '../layouts/CustomerManager.vue';
 
 const route = useRoute();
 const current = ref(route.query.admindashboard || 'dashboard');
@@ -48,6 +49,7 @@ const currentComponent = computed(() => {
   return current.value === 'dashboard' ? DashBoard
        : current.value === 'slide' ? slideManager
        : current.value === 'category' ? CategoryManager
+       : current.value === 'customers' ? CustomerManager
        : null
 })
 
