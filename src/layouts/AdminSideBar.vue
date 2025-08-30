@@ -1,9 +1,9 @@
 <template>
   <div class="sidebar bg-light shadow" :class="{ show: isMobileShow }">
-    <div class="sidebar-header d-flex align-items-center mb-3">
+    <router-link to="/" class="sidebar-header d-flex align-items-center mb-3">
       <i class="fas fa-home fs-4 me-2 text-primary"></i>
       <span class="fs-5 fw-semibold">Chee Admin</span>
-    </div>
+    </router-link>
 
     <ul class="nav nav-pills flex-column mb-auto">
       <li class="nav-item" v-for="item in menuItems" :key="item.name">

@@ -153,6 +153,7 @@ export const useAuthStore = defineStore('auth', {
         }
       }
     },
+    
 
     async forgotPassword(useremail) {
       try {
@@ -184,6 +185,36 @@ export const useAuthStore = defineStore('auth', {
         console.error('Lỗi đặt lại mật khẩu:', error)
         throw error
       }
-    }
+    },
+
+    // Đăng ký tài khoản admin
+    async registerAdmin(admin) {
+      try {
+        const payload = {
+          username: admin.username,
+          displayname: admin.displayname || admin.username,
+          userpassword: admin.userpassword,
+          useremail: admin.useremail,
+          phonenumber: admin.phonenumber,
+          birthday: admin.birthday,
+          address: admin.address,
+          userrole: admin.userrole,
+          isactive: admin.isactive
+        };
+        console.log(payload);
+
+        const response = await apiClient.post('/api/auth/admin/register', payload);
+        // Xử lý khi đăng ký thành công
+        console.log("Đăng ký admin thành công", response.data);
+        // Có thể chuyển trang, hiển thị thông báo, lưu token...
+      } catch (error) {
+        if (error.response) {
+          return Promise.reject(error.response.data.message);
+        } else {
+          console.error("Lỗi mạng:", error.message);
+          alert("Không thể kết nối tới máy chủ.");
+        }
+      }
+    },
   },
 })

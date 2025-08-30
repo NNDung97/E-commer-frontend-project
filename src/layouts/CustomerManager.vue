@@ -116,76 +116,87 @@
 
     <!-- Modal Thêm / Sửa -->
     <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">{{ isEdit ? 'Sửa Người dùng' : 'Thêm Người dùng' }}</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ isEdit ? 'Sửa Người dùng' : 'Thêm Người dùng' }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form @submit.prevent="saveUser">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input v-model="form.username" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Tên hiển thị</label>
+              <input v-model="form.displayname" class="form-control" required />
+            </div>
+
+            <!-- Chỉ hiện khi thêm mới -->
+            <div v-if="!isEdit" class="col-md-6">
+              <label class="form-label">Mật khẩu</label>
+              <input v-model="form.password" type="password" class="form-control" required />
+            </div>
+            <div v-if="!isEdit" class="col-md-6">
+              <label class="form-label">Xác nhận mật khẩu</label>
+              <input v-model="form.confirmPassword" type="password" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input v-model="form.useremail" type="email" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Số điện thoại</label>
+              <input v-model="form.phonenumber" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Ngày sinh</label>
+              <input v-model="form.birthday" type="date" class="form-control" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Quyền</label>
+              <select v-model="form.userrole" class="form-select role-input">
+                <option value="user">user</option>
+                <option value="staff">staff</option>
+                <option value="admin">admin</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label">Địa chỉ</label>
+              <input v-model="form.address" class="form-control" />
+            </div>
+
+            <!-- Chỉ hiện khi sửa -->
+            <div v-if="isEdit" class="col-md-6">
+              <label class="form-label">Ảnh đại diện</label>
+              <input type="file" class="form-control" @change="handleFileUpload" accept="image/*"/>
+              <img v-if="form.imagePreview" :src="form.imagePreview" class="img-thumbnail mt-2" style="max-width:120px;" />
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label">Trạng thái kích hoạt</label>
+              <select v-model="form.isactive" class="form-select active-input">
+                <option :value="true">Kích hoạt</option>
+                <option :value="false">Chưa kích hoạt</option>
+              </select>
+            </div>
           </div>
 
-          <div class="modal-body">
-            <form @submit.prevent="saveUser">
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label">Username</label>
-                  <input v-model="form.username" class="form-control" required />
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label">Tên hiển thị</label>
-                  <input v-model="form.displayname" class="form-control" required />
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label">Email</label>
-                  <input v-model="form.useremail" type="email" class="form-control" />
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label">Số điện thoại</label>
-                  <input v-model="form.phonenumber" class="form-control" />
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label">Ngày sinh</label>
-                  <input v-model="form.birthday" type="date" class="form-control" />
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label">Quyền</label>
-                  <select v-model="form.userrole" class="form-select role-input">
-                    <option value="user">user</option>
-                    <option value="staff">staff</option>
-                    <option value="admin">admin</option>
-                  </select>
-                </div>
-
-                <div class="col-12">
-                  <label class="form-label">Địa chỉ</label>
-                  <input v-model="form.address" class="form-control" />
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label">Ảnh đại diện</label>
-                  <input type="file" class="form-control" @change="handleFileUpload" accept="image/*"/>
-                  <img v-if="form.imagePreview" :src="form.imagePreview" class="img-thumbnail mt-2" style="max-width:120px;" />
-                </div>
-
-                <div class="col-md-6">
-                  <label class="form-label">Trạng thái kích hoạt</label>
-                  <select v-model="form.isactive" class="form-select active-input">
-                    <option :value="true">Kích hoạt</option>
-                    <option :value="false">Chưa kích hoạt</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="mt-4 d-flex justify-content-end gap-2">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
-                <button type="submit" class="btn btn-primary">{{ isEdit ? 'Cập nhật' : 'Tạo' }}</button>
-              </div>
-            </form>
+          <div class="mt-4 d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            <button type="submit" class="btn btn-primary">{{ isEdit ? 'Cập nhật' : 'Tạo' }}</button>
           </div>
-        </div>
+        </form>
       </div>
     </div>
+  </div>
+</div>
 
     <!-- Modal Xem chi tiết (read-only) -->
     <div class="modal fade" id="userDetailModal" tabindex="-1" aria-hidden="true">
@@ -230,11 +241,13 @@
 import { ref, computed, onMounted } from 'vue';
 import { Modal } from 'bootstrap';
 import { useUserStore } from '../store/user';
+import { useAuthStore } from '../store/auth';
 import { formatDate } from '../utils/dateconvert';
 import { getFullImageUrl } from '../utils/index';
 import Pagination from '../components/Pagination.vue';
 
 const userStore = useUserStore();
+const authStore = useAuthStore();
 const users = ref([]);
 const total = ref(0);
 const page = ref(1);
@@ -367,58 +380,54 @@ async function saveUser() {
     payload.append('username', form.value.username);
     payload.append('displayname', form.value.displayname);
     payload.append('useremail', form.value.useremail);
+    payload.append('userpassword', form.value.password);   // ✅ khớp BE
     payload.append('phonenumber', form.value.phonenumber);
     payload.append('birthday', form.value.birthday);
     payload.append('address', form.value.address);
     payload.append('userrole', form.value.userrole);
     payload.append('isactive', form.value.isactive ? '1' : '0');
-    if (form.value.image) payload.append('image', form.value.image);
 
+    if (form.value.image) {
+      payload.append('avatar', form.value.image);
+    }
+
+    // Nếu là edit user
     if (isEdit.value && form.value.id) {
-      // try store.updateUser if exists
       if (userStore && typeof userStore.updateUser === 'function') {
-        await userStore.updateUser(form.value.id, payload);
-        // refresh list
-        await loadUsers();
-      } else {
-        // fallback: update local
-        const idx = users.value.findIndex(u => u.id === form.value.id);
-        if (idx !== -1) {
-          users.value[idx] = {
-            ...users.value[idx],
+        try {
+          await userStore.updateUser(form.value.id, payload);
+          await loadUsers();
+        } catch (error) {
+          console.error('Error updating user:', error);
+        }
+      }
+    } else {
+      // Nếu là tạo user mới
+      if (form.value.password !== form.value.confirmPassword) {
+        alert('Mật khẩu và xác nhận mật khẩu không khớp');
+        return;
+      }
+
+      if (authStore && typeof authStore.registerAdmin === 'function') {
+        try {
+          const createPayload = {
             username: form.value.username,
             displayname: form.value.displayname,
             useremail: form.value.useremail,
+            userpassword: form.value.password,
             phonenumber: form.value.phonenumber,
             birthday: form.value.birthday,
             address: form.value.address,
             userrole: form.value.userrole,
             isactive: form.value.isactive,
-            // keep existing avatar unless new provided
           };
+
+          console.log("📦 Payload JSON:", createPayload);
+          await authStore.registerAdmin(createPayload);
+          await loadUsers();
+        } catch (error) {
+          console.error('Error registering admin:', error);
         }
-      }
-    } else {
-      // create
-      if (userStore && typeof userStore.createUser === 'function') {
-        await userStore.createUser(payload);
-        await loadUsers();
-      } else {
-        // fallback: push local with fake id
-        const newId = users.value.length ? Math.max(...users.value.map(u => u.id)) + 1 : 1;
-        users.value.push({
-          id: newId,
-          username: form.value.username,
-          displayname: form.value.displayname,
-          useremail: form.value.useremail,
-          phonenumber: form.value.phonenumber,
-          birthday: form.value.birthday,
-          address: form.value.address,
-          userrole: form.value.userrole,
-          isactive: form.value.isactive,
-          created_at: new Date().toISOString(),
-          avatar_url: form.value.imagePreview || '',
-        });
       }
     }
 
@@ -428,6 +437,7 @@ async function saveUser() {
     alert('Lỗi khi lưu người dùng');
   }
 }
+
 
 async function deleteUser(id) {
   if (!confirm('Bạn có chắc muốn xoá khách hàng này?')) return;
