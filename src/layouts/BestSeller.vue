@@ -2,7 +2,7 @@
     <div class="category-background">
         <div class="container p-2">
           <div class="best-saler-header">
-            <div class="section-title mb-4">Best Saller</div>
+            <div class="section-title mb-4">Best Seller</div>
             <div class="view-all-best-saler">
               <p>Xem tất cả &nbsp; <i class="fa-solid fa-arrow-right"></i></p>
             </div>
@@ -31,12 +31,10 @@
                         <h5 class="card-title">{{ item.name }}</h5>
                         <p class="card-text">{{ item.description }}</p>
                         <p class="card-text"><strong>Price: {{ item.price }} VND</strong></p>
-                        <!-- <button class="btn btn-primary" @click="addToCart(item)">Add to Cart</button> -->
                         </div>
                     </div>
                     </swiper-slide>
                 </swiper>
-                <!-- Nút điều hướng tùy chỉnh -->
                 <button class="swiper-button-prev-custom-best-saler"><i class="fa-solid fa-chevron-left"></i></button>
                 <button class="swiper-button-next-custom-best-saler"><i class="fa-solid fa-chevron-right"></i></button>
             </div>

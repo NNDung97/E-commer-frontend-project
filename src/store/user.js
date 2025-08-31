@@ -34,5 +34,13 @@ export const useUserStore = defineStore('user', {
                 console.error('Error updating user:', error);
             }
         },
+        async deleteUser(id) {
+            try {
+                const response = await apiClient.delete(`/api/users/${id}`);
+                return response.data;
+            } catch (error) {
+                console.error('Error deleting user:', error);
+            }
+        }
     },
 });

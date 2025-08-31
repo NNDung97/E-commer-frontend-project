@@ -105,11 +105,6 @@ onMounted(async () => {
 const loadCategories = async () => {
   const result = await cate.getAllCategories();
   categories.value = result;
-  console.log('Loaded categories:', categories.value);
-  console.log('Formatted categories:', categories.value.map(cat => ({
-    ...cat,
-    createdAt: formatDate(cat.createdAt)
-  })));
 };
 
 const filteredCategories = computed(() =>

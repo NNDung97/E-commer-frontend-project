@@ -341,7 +341,6 @@ function openEditModal(user = null) {
     };
     // hide detail modal if open
     try { modalDetail.hide(); } catch(e) {}
-    console.log('Edit user', form.value);
   } else {
     form.value = {
       id: null,
@@ -356,7 +355,6 @@ function openEditModal(user = null) {
       image: null,
       imagePreview: '',
     };
-    console.log('Add new user');
   }
   modalEdit.show();
 }
@@ -422,7 +420,6 @@ async function saveUser() {
             isactive: form.value.isactive,
           };
 
-          console.log("📦 Payload JSON:", createPayload);
           await authStore.registerAdmin(createPayload);
           await loadUsers();
         } catch (error) {
@@ -433,7 +430,6 @@ async function saveUser() {
 
     modalEdit.hide();
   } catch (err) {
-    console.error('Save user error', err);
     alert('Lỗi khi lưu người dùng');
   }
 }
@@ -443,10 +439,15 @@ async function deleteUser(id) {
   if (!confirm('Bạn có chắc muốn xoá khách hàng này?')) return;
   try {
     if (userStore && typeof userStore.deleteUser === 'function') {
-      await userStore.deleteUser(id);
-      await loadUsers();
+      try {
+        await userStore.deleteUser(id);
+        await loadUsers();
+        confirm('Xoá khách hàng thành công');
+      } catch (error) {
+        console.error('Error deleting user:', error);
+      }
     } else {
-      users.value = users.value.filter(u => u.id !== id);
+      console.error('User store not found or deleteUser not defined');
     }
   } catch (err) {
     console.error('Delete user error', err);
