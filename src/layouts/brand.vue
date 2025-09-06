@@ -33,7 +33,7 @@
         },
         1024: {
           slidesPerView: 3,
-          spaceBetween: 1,
+          spaceBetween: 10,
         },
       }"
     >

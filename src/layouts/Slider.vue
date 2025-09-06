@@ -20,6 +20,20 @@
       }"
       @slideChange="onSlideChange"
       class="my-swiper"
+      :breakpoints="{
+        0: {
+          slidesPerView: 1,
+          spaceBetween: 10,
+        },
+        768: {
+          slidesPerView: 2,
+          spaceBetween: 20,
+        },
+        1024: {
+          slidesPerView: 3,
+          spaceBetween: 30,
+        }
+      }"
     >
       <swiper-slide
         v-for="(img, index) in images"
@@ -28,7 +42,7 @@
       >
         <img :src="getFullImageUrl(img)" class="w-full rounded-xl" />
       </swiper-slide>
-    </swiper> 
+    </swiper>
   </div>
 </template>
 
@@ -49,34 +63,19 @@ const slides = useSlide()
 const slidelist = ref([])
 const slidecheck = []
 const image = ref([])
-// const image = [
-//   '/slide/slide1.jpg',
-//   '/slide/slide2.jpg',
-//   '/slide/slide3.jpg',
-//   '/slide/slide4.jpg'
-// ]
 
 onMounted(async () => {
     const result = await slides.getAllSlide();
     
     if (Array.isArray(result)) {
-    // Gán mảng chỉ gồm link_url
-    // slidelist.value = result.map(slide => slide.link_url)
-    slidelist.value = result
-    slidelist.value.forEach(slide => {
-      image.value.push(slide.link_url)
-    })
-  } else {
-    slidelist.value = []
-  }
+      slidelist.value = result
+      slidelist.value.forEach(slide => {
+        image.value.push(slide.link_url)
+      })
+    } else {
+      slidelist.value = []
+    }
 });
-
-// Tạo ảnh clone đầu/cuối để hỗ trợ loop
-// const images = computed(() => [
-//   image[image.length - 2],
-//   ...image
-//   // image[0]
-// ])
 
 const images = computed(() => {
   if (image.value.length < 2) return [...image.value]
@@ -110,8 +109,7 @@ function onSlideChange(swiper) {
 }
 
 .my-swiper {
-   padding: 100px 0; 
-  /* width: 100%; */
+    padding: 100px 0; 
   overflow: visible;
 }
 
@@ -180,7 +178,7 @@ function onSlideChange(swiper) {
     height: 20vh;
   }
   .my-swiper {
-   padding: 50px 0; 
+    padding: 50px 0; 
   overflow: visible;
 }
 }

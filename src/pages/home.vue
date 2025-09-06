@@ -25,7 +25,6 @@ useStickyNavbar()
         <Brand />
         <BestSeller />
     </body>
-    <!-- <ImageSlider /> -->
     <footer>
         <Footer />
     </footer>

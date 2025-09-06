@@ -43,6 +43,7 @@ body {
   font-family: "SDisplayRegular", sans-serif !important;
   color: var(--color-text-dark);
   background-color: var(--color-primary-light);
+  padding-top: 150px;
 }
 
 /* ============ TEXT 1.2rem Bold ============ */
@@ -811,5 +812,21 @@ h4 {
 @keyframes shimmer {
   100% {
     left: 100%;
+  }
+}
+
+@media (max-width: 575px) {
+  body {
+    padding-top: 65px;
+  }
+}
+@media (min-width: 576px) and (max-width: 767px) {
+  body {
+    padding-top: 65px;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  body {
+    padding-top: 100px;
   }
 }

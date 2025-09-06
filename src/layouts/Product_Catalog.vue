@@ -103,7 +103,7 @@ onMounted(async () => {
 /* GENERAL STYLES */
 .category-background {
     padding: 40px 0;
-    background-color: #fcf6f9; /* Màu hồng nhạt hơn, trang nhã hơn */
+    /* background-color: #fcf6f9; Màu hồng nhạt hơn, trang nhã hơn */
 }
 
 .section-title {
