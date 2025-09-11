@@ -123,7 +123,7 @@ function onSlideChange(swiper) {
 
 .swiper-slide img {
   width: 50vw;
-  height: 35vh;
+  height: 350px;
   max-width: 900px;
   border-radius: 10px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
@@ -181,5 +181,11 @@ function onSlideChange(swiper) {
     padding: 50px 0; 
   overflow: visible;
 }
+}
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+  .swiper-slide img {
+    height: 250px;
+  }
+  
 }
 </style>

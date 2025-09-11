@@ -19,7 +19,11 @@
 
       <nav class="navbar main-header-navbar navbar-expand-lg shadow-sm">
         <div class="container d-flex justify-content-between align-items-center">
-          <router-link to="/" class="navbar-brand me-auto me-lg-0">
+          <button class="navbar-toggler me-auto" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <router-link to="/" class="navbar-brand mx-auto">
             <img src="/images/logo.png" alt="CheeHouse" class="logo-img" />
           </router-link>
 
@@ -27,74 +31,73 @@
             <SearchBoxWithDropdown />
           </div>
 
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbarContent" aria-controls="mainNavbarContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
-
-          <div class="collapse navbar-collapse justify-content-end" id="mainNavbarContent">
-            <ul class="navbar-nav align-items-center">
-              <li class="nav-item d-lg-none w-100 mb-3 px-3">
-                <SearchBoxWithDropdown />
-              </li>
-              <li class="nav-item d-lg-none"><a class="nav-link" href="/">DANH MỤC SẢN PHẨM</a></li>
-              <li class="nav-item d-lg-none"><a class="nav-link" href="/">SẢN PHẨM MỚI</a></li>
-              <li class="nav-item d-lg-none"><a class="nav-link hot-deal" href="/">💖 DEAL HOT DƯỚI 100K 💖</a></li>
-              <li class="nav-item d-lg-none"><a class="nav-link" href="/">TRA CỨU ĐƠN HÀNG</a></li>
-
-              <li class="nav-item d-lg-none dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="cheeDropdownMobile" role="button" data-bs-toggle="dropdown">
-                  CHEE BEAUTY
-                </a>
-                <ul class="dropdown-menu" aria-labelledby="cheeDropdownMobile">
-                  <li><a class="dropdown-item" href="/">Mỹ phẩm 1</a></li>
-                  <li><a class="dropdown-item" href="/">Mỹ phẩm 2</a></li>
-                </ul>
-              </li>
-
-              <li class="nav-item d-lg-none dropdown">
-                <a class="nav-link dropdown-toggle" href="/" id="newsDropdownMobile" role="button" data-bs-toggle="dropdown">
-                  TIN TỨC
-                </a>
-                <ul class="dropdown-menu" aria-labelledby="newsDropdownMobile">
-                  <li><a class="dropdown-item" href="/">Tin tức A</a></li>
-                  <li><a class="dropdown-item" href="/">Tin tức B</a></li>
-                </ul>
-              </li>
-
-              <li v-if="!isAuthenticated" class="nav-item me-3">
+          <div class="d-flex align-items-center ms-auto">
+            <ul class="navbar-nav flex-row">
+              <li v-if="!isAuthenticated" class="nav-item">
                 <a class="nav-link" @click="showLogin = true">
                   <i class="fa-solid fa-user fa-lg"></i>
-                  <span class="ms-2 d-lg-none">Đăng nhập</span>
                 </a>
               </li>
-              <li v-else class="nav-item dropdown" @mouseover="showUserDropdown = true" @mouseleave="showUserDropdown = false">
-                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button">
+              <li v-else class="nav-item dropdown">
+                <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                   <img :src="user.avatar || defaultAvatarUrl" class="rounded-circle" height="30" alt="avatar" />
-                  <span class="user-name ms-2 d-none d-lg-block">{{ displayName }}</span>
+                  <span class="user-name d-none d-lg-inline">{{ displayName }}</span>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end" :class="{ show: showUserDropdown }">
-                  <li>
-                    <router-link class="dropdown-item" to="/profile"><i class="fa-solid fa-user me-2"></i> Tài khoản của tôi</router-link>
-                  </li>
-                  <li v-if="user.userrole === 'admin'">
-                    <router-link class="dropdown-item" to="/admin"><i class="fa-solid fa-user-shield me-2"></i> Quản trị</router-link>
-                  </li>
-                  <li>
-                    <router-link class="dropdown-item" to="/orders"><i class="fa-solid fa-box me-2"></i> Đơn mua</router-link>
-                  </li>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><router-link class="dropdown-item" to="/profile"><i class="fa-solid fa-user me-2"></i> Tài khoản của tôi</router-link></li>
+                  <li v-if="user.userrole === 'admin'"><router-link class="dropdown-item" to="/admin"><i class="fa-solid fa-user-shield me-2"></i> Quản trị</router-link></li>
+                  <li><router-link class="dropdown-item" to="/orders"><i class="fa-solid fa-box me-2"></i> Đơn mua</router-link></li>
                   <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <button class="dropdown-item" @click="logout"><i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất</button>
-                  </li>
+                  <li><button class="dropdown-item" @click="logout"><i class="fa-solid fa-right-from-bracket me-2"></i> Đăng xuất</button></li>
                 </ul>
               </li>
-
-              <li class="nav-item me-3 cart">
+              <li class="nav-item cart">
                 <router-link to="/cart" class="nav-link position-relative">
                   <i class="fa-solid fa-cart-shopping fa-lg"></i>
                   <span class="badge" v-if="cartCount > 0">{{ cartCount }}</span>
                 </router-link>
               </li>
+            </ul>
+          </div>
+
+          <div class="collapse navbar-collapse" id="mainNavbarContent">
+            <ul class="navbar-nav align-items-start">
+              <li v-if="!isAuthenticated" class="nav-item d-lg-none w-100 mb-2 px-3">
+                <a class="nav-link d-flex align-items-center" @click="showLogin = true">
+                  <i class="fa-solid fa-user fa-lg me-2"></i>
+                  <span class="fw-bold">ĐĂNG NHẬP</span>
+                </a>
+              </li>
+              <li class="nav-item d-lg-none accordion-like">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#collapseProduct" aria-expanded="false" aria-controls="collapseProduct">
+                  DANH MỤC SẢN PHẨM
+                </a>
+                <ul class="list-unstyled collapse" id="collapseProduct">
+                  <li><a class="dropdown-item" href="/">Sản phẩm 1</a></li>
+                  <li><a class="dropdown-item" href="/">Sản phẩm 2</a></li>
+                </ul>
+              </li>
+              <li class="nav-item d-lg-none"><a class="nav-link" href="/">SẢN PHẨM MỚI</a></li>
+              <li class="nav-item d-lg-none accordion-like">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#collapseChee" aria-expanded="false" aria-controls="collapseChee">
+                  CHEE BEAUTY
+                </a>
+                <ul class="list-unstyled collapse" id="collapseChee">
+                  <li><a class="dropdown-item" href="/">Mỹ phẩm 1</a></li>
+                  <li><a class="dropdown-item" href="/">Mỹ phẩm 2</a></li>
+                </ul>
+              </li>
+              <li class="nav-item d-lg-none"><a class="nav-link hot-deal" href="/">💖 DEAL HOT DƯỚI 100K 💖</a></li>
+              <li class="nav-item d-lg-none accordion-like">
+                <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#collapseNews" aria-expanded="false" aria-controls="collapseNews">
+                  TIN TỨC
+                </a>
+                <ul class="list-unstyled collapse" id="collapseNews">
+                  <li><a class="dropdown-item" href="/">Tin tức A</a></li>
+                  <li><a class="dropdown-item" href="/">Tin tức B</a></li>
+                </ul>
+              </li>
+              <li class="nav-item d-lg-none"><a class="nav-link" href="/">TRA CỨU ĐƠN HÀNG</a></li>
             </ul>
           </div>
         </div>
@@ -105,7 +108,6 @@
           <ul class="nav justify-content-center align-items-center">
             <li class="nav-item me-4"><a class="nav-link" href="#">DANH MỤC SẢN PHẨM</a></li>
             <li class="nav-item me-4"><a class="nav-link" href="#">SẢN PHẨM MỚI</a></li>
-
             <li class="nav-item dropdown me-4" @mouseover="showCheeDropdown = true" @mouseleave="showCheeDropdown = false">
               <a class="nav-link dropdown-toggle" href="#" id="cheeDropdown">CHEE BEAUTY</a>
               <ul class="dropdown-menu" :class="{ show: showCheeDropdown }" aria-labelledby="cheeDropdown">
@@ -113,9 +115,7 @@
                 <li><a class="dropdown-item" href="#">Mỹ phẩm 2</a></li>
               </ul>
             </li>
-
             <li class="nav-item me-4"><a class="nav-link hot-deal" href="#">💖 DEAL HOT DƯỚI 100K 💖</a></li>
-
             <li class="nav-item dropdown me-4" @mouseover="showNewsDropdown = true" @mouseleave="showNewsDropdown = false">
               <a class="nav-link dropdown-toggle" href="#" id="newsDropdown">TIN TỨC</a>
               <ul class="dropdown-menu" :class="{ show: showNewsDropdown }" aria-labelledby="newsDropdown">
@@ -123,7 +123,6 @@
                 <li><a class="dropdown-item" href="#">Tin tức B</a></li>
               </ul>
             </li>
-
             <li class="nav-item"><a class="nav-link" href="#">TRA CỨU ĐƠN HÀNG</a></li>
           </ul>
         </div>
@@ -151,10 +150,9 @@ const isAuthenticated = computed(() => auth.isLoggedIn);
 const user = computed(() => auth.user || { name: 'User' });
 const refreshtoken = localStorage.getItem('refreshtoken');
 
-// Dropdown controls
+// Dropdown controls for Desktop
 const showCheeDropdown = ref(false);
 const showNewsDropdown = ref(false);
-const showUserDropdown = ref(false);
 
 // Scroll shrink effect
 const isShrink = ref(false);
@@ -200,16 +198,19 @@ const logout = () => {
   z-index: 1050;
   transition: all 0.3s ease;
 }
+
 .header-wrapper.shrink {
   /* Khi cuộn, ẩn top-navbar và thu nhỏ main-navbar */
   /* Top navbar */
   .top-navbar {
     display: none !important;
   }
+
   /* Main navbar */
   .main-header-navbar {
     padding: 5px 0;
   }
+
   .logo-img {
     width: 90px;
   }
@@ -234,6 +235,7 @@ const logout = () => {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
 }
+
 .logo-img {
   width: 120px;
   height: auto;
@@ -247,6 +249,7 @@ const logout = () => {
   padding: 10px 0;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
+
 .secondary-navbar .nav-link {
   font-weight: 500;
   font-size: 0.95rem;
@@ -255,9 +258,11 @@ const logout = () => {
   text-transform: uppercase;
   transition: opacity 0.3s ease;
 }
+
 .secondary-navbar .nav-link:hover {
   opacity: 0.8;
 }
+
 .secondary-navbar .nav-link.hot-deal {
   font-weight: bold;
   color: #ffd700;
@@ -271,6 +276,7 @@ const logout = () => {
   transform: translateY(10px);
   transition: visibility 0.3s, opacity 0.3s ease, transform 0.3s ease;
 }
+
 .dropdown-menu.show {
   visibility: visible;
   opacity: 1;
@@ -281,6 +287,7 @@ const logout = () => {
 .nav-link i {
   color: #4b0082;
 }
+
 .cart .badge {
   position: absolute;
   top: 0;
@@ -291,6 +298,7 @@ const logout = () => {
   padding: 2px 6px;
   font-size: 0.75rem;
 }
+
 .user-name {
   margin-left: 5px;
   font-weight: 600;
@@ -302,65 +310,90 @@ const logout = () => {
     position: fixed;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   }
+
   .header-spacer {
     height: 0;
   }
+
   .main-header-navbar {
     padding: 8px 0;
     height: auto;
   }
+
   .logo-img {
     width: 100px;
   }
+
   .main-header-navbar .navbar-collapse {
-    /* background-color: #fff;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    padding: 15px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-    border-top: 1px solid #eee; */
-     position: fixed;          /* tách khỏi header */
-    top: 100px;                /* cao bằng chiều cao header */
+    position: fixed;
+    top: 100px;
     left: 0;
     right: 0;
-    bottom: 0;                /* cho full màn hình */
+    bottom: 0;
     width: 100%;
-    height: calc(100vh - 100px); /* phần còn lại dưới header */
+    height: calc(100vh - 100px);
     background: #fff;
-    overflow-y: auto;         /* scroll khi dài */
+    overflow-y: auto;
     padding: 15px;
-    z-index: 1049;            /* dưới header */
+    z-index: 1049;
   }
+
   .main-header-navbar .navbar-nav {
     flex-direction: column;
     align-items: flex-start;
   }
+
   .main-header-navbar .nav-item {
     width: 100%;
     margin-right: 0 !important;
     padding: 8px 0;
   }
+
   .main-header-navbar .nav-link {
     display: flex;
     align-items: center;
   }
+
   .main-header-navbar .nav-link i {
     margin-right: 10px;
+    color: #444 !important;
   }
+
+  .main-header-navbar .nav-link .ms-2 {
+    margin-left: 0 !important;
+  }
+
   .user-name {
     display: block !important;
   }
+
   .cart .badge {
     position: static;
     margin-left: 10px;
   }
+
   .navbar-toggler {
     border-color: #ff5e7d;
   }
+
   .navbar-toggler-icon {
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 94, 125, 0.5%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+
+  /* Style for Accordion-like Mobile Menu */
+  .accordion-like a.nav-link.dropdown-toggle::after {
+    margin-left: auto;
+  }
+
+  .accordion-like ul {
+    width: 100%;
+    padding: 0;
+  }
+
+  .accordion-like .dropdown-item {
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    transition: background-color 0.2s ease;
   }
 }
 </style>

@@ -34,12 +34,13 @@ const selectedMenu = ref('Home')
 const menuItems = [
   // { name: 'Home', label: 'Trang chủ', icon: '', query: '' },
   { name: 'Dashboard', label: 'Thống kê', icon: 'fa-chart-line', query: 'dashboard' },
-  { name: 'Slide', label: 'Slide', icon: 'fa-image', query: 'slide' },
-  { name: 'Orders', label: 'Đơn hàng', icon: 'fa-receipt', query: 'order' },
+  { name: 'Slide', label: 'Slide', icon: 'fa-image', query: 'slides' },
+  { name: 'FlashSale', label: 'Flash Sale', icon: 'fa-bolt', query: 'flashsales' },
+  { name: 'Orders', label: 'Đơn hàng', icon: 'fa-receipt', query: 'orders' },
   { name: 'Products', label: 'Sản phẩm', icon: 'fa-boxes-packing', query: 'products' },
   { name: 'Customers', label: 'Khách hàng', icon: 'fa-users-line', query: 'customers' },
-  { name: 'Category', label: 'Danh mục sản phẩm', icon: 'fa-folder', query: 'category'},
-  { name: 'Notification', label: 'Quản lý thông báo', icon: 'fa-bell', query: 'notification'},
+  { name: 'Category', label: 'Danh mục sản phẩm', icon: 'fa-folder', query: 'categorys'},
+  { name: 'Notification', label: 'Quản lý thông báo', icon: 'fa-bell', query: 'notifications'},
 ]
 
 const selectMenu = (name) => {

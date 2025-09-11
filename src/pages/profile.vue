@@ -1,38 +1,35 @@
 <template>
+  <main>
     <div class="layout">
-        <!-- <TopHeader /> -->
-        <NavBar />
-        <div class="content container mt-5">
-            <div class="row">
-                <div class="profile-sidebar col-md-4">
-                    <ul>
-                        <li :class="{ active: currentTab === 'profile' }" @click="currentTab = 'profile'" class="user-item">
-                            <img
-                                class="avatar"
-                                :src="avatarUrl"
-                                alt="avatar"
-                            />
-                            <div class="user-info">
-                                <div class="username">{{ displayName }}</div>
-                                <div class="edit-profile">
-                                <i class="icon">✏️</i>
-                                <span>Sửa Hồ Sơ</span>
-                                </div>
-                            </div>    
-                        </li>
-                        <li :class="{ active: currentTab === 'donmua' }" @click="currentTab = 'donmua'">
-                            📦 <span>Đơn Mua</span>
-                        </li>
-                        <li :class="{ active: currentTab === 'khovoucher' }" @click="currentTab = 'khovoucher'">
-                            🎟️ <span>Kho Voucher</span>
-                        </li>
-                        <!-- Thêm tab khác tùy nhu cầu -->
-                    </ul>
+      <!-- <TopHeader /> -->
+      <NavBar />
+      <div class="content container mt-5">
+        <div class="row">
+          <div class="profile-sidebar col-md-4">
+            <ul>
+              <li :class="{ active: currentTab === 'profile' }" @click="currentTab = 'profile'" class="user-item">
+                <img class="avatar" :src="avatarUrl" alt="avatar" />
+                <div class="user-info">
+                  <div class="username">{{ displayName }}</div>
+                  <div class="edit-profile">
+                    <i class="icon">✏️</i>
+                    <span>Sửa Hồ Sơ</span>
+                  </div>
                 </div>
-                <transition name="fade" mode="out-in">
-                    <component :is="currentComponent" class="col-md-8" />
-                </transition>
-                <!-- <div class="col-md-8">
+              </li>
+              <li :class="{ active: currentTab === 'donmua' }" @click="currentTab = 'donmua'">
+                📦 <span>Đơn Mua</span>
+              </li>
+              <li :class="{ active: currentTab === 'khovoucher' }" @click="currentTab = 'khovoucher'">
+                🎟️ <span>Kho Voucher</span>
+              </li>
+              <!-- Thêm tab khác tùy nhu cầu -->
+            </ul>
+          </div>
+          <transition name="fade" mode="out-in">
+            <component :is="currentComponent" class="col-md-8" />
+          </transition>
+          <!-- <div class="col-md-8">
                     <div v-if="currentTab === 'profile'">
                         <Myprofile />
                     </div>
@@ -43,14 +40,16 @@
                         <MyVoucher />
                     </div>
                 </div> -->
-            </div>
         </div>
-        <Footer />
+      </div>
+      <Footer />
     </div>
+  </main>
+
 </template>
 
 <script setup>
-import { ref, computed, onMounted  } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 // import TopHeader from '../layouts/TopHeader.vue';
 import NavBar from '../layouts/NavBar.vue';
 import Footer from '../layouts/Footer.vue';
@@ -92,7 +91,8 @@ const avatarUrl = computed(() => {
 
 <style scoped>
 .profile-sidebar ul {
-  list-style: none; /* Bỏ dấu chấm */
+  list-style: none;
+  /* Bỏ dấu chấm */
   padding: 0;
   margin: 0;
 }

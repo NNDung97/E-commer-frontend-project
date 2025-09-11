@@ -38,6 +38,9 @@ import DashBoard from '../layouts/admindashboard.vue'
 import slideManager from '../layouts/slideManager.vue';
 import CategoryManager from '../layouts/CategoryManager.vue';
 import CustomerManager from '../layouts/CustomerManager.vue';
+import FlashSaleManager from '../layouts/FlashSaleManager.vue';
+import ProductsManager from '../layouts/ProductsManager.vue';
+import NotificationManagement from '../layouts/NotificationManagement.vue';
 
 const route = useRoute();
 const current = ref(route.query.admindashboard || 'dashboard');
@@ -47,9 +50,12 @@ watch(() => route.query.admindashboard, (newVal) => {
 
 const currentComponent = computed(() => {
   return current.value === 'dashboard' ? DashBoard
-       : current.value === 'slide' ? slideManager
-       : current.value === 'category' ? CategoryManager
+       : current.value === 'slides' ? slideManager
+       : current.value === 'categorys' ? CategoryManager
        : current.value === 'customers' ? CustomerManager
+       : current.value === 'flashsales' ? FlashSaleManager
+       : current.value === 'products' ? ProductsManager
+       : current.value === 'notifications' ? NotificationManagement
        : null
 })
 

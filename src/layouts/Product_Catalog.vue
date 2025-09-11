@@ -68,10 +68,10 @@
 </template>
 <script setup>
 import { ref, onMounted } from 'vue';
-import { useCategory } from '../store/category';
+import { useCategoryStore } from '../store/category';
 import { getFullImageUrl } from '../utils/index'
 
-const categories = useCategory()
+const categories = useCategoryStore()
 const categorylist = ref([])
 
 onMounted(async () => {

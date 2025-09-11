@@ -18,12 +18,13 @@ useStickyNavbar()
         <NavBar />
     </header>
     <body>
-        <Slider />
-        <Product_Catalog />
-        <FlashSale />
-        <!-- <Brand /> -->
-        <Brand />
-        <BestSeller />
+        <main>
+            <Slider />
+            <Product_Catalog />
+            <FlashSale />
+            <Brand />
+            <BestSeller />
+        </main>
     </body>
     <footer>
         <Footer />

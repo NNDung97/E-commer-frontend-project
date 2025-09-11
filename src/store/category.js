@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import apiClient from '../lib/axios'
 
-export const useCategory = defineStore('category', {
+export const useCategoryStore = defineStore('category', {
     state: () => ({
         categories: [],
         loading: false,

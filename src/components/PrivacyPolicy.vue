@@ -60,7 +60,6 @@
 <style scoped>
 .policy-container {
   max-width: 800px;
-  margin: 40px auto;
   padding: 20px;
   line-height: 1.7;
   font-family: Arial, sans-serif;
