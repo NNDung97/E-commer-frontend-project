@@ -110,6 +110,11 @@ apiClient.interceptors.response.use(
         try {
           const storedRefreshToken = localStorage.getItem("refreshtoken");
 
+          if (!storedRefreshToken) {
+            isRefreshing = false;
+            return Promise.reject(new Error("No refresh token available"));
+          }
+
           // Gọi store để refresh token
           await auth.refreshToken(storedRefreshToken);
 
