@@ -33,6 +33,7 @@
 
 <script setup>
 import { ref, watch, defineProps, defineEmits } from 'vue';
+import { toISODateTime } from '../utils/dateconvert';
 
 const props = defineProps({
   show: Boolean,
@@ -49,10 +50,13 @@ const form = ref({
 });
 
 watch(() => props.sessionData, (newVal) => {
-  console.log(newVal);
-  
   if (newVal) {
-    form.value = { ...newVal };
+    form.value = { ...newVal, 
+      start_time: toISODateTime(newVal.start_time), 
+      end_time: toISODateTime(newVal.end_time) 
+    };
+    console.log(form.value);
+    
   } else {
     form.value = { id: null, name: '', start_time: '', end_time: '' };
   }

@@ -20,23 +20,26 @@
           </tr>
         </thead>
         <tbody>
-          <tr 
-            v-for="session in flashSales" 
-            :key="session.id" 
-            @click="selectFlashSale(session)"
-            :class="{ 'active-row': selectedFlashSale && selectedFlashSale.id === session.id }"
-          >
+          <tr v-for="session in flashSales" :key="session.id" @click="selectFlashSale(session)"
+            :class="{ 'active-row': selectedFlashSale && selectedFlashSale.id === session.id }">
             <td>{{ session.name }}</td>
             <td>{{ formatDateTime(session.start_time) }}</td>
             <td>{{ formatDateTime(session.end_time) }}</td>
             <td><span class="badge" :class="getSaleStatusClass(session)">{{ getSaleStatusText(session) }}</span></td>
             <td class="text-center">
-              <button class="btn btn-sm btn-edit me-2" @click.stop="openSessionModal(session)"><i class="fas fa-edit"></i></button>
-              <button class="btn btn-sm btn-delete" @click.stop="deleteSession(session.id)"><i class="fas fa-trash-alt"></i></button>
+              <button class="btn btn-sm btn-edit me-2" @click.stop="openSessionModal(session)"><i
+                  class="fas fa-edit"></i></button>
+              <button class="btn btn-sm btn-delete" @click.stop="deleteSession(session.id)"><i
+                  class="fas fa-trash-alt"></i></button>
             </td>
           </tr>
         </tbody>
       </table>
+      <Pagination
+      :current-page="page"
+      :total="total"
+      :limit="limit"
+      @update:page="p => { page = p; loadFlashSales(); }" />
     </div>
 
     <div v-if="selectedFlashSale">
@@ -77,12 +80,13 @@
                     <div class="progress-bar-container">
                       <div class="progress-bar" :style="{ width: getSoldPercentage(item) + '%' }"></div>
                     </div>
-                    <span class="sold-text">Đã bán: {{ item.soldCount }} / {{ item.totalQuantity }}</span>
+                    <span class="sold-text">Đã bán: {{ item.soldCount ?? 0 }} / {{ item.stock }}</span>
                   </div>
                 </td>
                 <td class="action-buttons">
                   <button @click.stop="editProduct(item)" class="btn btn-edit"><i class="fas fa-edit"></i></button>
-                  <button @click.stop="deleteProduct(item.id)" class="btn btn-delete"><i class="fas fa-trash-alt"></i></button>
+                  <button @click.stop="deleteProduct(item.id)" class="btn btn-delete"><i
+                      class="fas fa-trash-alt"></i></button>
                 </td>
               </tr>
             </tbody>
@@ -92,26 +96,14 @@
       </div>
     </div>
     <p v-else class="no-selection-message">Vui lòng chọn một đợt Flash Sale để quản lý sản phẩm.</p>
-    
-    <FlashSaleSessionModal 
-      :show="showSessionModal" 
-      :session-data="editingSession"
-      @close="closeSessionModal"
-      @save="saveSession"
-    />
 
-    <ProductSelectionModal
-      :show="showProductModal"
-      :available-products="availableProducts"
-      @close="showProductModal = false"
-      @select-product="addSelectedProduct"
-    />
+    <FlashSaleSessionModal :show="showSessionModal" :session-data="editingSession" @close="closeSessionModal"
+      @save="saveSession" />
 
-    <OrderListModal 
-      :show="showOrderModal"
-      :orders="selectedFlashSaleOrders"
-      @close="showOrderModal = false"
-    />
+    <ProductSelectionModal :show="showProductModal" :available-products="availableProducts"
+      @close="showProductModal = false" @select-product="addSelectedProduct" />
+
+    <OrderListModal :show="showOrderModal" :orders="selectedFlashSaleOrders" @close="showOrderModal = false" />
   </div>
 </template>
 
@@ -121,29 +113,9 @@ import ProductSelectionModal from '../components/ProductSelectionModal.vue';
 import FlashSaleSessionModal from '../components/FlashSaleSessionModal.vue';
 import OrderListModal from '../components/OrderListModal.vue';
 import { useFlashSaleStore } from '../store/flashsale';
-
-// --- Dữ liệu giả lập ---
-const MOCK_FLASH_SALES = [
-  {
-    id: 1,
-    name: 'Flash Sale Giáng Sinh',
-    start_time: '2025-12-24T10:00',
-    end_time: '2025-12-24T22:00',
-    items: [
-      { id: 1, name: 'Kem chống nắng Cocoon', originalPrice: 200000, flashSalePrice: 100000, totalQuantity: 50, soldCount: 35, image: 'https://via.placeholder.com/200' },
-      { id: 2, name: 'Sữa rửa mặt Cetaphil', originalPrice: 350000, flashSalePrice: 175000, totalQuantity: 100, soldCount: 80, image: 'https://via.placeholder.com/200' }
-    ]
-  },
-  {
-    id: 2,
-    name: 'Flash Sale Mừng Năm Mới',
-    start_time: '2026-01-01T08:00',
-    end_time: '2026-01-01T12:00',
-    items: [
-      { id: 3, name: 'Son môi Dasique', originalPrice: 150000, flashSalePrice: 75000, totalQuantity: 80, soldCount: 15, image: 'https://via.placeholder.com/200' }
-    ]
-  }
-];
+import { useProductsStore } from '../store/products';
+import Pagination from '../components/Pagination.vue';
+import { formatDate } from '../utils/dateconvert';
 
 const MOCK_ORDERS = [
   { id: 101, flashSaleId: 1, customerName: 'Nguyễn Văn A', totalAmount: 200000, status: 'Đã thanh toán', orderDate: '2025-12-24T11:00:00Z' },
@@ -151,17 +123,11 @@ const MOCK_ORDERS = [
   { id: 103, flashSaleId: 2, customerName: 'Lê Văn C', totalAmount: 75000, status: 'Chờ thanh toán', orderDate: '2026-01-01T09:00:00Z' }
 ];
 
-const MOCK_AVAILABLE_PRODUCTS = [
-  { id: 1, name: 'Kem chống nắng Cocoon', originalPrice: 200000, image: 'https://via.placeholder.com/200' },
-  { id: 2, name: 'Sữa rửa mặt Cetaphil', originalPrice: 350000, image: 'https://via.placeholder.com/200' },
-  { id: 3, name: 'Son môi Dasique', originalPrice: 150000, image: 'https://via.placeholder.com/200' },
-  { id: 4, name: 'Serum The Ordinary', originalPrice: 500000, image: 'https://via.placeholder.com/200' },
-  { id: 5, name: 'Dầu tẩy trang Glorie', originalPrice: 220000, image: 'https://via.placeholder.com/200' },
-];
-
 // --- Trạng thái ---
+const useFlashSale = useFlashSaleStore();
+const useProducts = useProductsStore();
 const flashSales = ref([]);
-const availableProducts = ref(MOCK_AVAILABLE_PRODUCTS);
+const availableProducts = ref([]);
 const selectedFlashSale = ref(null);
 const showProductModal = ref(false);
 const showSessionModal = ref(false);
@@ -169,18 +135,51 @@ const showOrderModal = ref(false);
 const editingSession = ref(null);
 const selectedFlashSaleOrders = ref([]);
 
-const useFlashSale = useFlashSaleStore();
+const total = ref(0);
+const page = ref(1);
+const limit = ref(5);
+const sortBy = ref("id");
+const sortDir = ref("asc");
 
 // --- Hàm xử lý chính ---
 onMounted(async () => {
   try {
-    flashSales.value = await useFlashSale.getAllFlashSales();
-    console.log(flashSales.value);
+    await loadFlashSales();
+    const products = await useProducts.getAllProducts();
+    availableProducts.value = products.products;
   } catch (error) {
     console.error('Lỗi khi lấy danh sách Flash Sale:', error);
   }
   // flashSales.value = MOCK_FLASH_SALES;
 });
+
+const loadFlashSales = async () => {
+  try {
+    const response = await useFlashSale.getAllFlashSales({
+      page: page.value,
+      limit: limit.value,
+      sortBy: sortBy.value,
+      sortDir: sortDir.value
+    });
+    flashSales.value = response.data;
+    total.value = response.total;
+    console.log(response);
+    
+  } catch (error) {
+    console.error('Lỗi khi lấy danh sách Flash Sale:', error);
+  }
+};
+
+const validateSale = (newSale, sales) => {
+  const newStart = new Date(newSale.start_time);
+  const newEnd = new Date(newSale.end_time);
+
+  return sales.some(sale => {
+    const start = new Date(sale.start_time);
+    const end = new Date(sale.end_time);
+    return newStart < end && newEnd > start;
+  });
+}
 
 const selectFlashSale = (session) => {
   selectedFlashSale.value = session;
@@ -195,21 +194,57 @@ const closeSessionModal = () => {
   showSessionModal.value = false;
   editingSession.value = null;
 };
-const saveSession = (session) => {
+const saveSession = async (session) => {
+  const start = formatDate(session.start_time);
+  const end = formatDate(session.end_time);
+  console.log(start, end);
+  
+  if (!session) return;
+  if (start >= end) {
+    alert("Thời gian bắt đầu phải trước thời gian kết thúc.");
+    return;
+  }
+  if (!session.name || session.name.trim() === '') {
+    alert('Tên đợt Flash Sale không được để trống.');
+    return;
+  }
+  if (validateSale(session, flashSales.value.filter(s => s.id !== session.id))) {
+    alert('Thời gian đợt Flash Sale bị trùng với đợt khác. Vui lòng chọn thời gian khác.');
+    return;
+  }
   if (session.id) {
     const index = flashSales.value.findIndex(s => s.id === session.id);
     if (index !== -1) {
-      flashSales.value[index] = session;
+      // flashSales.value[index] = session;
+      try {
+        const { id, ...body } = session;
+        const updatedFlashSale = await useFlashSale.updateFlashSale(id, body);
+        flashSales.value[index] = updatedFlashSale;
+      } catch (error) {
+        console.error('Lỗi khi cập nhật Flash Sale:', error);
+      }
     }
   } else {
-    const newId = Math.max(...flashSales.value.map(s => s.id), 0) + 1;
-    flashSales.value.push({ ...session, id: newId, items: [] });
+    // const newId = Math.max(...flashSales.value.map(s => s.id), 0) + 1;
+    // flashSales.value.push({ ...session, id: newId, items: [] });
+    try {
+      const newFlashSale = await useFlashSale.createFlashSale(session);
+      // flashSales.value.push(newFlashSale);
+    } catch (error) {
+      console.error('Lỗi khi tạo Flash Sale:', error);
+    }
   }
   closeSessionModal();
 };
-const deleteSession = (id) => {
+const deleteSession = async (id) => {
   if (confirm('Bạn có chắc chắn muốn xóa đợt Flash Sale này không?')) {
-    flashSales.value = flashSales.value.filter(s => s.id !== id);
+    // flashSales.value = flashSales.value.filter(s => s.id !== id);
+    try {
+      await useFlashSale.deleteFlashSale(id);
+      flashSales.value = flashSales.value.filter(s => s.id !== id);
+    } catch (error) {
+      console.error('Lỗi khi xóa Flash Sale:', error);
+    }
     if (selectedFlashSale.value && selectedFlashSale.value.id === id) {
       selectedFlashSale.value = null;
     }
@@ -217,25 +252,41 @@ const deleteSession = (id) => {
 };
 
 // Quản lý Sản phẩm
-const addSelectedProduct = (product) => {
+const addSelectedProduct = async (product) => {
+  console.log('Thêm sản phẩm:', product);
+  
   if (selectedFlashSale.value) {
     const isExist = selectedFlashSale.value.items.some(p => p.id === product.id);
     if (!isExist) {
-      selectedFlashSale.value.items.push({
-        ...product,
-        flashSalePrice: product.originalPrice * 0.7, // Giả lập giảm giá 30%
-        totalQuantity: 50, // Giả lập số lượng tồn kho
-        soldCount: Math.floor(Math.random() * 20) // Giả lập số lượng đã bán
-      });
+      try {
+        const newItem = {
+          product_id: product.id,
+          sale_price: product.salePrice,
+          stock: product.quantity
+        };
+        const addedProduct = await useFlashSale.addFlashSaleProduct(selectedFlashSale.value.id, newItem);
+        console.log(selectedFlashSale.value.items);
+        
+        selectedFlashSale.value.items.push(addedProduct);
+      } catch (error) {
+        console.error('Lỗi khi thêm sản phẩm vào Flash Sale:', error);
+      }
     } else {
       alert('Sản phẩm này đã có trong danh sách Flash Sale.');
     }
   }
   showProductModal.value = false;
 };
-const deleteProduct = (id) => {
+const deleteProduct = async (id) => {
   if (selectedFlashSale.value) {
-    selectedFlashSale.value.items = selectedFlashSale.value.items.filter(p => p.id !== id);
+    if (confirm('Bạn có chắc chắn muốn xóa sản phẩm này khỏi đợt Flash Sale không?')) {
+      try {
+        await useFlashSale.deleteFlashSaleProduct(id);
+        selectedFlashSale.value.items = selectedFlashSale.value.items.filter(p => p.id !== id);
+      } catch (error) {
+        
+      }
+    }
   }
 };
 const editProduct = (product) => {
@@ -259,8 +310,8 @@ const formatPrice = (price) => {
   return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
 };
 const getSoldPercentage = (product) => {
-  if (product.totalQuantity === 0) return 0;
-  return (product.soldCount / product.totalQuantity) * 100;
+  if (product.stock === 0) return 0;
+  return (product.soldCount ?? 0 / product.stock) * 100;
 };
 const getSaleStatusText = (session) => {
   const now = new Date();
@@ -290,6 +341,7 @@ const getSaleStatusClass = (session) => {
   border-radius: 12px;
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
+
 .page-title {
   text-align: center;
   color: #c2185b;
@@ -299,6 +351,7 @@ const getSaleStatusClass = (session) => {
   padding-bottom: 10px;
   border-bottom: 2px solid #f06292;
 }
+
 .card-style {
   background-color: #fff;
   padding: 25px;
@@ -306,6 +359,7 @@ const getSaleStatusClass = (session) => {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
   margin-bottom: 25px;
 }
+
 .card-title {
   font-size: 1.5rem;
   color: #c2185b;
@@ -314,6 +368,7 @@ const getSaleStatusClass = (session) => {
   border-bottom: 2px solid #f06292;
   padding-bottom: 10px;
 }
+
 .btn {
   padding: 10px 20px;
   border: none;
@@ -324,20 +379,25 @@ const getSaleStatusClass = (session) => {
   text-transform: uppercase;
   transition: all 0.2s ease;
 }
+
 .btn-add-session {
   background-color: #c2185b;
   color: white;
 }
+
 .btn-add-session:hover {
   background-color: #a1154c;
 }
+
 .btn-add-product {
   background-color: #f06292;
   color: white;
 }
+
 .btn-add-product:hover {
   background-color: #d84379;
 }
+
 .btn-view-orders {
   background-color: #388e3c;
   color: white;
@@ -345,48 +405,58 @@ const getSaleStatusClass = (session) => {
   font-weight: 600;
   padding: 10px 20px;
 }
+
 .btn-view-orders:hover {
   background-color: #2e7d32;
   transform: translateY(-2px);
 }
+
 .divider {
   border: 0;
   height: 2px;
   background: linear-gradient(to right, #c2185b, #f06292);
   margin: 40px 0;
 }
+
 .table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0 10px;
 }
-.table th, .table td {
+
+.table th,
+.table td {
   padding: 15px;
   text-align: left;
   vertical-align: middle;
   border: none;
 }
+
 .table thead tr th {
   background-color: #f8f9fa;
   font-weight: 700;
   color: #495057;
   border-bottom: 2px solid #e0e0e0;
 }
+
 .table tbody tr {
   background-color: #fff;
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: all 0.2s ease;
 }
+
 .table tbody tr:hover {
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   cursor: pointer;
 }
+
 .table tbody tr.active-row {
   background-color: #fce4ec;
   border: 1px solid #f06292;
 }
+
 .product-thumb {
   width: 60px;
   height: 60px;
@@ -394,28 +464,33 @@ const getSaleStatusClass = (session) => {
   border-radius: 8px;
   border: 1px solid #eee;
 }
+
 .progress-info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
+
 .progress-bar-container {
   width: 100px;
   height: 8px;
   background-color: #fce4ec;
   border-radius: 4px;
 }
+
 .progress-bar {
   height: 100%;
   background-color: #c2185b;
   border-radius: 4px;
   transition: width 0.5s ease-in-out;
 }
+
 .sold-text {
   font-size: 0.85rem;
   color: #777;
   margin-top: 5px;
 }
+
 .action-buttons .btn {
   width: 40px;
   height: 40px;
@@ -425,22 +500,28 @@ const getSaleStatusClass = (session) => {
   justify-content: center;
   align-items: center;
 }
+
 .btn-edit {
   background-color: #fbc02d;
   color: white;
   margin-right: 8px;
 }
+
 .btn-edit:hover {
   background-color: #f9a825;
 }
+
 .btn-delete {
   background-color: #e53935;
   color: white;
 }
+
 .btn-delete:hover {
   background-color: #d32f2f;
 }
-.no-products, .no-selection-message {
+
+.no-products,
+.no-selection-message {
   text-align: center;
   color: #777;
   padding: 30px;
@@ -449,19 +530,23 @@ const getSaleStatusClass = (session) => {
   background-color: #fff;
   font-weight: 500;
 }
+
 .badge {
   padding: 5px 10px;
   border-radius: 12px;
   font-weight: bold;
 }
+
 .badge-upcoming {
   background-color: #ffb74d;
   color: #e65100;
 }
+
 .badge-active {
   background-color: #a5d6a7;
   color: #2e7d32;
 }
+
 .badge-ended {
   background-color: #b0bec5;
   color: #455a64;

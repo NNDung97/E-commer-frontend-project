@@ -52,7 +52,7 @@ const props = defineProps({
 });
 
 const totalPages = computed(() => Math.ceil(props.total / props.limit));
-const maxVisiblePages = 7; // Số lượng nút trang tối đa hiển thị (bao gồm cả '...')
+const maxVisiblePages = 7;
 
 const pagesToShow = computed(() => {
   const current = props.currentPage;
@@ -66,7 +66,7 @@ const pagesToShow = computed(() => {
   const endPage = Math.min(total - 1, current + 2);
 
   let pages = [];
-  pages.push(1); // Luôn hiển thị trang đầu tiên
+  pages.push(1);
 
   if (startPage > 2) {
     pages.push('...');
@@ -80,7 +80,7 @@ const pagesToShow = computed(() => {
     pages.push('...');
   }
 
-  pages.push(total); // Luôn hiển thị trang cuối cùng
+  pages.push(total);
 
   return pages;
 });
@@ -88,40 +88,51 @@ const pagesToShow = computed(() => {
 
 <style scoped>
 .pagination {
-  --bs-pagination-color: #555;
+  --bs-pagination-color: #f06292; /* Màu chữ */
   --bs-pagination-bg: #fff;
-  --bs-pagination-border-color: #dee2e6;
-  --bs-pagination-hover-color: #0d6efd;
-  --bs-pagination-hover-bg: #e9ecef;
-  --bs-pagination-hover-border-color: #dee2e6;
+  --bs-pagination-border-color: #f06292;
+  --bs-pagination-hover-color: #c2185b; /* Màu chữ khi hover */
+  --bs-pagination-hover-bg: #fce4ec; /* Màu nền khi hover */
+  --bs-pagination-hover-border-color: #c2185b;
   --bs-pagination-active-color: #fff;
-  --bs-pagination-active-bg: #0d6efd;
-  --bs-pagination-active-border-color: #0d6efd;
-  --bs-pagination-disabled-color: #6c757d;
+  --bs-pagination-active-bg: #c2185b; /* Màu nền trang active */
+  --bs-pagination-active-border-color: #c2185b;
+  --bs-pagination-disabled-color: #fce4ec; /* Màu chữ nút disable */
   --bs-pagination-disabled-bg: #fff;
-  --bs-pagination-disabled-border-color: #dee2e6;
+  --bs-pagination-disabled-border-color: #fce4ec;
 }
 
 .page-item .page-link {
-  border-radius: 8px;
+  border-radius: 8px; /* Bo góc nhẹ */
   min-width: 40px;
   text-align: center;
   transition: all 0.2s ease-in-out;
   font-weight: 500;
+  border: 1px solid var(--bs-pagination-border-color);
+  color: var(--bs-pagination-color);
 }
 
 .page-item.active .page-link {
   color: var(--bs-pagination-active-color);
   background-color: var(--bs-pagination-active-bg);
   border-color: var(--bs-pagination-active-border-color);
+  box-shadow: 0 4px 10px rgba(194, 24, 91, 0.2); /* Thêm hiệu ứng đổ bóng */
+}
+
+.page-item .page-link:hover {
+  background-color: var(--bs-pagination-hover-bg);
+  color: var(--bs-pagination-hover-color);
+  border-color: var(--bs-pagination-hover-border-color);
 }
 
 .page-item.disabled .page-link {
   cursor: not-allowed;
+  background-color: transparent;
+  color: #ccc; /* Màu xám nhạt cho nút bị disabled */
 }
 
 .disabled-dot {
-  color: #6c757d;
+  color: #c2185b;
   cursor: default;
   background-color: transparent;
   border-color: transparent;
