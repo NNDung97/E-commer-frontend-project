@@ -88,6 +88,18 @@ export const useFlashSaleStore = defineStore('flashsale', {
             } finally {
                 this.loading = false
             }
+        },
+        async updateFlashSaleProduct(flashsaleItemId, data){
+            this.loading = true
+            try {
+                const res = await apiClient.put(`/api/flashsale-items/${flashsaleItemId}`, data)
+                return res.data
+            } catch (error) {
+                this.error = error.message || 'Lỗi không xác định'
+                return error.message
+            } finally {
+                this.loading = false
+            }
         }
     }
 })

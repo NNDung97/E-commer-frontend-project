@@ -35,11 +35,8 @@
           </tr>
         </tbody>
       </table>
-      <Pagination
-      :current-page="page"
-      :total="total"
-      :limit="limit"
-      @update:page="p => { page = p; loadFlashSales(); }" />
+      <Pagination :current-page="page" :total="total" :limit="limit"
+        @update:page="p => { page = p; loadFlashSales(); }" />
     </div>
 
     <div v-if="selectedFlashSale">
@@ -84,7 +81,7 @@
                   </div>
                 </td>
                 <td class="action-buttons">
-                  <button @click.stop="editProduct(item)" class="btn btn-edit"><i class="fas fa-edit"></i></button>
+                  <button @click.stop="showProductEditModal = true; productToEdit = item" class="btn btn-edit"><i class="fas fa-edit"></i></button>
                   <button @click.stop="deleteProduct(item.id)" class="btn btn-delete"><i
                       class="fas fa-trash-alt"></i></button>
                 </td>
@@ -102,6 +99,8 @@
 
     <ProductSelectionModal :show="showProductModal" :available-products="availableProducts"
       @close="showProductModal = false" @select-product="addSelectedProduct" />
+    <ProductEditFlashSaleModal :show="showProductEditModal" :product="productToEdit" @close="showProductEditModal = false"
+      @save="editProduct" />
 
     <OrderListModal :show="showOrderModal" :orders="selectedFlashSaleOrders" @close="showOrderModal = false" />
   </div>
@@ -112,6 +111,7 @@ import { ref, onMounted } from 'vue';
 import ProductSelectionModal from '../components/ProductSelectionModal.vue';
 import FlashSaleSessionModal from '../components/FlashSaleSessionModal.vue';
 import OrderListModal from '../components/OrderListModal.vue';
+import ProductEditFlashSaleModal from '../components/ProductEditFlashSaleModal.vue';
 import { useFlashSaleStore } from '../store/flashsale';
 import { useProductsStore } from '../store/products';
 import Pagination from '../components/Pagination.vue';
@@ -132,6 +132,7 @@ const selectedFlashSale = ref(null);
 const showProductModal = ref(false);
 const showSessionModal = ref(false);
 const showOrderModal = ref(false);
+const showProductEditModal = ref(false);
 const editingSession = ref(null);
 const selectedFlashSaleOrders = ref([]);
 
@@ -164,7 +165,7 @@ const loadFlashSales = async () => {
     flashSales.value = response.data;
     total.value = response.total;
     console.log(response);
-    
+
   } catch (error) {
     console.error('Lỗi khi lấy danh sách Flash Sale:', error);
   }
@@ -198,7 +199,7 @@ const saveSession = async (session) => {
   const start = formatDate(session.start_time);
   const end = formatDate(session.end_time);
   console.log(start, end);
-  
+
   if (!session) return;
   if (start >= end) {
     alert("Thời gian bắt đầu phải trước thời gian kết thúc.");
@@ -254,7 +255,7 @@ const deleteSession = async (id) => {
 // Quản lý Sản phẩm
 const addSelectedProduct = async (product) => {
   console.log('Thêm sản phẩm:', product);
-  
+
   if (selectedFlashSale.value) {
     const isExist = selectedFlashSale.value.items.some(p => p.id === product.id);
     if (!isExist) {
@@ -266,7 +267,7 @@ const addSelectedProduct = async (product) => {
         };
         const addedProduct = await useFlashSale.addFlashSaleProduct(selectedFlashSale.value.id, newItem);
         console.log(selectedFlashSale.value.items);
-        
+
         selectedFlashSale.value.items.push(addedProduct);
       } catch (error) {
         console.error('Lỗi khi thêm sản phẩm vào Flash Sale:', error);
@@ -284,14 +285,22 @@ const deleteProduct = async (id) => {
         await useFlashSale.deleteFlashSaleProduct(id);
         selectedFlashSale.value.items = selectedFlashSale.value.items.filter(p => p.id !== id);
       } catch (error) {
-        
+
       }
     }
   }
 };
-const editProduct = (product) => {
+const editProduct = async (product) => {
   console.log('Sửa sản phẩm:', product);
-  // Logic này cần được phát triển thêm, có thể mở một modal khác để sửa giá và số lượng
+  const res = await useFlashSale.updateFlashSaleProduct(product.id, {
+    sale_price: product.salePrice,
+    stock: product.quantity
+  });
+  console.log(res);
+  const index = selectedFlashSale.value.items.findIndex(i => i.id === product.id);
+  if (index !== -1) {
+    selectedFlashSale.value.items[index] = { ...selectedFlashSale.value.items[index], ...res };
+  }
 };
 
 // Quản lý Đơn hàng
