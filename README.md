@@ -1,5 +1,81 @@
-# Vue 3 + Vite
+# 🎨 E-Commerce Frontend
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+## 📌 Giới thiệu
+Frontend của hệ thống E-Commerce, xây dựng bằng Vue 3, cung cấp giao diện người dùng để mua sắm và quản lý tài khoản.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+---
+
+## 🚀 Công nghệ sử dụng
+- Vue 3
+- Vue Router
+- Axios
+- Bootstrap / CSS
+
+---
+
+## ⚙️ Chức năng
+
+### 👤 User
+- Đăng ký / Đăng nhập
+- Xem danh sách sản phẩm
+- Xem chi tiết sản phẩm
+- Thêm vào giỏ hàng
+- Thanh toán
+- Xem lịch sử đơn hàng
+
+---
+
+## 📂 Cấu trúc thư mục
+
+src/
+│── assets/
+│── components/
+│── views/
+│── router/
+│── services/
+│── store/ (nếu có)
+└── main.js
+
+
+---
+
+## 🔧 Cài đặt
+
+```bash
+npm install
+
+---
+
+## ▶️ Chạy project
+
+npm run dev
+
+---
+
+## 🌐 Cấu hình API
+
+Tạo file .env:
+
+VITE_API_URL=http://localhost:3000/api
+
+---
+
+## 🔗 Kết nối Backend
+
+Frontend gọi API từ backend qua Axios:
+
+axios.get(`${import.meta.env.VITE_API_URL}/products`)
+
+---
+
+## 📌 Tính năng nâng cao (optional)
+Responsive UI
+Loading skeleton
+Toast notification
+Form validation
+
+---
+
+## 📄 License
+
+MIT
