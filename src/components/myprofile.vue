@@ -229,25 +229,28 @@ async function save() {
 
 <style scoped>
 .profile-container {
-  max-width: 800px;
-  margin: 40px auto;
-  font-family: Arial, sans-serif;
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 h2 {
-  font-size: 20px;
-  margin-bottom: 5px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin-bottom: 8px;
 }
 
 .desc {
-  color: #888;
-  font-size: 14px;
-  margin-bottom: 20px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
 }
 
 .form-wrapper {
   display: flex;
-  gap: 40px;
+  gap: 48px;
 }
 
 .form-left {
@@ -263,75 +266,140 @@ h2 {
 }
 
 .form-group {
-    display: flex;
-    flex-direction: row;
-    align-items: baseline;
-    margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+  gap: 8px;
 }
 
-.form-group label{
-  margin-right: 20px;
-  white-space: nowrap;
+.form-group.gender,
+.form-group.dob {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 6px;
-  font-size: 14px;
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-text-dark);
 }
 
-.input-text {
-  width: 65%;
-  padding: 6px 8px;
-  font-size: 14px;
-  /* border: 1px solid #ccc; */
-  border-radius: 4px;
+.input-text,
+.change-profile-input {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-background-grey-dark);
+  border-radius: 8px;
+  transition: var(--transition-fast);
+  background-color: var(--color-background-grey);
 }
 
-.static-text {
-  font-size: 14px;
-  color: #444;
-  white-space: normal;     /* Cho phép xuống dòng */
-  overflow: visible;       /* Không ẩn phần dư */
-  text-overflow: unset;    /* Bỏ dấu ... */
-  word-break: break-word;  /* Tự xuống dòng khi chữ dài */
-}
-
-.static-text a {
-  color: #0066cc;
-  font-size: 13px;
-  text-decoration: none;
-}
-
-.gender label {
-  margin-right: 15px;
-  font-weight: normal;
+.input-text:focus,
+.change-profile-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: var(--color-background-light);
+  box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
 }
 
 .dob select {
   width: 100px;
-  margin-right: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-background-grey-dark);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  background-color: var(--color-background-grey);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.dob select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: var(--color-background-light);
+}
+
+.static-text {
+  font-size: 0.95rem;
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.static-text a {
+  color: var(--color-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.static-text a:hover {
+  color: var(--color-accent-yellow);
+  text-decoration: underline;
+}
+
+.change-input {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.change-profile-input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid var(--color-background-grey-dark);
+  border-bottom: 2px solid var(--color-primary);
+}
+
+.address-input {
+  width: 100%;
+}
+
+.gender-radio,
+.gender label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.gender-radio input,
+.gender label input {
+  cursor: pointer;
 }
 
 .avatar {
-  width: 80px;
-  height: 80px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   object-fit: cover;
-  border: 2px solid #eee;
+  border: 3px solid var(--color-primary-light);
+  box-shadow: 0 4px 12px rgba(0, 180, 216, 0.2);
 }
 
 .upload-btn {
-  padding: 6px 12px;
-  margin: 20px;
-  border: 1px solid #ccc;
-  background: white;
-  border-radius: 4px;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
-  font-size: 13px;
-  color: #444;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: var(--transition-fast);
+  margin: 16px 0;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 150, 199, 0.3);
 }
 
 .file-input {
@@ -339,51 +407,66 @@ label {
 }
 
 .file-note {
-  font-size: 12px;
-  color: #888;
-  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 8px;
 }
 
 .save-btn {
-  padding: 10px 20px;
-  background-color: #ee4d2d;
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--color-accent-yellow) 0%, #ff8c42 100%);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: var(--transition-fast);
+  margin-top: 24px;
+  box-shadow: 0 4px 12px rgba(251, 86, 7, 0.3);
 }
 
 .save-btn:hover {
-  background-color: #d8431c;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(251, 86, 7, 0.4);
 }
 
-.gender-radio {
-    display: flex;
-    flex-direction: row;
-    align-items: baseline;
-    margin: 0 25px;
-}
-.gender-radio span {
-    margin-left: 5px;
-    font-weight: normal;
-}
-.change-profile-input{
-  background: transparent;
-  outline: none;
-  border: 1px solid #66da4300;
-  border-bottom: 1px solid #1C82AD;
-  padding: 5px;
-}
-.address-input{
-  width: 300px;
-}
-.change-input{
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+.save-btn:active {
+  transform: translateY(0);
 }
 
-.change-input a {
-  white-space: nowrap;
+@media (max-width: 768px) {
+  .profile-container {
+    padding: 20px;
+  }
+
+  .form-wrapper {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form-right {
+    width: 100%;
+    order: -1;
+  }
+
+  .form-group {
+    flex-direction: column;
+  }
+
+  .change-profile-input,
+  .input-text,
+  .address-input {
+    width: 100% !important;
+  }
+
+  .dob select {
+    width: 100%;
+  }
+
+  .gender-radio,
+  .gender label {
+    write-space: normal;
+  }
 }
 </style>

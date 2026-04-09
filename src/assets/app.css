@@ -1,35 +1,57 @@
 @charset "UTF-8";
-/* =================== SET TÔNG MÀU CSS =================== */
+/* =================== SET TÔNG MÀU CSS HIỆN ĐẠI =================== */
 :root {
   /* Màu chủ đạo */
-  --color-primary: #f4c2c2;
-  /* Hồng pastel */
-  --color-primary-light: #fddede;
-  /* Hồng nhạt hơn để làm nền gradient hoặc hover */
-  --color-primary-dark: #e84a63;
-  /* Hồng đậm kết thúc */
-  --color-background-light: #ffeef0;
-  /* Nền kem hồng nhạt */
-  /* Màu phụ */
-  --color-accent-blue: #a4c8f0;
-  /* Xanh nước biển nhạt */
-  --color-accent-navy: #1b2a49;
-  /* Xanh navy đậm */
-  --color-accent-yellow: #f5d67a;
-  /* Vàng nhạt điểm nhấn */
+  --color-primary: #00B4D8;
+  /* Xanh biển hiện đại */
+  --color-primary-light: #E0F7FF;
+  /* Xanh biển rất nhạt */
+  --color-primary-dark: #0096C7;
+  /* Xanh biển đậm */
+  --color-background-light: #FFFFFF;
+  /* Trắng sáng */
+  
+  /* Màu phụ - Accent */
+  --color-accent-blue: #0096C7;
+  /* Xanh đậm */
+  --color-accent-navy: #023E8A;
+  /* Xanh navy chuyên nghiệp */
+  --color-accent-yellow: #FB5607;
+  /* Cam sáng - accent nổi bật */
+  
+  /* Màu bổ sung */
+  --color-success: #06A77D;
+  /* Xanh lá thành công */
+  --color-warning: #FB5607;
+  /* Cam cảnh báo */
+  --color-danger: #E63946;
+  /* Đỏ nguy hiểm */
+  
   /* Màu nền */
-  --color-background-light: #fffaf8;
-  /* Nền trắng ngà */
-  --color-background-grey: #f1f1f1;
-  /* Xám nền nhẹ */
+  --color-background-grey: #F8F9FA;
+  /* Xám nhẹ hiện đại */
+  --color-background-grey-dark: #E9ECEF;
+  /* Xám medium */
+  
   /* Màu chữ */
-  --color-text-dark: #1b2a49;
-  /* Chữ đậm */
-  --color-text-muted: #666666;
-  /* Chữ mờ */
+  --color-text-dark: #1A1A1A;
+  /* Chữ đen chính */
+  --color-text-muted: #6C757D;
+  /* Chữ xám mờ */
+  --color-text-light: #FFFFFF;
+  /* Chữ trắng */
+  
   /* Shadow và border */
-  --box-shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
-  --border-radius-soft: 12px;
+  --box-shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --box-shadow-medium: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --box-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --border-radius-soft: 8px;
+  --border-radius-medium: 12px;
+  --border-radius-large: 16px;
+  
+  /* Transitions */
+  --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* =================== RESET CSS =================== */
@@ -40,9 +62,10 @@
 }
 
 body {
-  font-family: "SDisplayRegular", sans-serif !important;
+  font-family: "SDisplayRegular", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
   color: var(--color-text-dark);
-  background-color: var(--color-primary-light);
+  background-color: var(--color-background-light);
+  line-height: 1.6;
 }
 
 main {
@@ -140,9 +163,9 @@ h4 {
 }
 /* =================== TOP NAVBAR =================== */
 .topbar {
-  background: #B2DEF2;
-  color: var(--color-text-dark);
-  padding: 8px 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-text-light);
+  padding: 10px 0;
   position: relative;
   box-shadow: var(--box-shadow-soft);
 }
@@ -153,10 +176,8 @@ h4 {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 3px;
-  background: linear-gradient(to left, var(--color-accent-blue), var(--color-accent-yellow), var(--color-primary-light));
-  border-bottom-left-radius: var(--border-radius-soft);
-  border-bottom-right-radius: var(--border-radius-soft);
+  height: 2px;
+  background: linear-gradient(to right, var(--color-accent-yellow), transparent);
 }
 
 /* Nhóm Menu */

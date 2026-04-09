@@ -10,18 +10,15 @@
           </div>
 
           <div v-else-if="current === 'huong-dan-thanh-toan'">
-            <h2>Hướng dẫn thanh toán</h2>
-            <p>Nội dung về hướng dẫn thanh toán...</p>
+            <PaymentPolicy />
           </div>
 
           <div v-else-if="current === 'van-chuyen'">
-            <h2>Chính sách vận chuyển</h2>
-            <p>Nội dung về chính sách vận chuyển...</p>
+            <ShipmentPolicy />
           </div>
 
           <div v-else-if="current === 'tra-hang-hoan-tien'">
-            <h2>Chính sách trả hàng và hoàn tiền</h2>
-            <p>Nội dung về chính sách trả hàng và hoàn tiền...</p>
+            <ReturnRefundPolicy />
           </div>
 
           <div v-else>
@@ -40,7 +37,10 @@ import { useRoute } from 'vue-router';
 import { ref, watch } from 'vue';
 // import TopHeader from '../layouts/TopHeader.vue';
 import Footer from '../layouts/Footer.vue';
-import PrivacyPolicy from '../components/PrivacyPolicy.vue';
+import PrivacyPolicy from '../components/policy/PrivacyPolicy.vue';
+import PaymentPolicy from '../components/policy/PaymentPolicy.vue';
+import ShipmentPolicy from '../components/policy/ShipmentPolicy.vue';
+import ReturnRefundPolicy from '../components/policy/ReturnRefundPolicy.vue';
 import NavBar from '../layouts/NavBar.vue';
 import { useStickyNavbar } from '../utils/headeranimation.js';
 useStickyNavbar()

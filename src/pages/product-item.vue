@@ -7,7 +7,17 @@ useStickyNavbar()
 </script>
 
 <template>
-<!-- <TopHeader /> -->
-    <NavBar />
-    <Footer />
+<header>
+        <!-- <TopHeader /> -->
+        <NavBar />
+    </header>
+    <body>
+        <main>
+            <div class="wrapper"><h1>Product Item Page</h1></div>
+            
+        </main>
+    </body>
+    <footer>
+        <Footer />
+    </footer>
 </template>

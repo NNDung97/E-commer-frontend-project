@@ -1,4 +1,4 @@
-import PrivacyPolicy from '../components/PrivacyPolicy.vue'
+import PrivacyPolicy from '../components/policy/PrivacyPolicy.vue';
 
 export default [
   {

@@ -90,75 +90,110 @@ const avatarUrl = computed(() => {
 </script>
 
 <style scoped>
+.layout {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f7ff 100%);
+  min-height: 100vh;
+  padding-top: 20px;
+}
+
+.content {
+  padding: 30px 0;
+}
+
+.profile-sidebar {
+  margin-bottom: 30px;
+}
+
 .profile-sidebar ul {
   list-style: none;
-  /* Bỏ dấu chấm */
-  padding: 0;
+  padding: 20px;
   margin: 0;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
 }
 
 .profile-sidebar li {
   display: flex;
   align-items: center;
-  padding: 12px;
-  margin-bottom: 10px;
+  padding: 14px 16px;
+  margin-bottom: 8px;
   cursor: pointer;
   border-radius: 8px;
   font-weight: 500;
-  color: #333;
-  transition: background-color 0.3s, color 0.3s;
-}
-
-.profile-sidebar li span {
-  margin-left: 8px;
+  color: var(--color-text-muted);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 3px solid transparent;
+  position: relative;
 }
 
 .profile-sidebar li:hover {
-  text-decoration: underline;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  transform: translateX(4px);
+}
+
+.profile-sidebar li span {
+  margin-left: 12px;
+  font-size: 0.95rem;
 }
 
 .profile-sidebar li.active {
-  text-decoration: underline;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  font-weight: 600;
 }
 
 .user-item {
   display: flex;
   align-items: center;
-  padding: 12px 0;
-  border-bottom: 1px solid #ddd;
-  margin-bottom: 10px;
+  padding: 12px 0 !important;
+  border-bottom: 2px solid var(--color-background-grey);
+  margin-bottom: 16px !important;
   cursor: default;
+  background: none !important;
+  border-left: none !important;
 }
 
 .user-item:hover {
-  background: none;
+  background: none !important;
+  border-left: none !important;
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
-  margin-right: 10px;
+  margin-right: 14px;
+  border: 2px solid var(--color-primary-light);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .user-info {
-  /* display: flex;
-  flex-direction: column; */
-  font-size: 13px;
+  flex: 1;
 }
 
 .username {
-  font-weight: bold;
-  font-size: 14px;
-  color: #222;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--color-text-dark);
 }
 
 .edit-profile {
   display: flex;
   align-items: center;
-  color: #888;
-  font-size: 12px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.edit-profile:hover {
+  color: var(--color-primary);
 }
 
 .edit-profile .icon {
@@ -174,5 +209,29 @@ const avatarUrl = computed(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+@media (max-width: 768px) {
+  .profile-sidebar {
+    order: 2;
+    margin-bottom: 20px;
+  }
+
+  .content {
+    padding: 20px 0;
+  }
+
+  .profile-sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .profile-sidebar li {
+    flex: 1 1 calc(50% - 8px);
+    margin: 4px;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
 }
 </style>

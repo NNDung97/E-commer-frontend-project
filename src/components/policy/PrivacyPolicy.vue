@@ -49,11 +49,11 @@
       <li>Cho phép khách hàng yêu cầu sửa, xoá thông tin</li>
     </ul>
 
-    <h2>6. Liên hệ</h2>
-    <p>
-      Mọi thắc mắc vui lòng liên hệ qua email: <strong>[Email hỗ trợ]</strong><br />
-      hoặc qua hotline: <strong>[SĐT]</strong>
-    </p>
+    <h2>6. Liên hệ hỗ trợ</h2>
+    <p>Nếu có bất kỳ thắc mắc nào, vui lòng liên hệ:</p>
+
+    <p><strong>Hotline:</strong> 0123 456 789</p>
+    <p><strong>Email:</strong> support@mydomain.com</p>
   </div>
 </template>
 
